@@ -172,6 +172,13 @@ export function gradeSelections({ games, cards }, results, nowIso) {
           result: outcome,
           settledAt,
           now: nowIso,
+          // Stamp the exact definition the archive recorded (archive
+          // v2). A v1 archive carries neither field → null → the
+          // record stays unstamped, i.e. legacy (G1/G2, 1.2.14). Only
+          // this stream is stamped — the market streams below are not
+          // the model and never wear its version.
+          modelVersion: game.model?.modelVersion ?? null,
+          inputSchemaVersion: game.model?.inputSchemaVersion ?? null,
         })
       );
     }

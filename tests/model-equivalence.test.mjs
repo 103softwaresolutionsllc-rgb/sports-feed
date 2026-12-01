@@ -27,6 +27,7 @@ const FILES = [
   'utils/leagueConfig.js',
   'utils/predictFlowEngine.js',
   'utils/monteCarloSim.js',
+  'utils/modelVersion.js',
   'services/board/boardEngineInputs.js',
   'services/board/boardModel.js',
 ];
@@ -68,14 +69,26 @@ test('model port: identical outputs to the app originals', async () => {
   const portEngine = await import(pathToFileURL(join(PORT, 'utils/predictFlowEngine.js')).href);
 
   // computePreGameModel over a grid of plausible team inputs.
-  const t1 = { name: 'A', ppg: 114, oppPpg: 106, form: 55, rest: 2, injury: 0 };
-  const t2 = { name: 'B', ppg: 104, oppPpg: 112, form: 45, rest: 1, injury: 1 };
+  // 1.2.14: the grid's injury values are points floats (input schema
+  // v2) — including the real San Antonio priced value (26.243) and a
+  // negative value proving the engine transports injury unclamped.
+  const injuryScenarios = [
+    { t1: 0, t2: 0 },
+    { t1: 0, t2: 3.5 },
+    { t1: 0, t2: 26.243 },
+    { t1: -4.0, t2: 2.0 },
+  ];
   for (const sport of ['Basketball', 'Football', 'Baseball', 'Hockey']) {
     for (const homeAway of ['home', 'away', 'neutral']) {
-      assert.deepEqual(
-        portEngine.computePreGameModel(t1, t2, homeAway, sport),
-        origEngine.computePreGameModel(t1, t2, homeAway, sport)
-      );
+      for (const inj of injuryScenarios) {
+        const t1 = { name: 'A', ppg: 114, oppPpg: 106, form: 55, rest: 2, injury: inj.t1 };
+        const t2 = { name: 'B', ppg: 104, oppPpg: 112, form: 45, rest: 1, injury: inj.t2 };
+        assert.deepEqual(
+          portEngine.computePreGameModel(t1, t2, homeAway, sport),
+          origEngine.computePreGameModel(t1, t2, homeAway, sport),
+          `${sport}/${homeAway}/injury ${inj.t1}v${inj.t2}`
+        );
+      }
     }
   }
 
@@ -98,6 +111,56 @@ test('model port: identical outputs to the app originals', async () => {
   const portModel = portBoard.buildGameModel(game, doc, extras);
   assert.ok(origModel, 'fixture game must produce a model read');
   assert.deepEqual(portModel, origModel);
+
+  // Second fixture pass (1.2.14): the same game priced from a
+  // modelInputs doc — values are the REAL published artifacts'
+  // (2026-12-01 edition: Boston/Miami ratings rows; Boston's priced
+  // injury entry trimmed to its priced player, whose appliedPoints
+  // sum to the entry's pointsLost; Miami's zero entry). Both
+  // implementations must produce the identical read, stamps and
+  // provenance included.
+  const modelInputs = {
+    ratings: {
+      contract: 'team-ratings',
+      v: 1,
+      season: '2026-2027',
+      generatedAt: '2026-12-01T02:04:40.243Z',
+      leagueAvgPtsPer100: 100.093,
+      homeCourtPtsPer100: 2.483,
+      teams: [
+        { team: 'Boston Celtics', offRtg: 99.007, defRtg: 94.976, netRtg: 4.031, tempoPossPerGame: 111.208, games: 20 },
+        { team: 'Miami Heat', offRtg: 103.486, defRtg: 102.786, netRtg: 0.7, tempoPossPerGame: 114.788, games: 19 },
+      ],
+    },
+    injuryImpact: {
+      contract: 'injury-impact',
+      v: 1,
+      generatedAt: '2026-12-01T02:05:12.300Z',
+      sourceReportTimestamp: '2026-12-01T02:00:00+00:00',
+      sourcePlayerValues: { contract: 'player-values', v: 1, generatedAt: '2026-12-01T02:05:12.164Z', season: '2026-2027' },
+      teams: [
+        {
+          team: 'Boston Celtics',
+          pointsLost: 5.0064,
+          players: [
+            { name: 'Paul George', status: 'Out', valuePointsPerGame: 5.0064, appliedPoints: 5.0064, matchedBy: 'id' },
+          ],
+        },
+        { team: 'Miami Heat', pointsLost: 0, players: [] },
+      ],
+      unmatched: [],
+    },
+  };
+  const v2Extras = { home: { restDays: 2 }, away: { restDays: 3 }, modelInputs };
+  const origV2 = origBoard.buildGameModel(game, doc, v2Extras);
+  const portV2 = portBoard.buildGameModel(game, doc, v2Extras);
+  assert.ok(portV2, 'v2 fixture pass must produce a model read');
+  assert.equal(portV2.inputs.team1.inputSource, 'ratings');
+  assert.equal(portV2.inputs.team1.injury, 5.0064);
+  assert.equal(portV2.inputs.team1.injurySource, 'priced');
+  assert.equal(portV2.modelVersion, '2.0');
+  assert.equal(portV2.inputSchemaVersion, '2');
+  assert.deepEqual(portV2, origV2);
 
   const lineSet = numericLineSet(entry.lineSets[0]);
   assert.deepEqual(

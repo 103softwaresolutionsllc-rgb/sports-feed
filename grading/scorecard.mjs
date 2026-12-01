@@ -35,7 +35,19 @@
  *   - windowFirst/windowLast are the earliest/latest `settledAt`
  *     (game start) among the graded, probability-carrying records.
  *
- * Output contract: "model-scorecard" v1 (see the emitted shape).
+ * Output contract: "model-scorecard" v2 (1.2.14). The app-model
+ * records are partitioned by model definition: records WITHOUT a
+ * modelVersion stamp are the legacy (pre-1.2.14) definition; stamped
+ * records belong to the definition they name. The top-level
+ * `leagues` / `totals` remain the LEGACY definition's record, computed
+ * exactly as v1 computed it — the published historical record does
+ * not move when the new definition starts. A `definitions` array
+ * carries one full section per definition (legacy + each stamped
+ * version, the current definition present even before its first game
+ * settles), each with a DERIVED boundary — the earliest archive
+ * timestamp and settledAt among that definition's own records — so
+ * old-vs-new comparison runs on actual settled results, never on a
+ * hand-set date. No record is counted in two sections.
  * Totals recompute rates from the summed counts (favoriteHitRate
  * from summed wins/losses; meanBrier as the pooled mean over all
  * graded records, not an average of league means).
@@ -45,6 +57,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { loadLedger } from './store.mjs';
 import { summarizeGroup } from './math.mjs';
+import { MODEL_VERSION, INPUT_SCHEMA_VERSION } from '../model/utils/modelVersion.js';
 
 export const STREAM = 'app-model';
 
@@ -115,14 +128,10 @@ function rowFor(records) {
   };
 }
 
-/**
- * Build the scorecard object from folded ledger records (any stream;
- * only app-model records are read). Pure — the CLI wraps file IO.
- */
-export function buildScorecard(records, { generatedAt = new Date().toISOString() } = {}) {
-  const model = records.filter((r) => r.source === STREAM);
+/** One definition's full section: per-league rows + pooled totals. */
+function sectionFor(records) {
   const byLeague = new Map();
-  for (const record of model) {
+  for (const record of records) {
     const league = record.sport || record.league || 'unknown';
     if (!byLeague.has(league)) byLeague.set(league, []);
     byLeague.get(league).push(record);
@@ -130,15 +139,89 @@ export function buildScorecard(records, { generatedAt = new Date().toISOString()
   const leagues = [...byLeague.keys()]
     .sort()
     .map((league) => ({ league, ...rowFor(byLeague.get(league)) }));
+  return { leagues, totals: rowFor(records) };
+}
+
+/**
+ * A definition's boundary, derived from its own records — never
+ * configured: the earliest archive generation (the timestamp prefix
+ * of its records' snapshotIds) and the earliest settledAt among them.
+ * Null when the definition has no records yet: the boundary appears
+ * when the first graded game lands, dated by the data itself.
+ */
+function boundaryOf(records) {
+  if (!records.length) return null;
+  let firstSettledAt = null;
+  let firstSettledMs = Infinity;
+  let firstArchiveGeneratedAt = null;
+  let firstArchiveMs = Infinity;
+  for (const record of records) {
+    const settledMs = Date.parse(record.settledAt);
+    if (Number.isFinite(settledMs) && settledMs < firstSettledMs) {
+      firstSettledMs = settledMs;
+      firstSettledAt = record.settledAt;
+    }
+    const prefix = typeof record.snapshotId === 'string' ? record.snapshotId.split('#')[0] : null;
+    const archiveMs = prefix ? Date.parse(prefix) : NaN;
+    if (Number.isFinite(archiveMs) && archiveMs < firstArchiveMs) {
+      firstArchiveMs = archiveMs;
+      firstArchiveGeneratedAt = prefix;
+    }
+  }
+  if (firstSettledAt == null && firstArchiveGeneratedAt == null) return null;
+  return { firstArchiveGeneratedAt, firstSettledAt };
+}
+
+/**
+ * Build the scorecard object from folded ledger records (any stream;
+ * only app-model records are read). Pure — the CLI wraps file IO.
+ */
+export function buildScorecard(records, { generatedAt = new Date().toISOString() } = {}) {
+  const model = records.filter((r) => r.source === STREAM);
+  const legacy = model.filter((r) => (r.modelVersion ?? null) == null);
+  const byVersion = new Map();
+  for (const record of model) {
+    const version = record.modelVersion ?? null;
+    if (version == null) continue;
+    if (!byVersion.has(version)) byVersion.set(version, []);
+    byVersion.get(version).push(record);
+  }
+  // The current definition is present even before its first graded
+  // game settles — zeroed counts, boundary null (G3, 1.2.14).
+  if (!byVersion.has(MODEL_VERSION)) byVersion.set(MODEL_VERSION, []);
+
+  const definitions = [
+    {
+      modelVersion: null,
+      inputSchemaVersion: null,
+      label: 'legacy (pre-1.2.14)',
+      boundary: boundaryOf(legacy),
+      ...sectionFor(legacy),
+    },
+    ...[...byVersion.keys()].sort().map((version) => {
+      const defRecords = byVersion.get(version);
+      const stampedSchema = defRecords.find((r) => r.inputSchemaVersion != null)?.inputSchemaVersion;
+      return {
+        modelVersion: version,
+        inputSchemaVersion: stampedSchema ?? (version === MODEL_VERSION ? INPUT_SCHEMA_VERSION : null),
+        label: version === MODEL_VERSION ? 'current' : `model ${version}`,
+        boundary: boundaryOf(defRecords),
+        ...sectionFor(defRecords),
+      };
+    }),
+  ];
+
+  const legacySection = sectionFor(legacy);
   return {
     contract: 'model-scorecard',
-    v: 1,
+    v: 2,
     generatedAt,
     stream: STREAM,
     classification: 'Estimated',
     method: METHOD,
-    leagues,
-    totals: rowFor(model),
+    leagues: legacySection.leagues,
+    totals: legacySection.totals,
+    definitions,
   };
 }
 
@@ -160,7 +243,7 @@ function main() {
   const { records, lines } = loadLedger(args.root);
   const all = [...records.values()];
   const scorecard = buildScorecard(all);
-  if (!scorecard.leagues.length) {
+  if (!all.some((r) => r.source === STREAM)) {
     console.error(
       `warning: no ${STREAM} records in the ledger under ${args.root} ` +
         `(${lines} ledger lines read) — emitting an empty scorecard`

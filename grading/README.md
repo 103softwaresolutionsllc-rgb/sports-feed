@@ -76,11 +76,20 @@ probability would double-count a single opinion.
 
 ## Recorded gaps and findings (Phase B)
 
-- **Injury extras are not archived.** The app's on-device read adds an
-  injury edge from a live ESPN injury report; no archive of that
-  report exists, so reconstructed app-model probabilities use the
-  app's own no-entry default (impact 0). Grades therefore measure the
-  model's deterministic core. See `model/PROVENANCE.md`.
+- **Injury extras are not archived — v1 editions only.** Under model
+  definition 1.x the app's on-device read added an injury edge from a
+  live ESPN injury report; no archive of that report exists, so
+  reconstructed v1 probabilities use the app's own no-entry default
+  (impact 0), and v1 grades measure the model's deterministic core.
+  **Closed by the 1.2.14 upgrade for v2 editions:** the feed carries
+  the priced `modelInputs` section (ratings + injury impact, validated
+  and edition-checked in `modelInputs.mjs`), the archive prices from
+  the same edition and stamps each model block with `modelVersion` /
+  `inputSchemaVersion` plus a per-team inputs summary, app-model grade
+  records copy the stamps, and the scorecard (v2) partitions records
+  by definition — top level stays the legacy (pre-1.2.14) record, with
+  a `definitions` array carrying each definition's own section and a
+  boundary derived from its records. See `model/PROVENANCE.md`.
 - **The Nov 17 hockey aggregates window.** Editions published on
   Nov 17 carried a Hockey aggregates doc with zero teams (the doc was
   mid-rebuild the night the rule-10 ESPN fallback landed the real NHL

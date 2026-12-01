@@ -25,6 +25,7 @@ import {
   getSportClock,
 } from '../../utils/predictFlowEngine.js';
 import { simulateGameMonteCarlo } from '../../utils/monteCarloSim.js';
+import { MODEL_VERSION, INPUT_SCHEMA_VERSION } from '../../utils/modelVersion.js';
 import { buildMatchupModelInputs, teamAggregateFromDoc } from './boardEngineInputs.js';
 
 /**
@@ -55,13 +56,20 @@ export function restDaysFromSchedule(games, teamName, gameStartIso) {
  * @param {object|null} aggregatesDoc — the sport's Intelligence Engine
  *   aggregates document ({ summary, weighted_averages }), or null.
  * @param {object} [extras] — caller-supplied per-team inputs per
- *   boardEngineInputs: { home: {recentResults, restDays, injuryImpact},
- *   away: {...} }.
+ *   boardEngineInputs: { home: {recentResults, restDays}, away: {...} },
+ *   plus `modelInputs`: the sport's model-inputs doc from the feed
+ *   ({ ratings, injuryImpact }) — the priced inputs the matchup builder
+ *   resolves for both teams. Absent ⇒ the defined v2 fallback state:
+ *   raw-aggregate inputs, injury 0 with injurySource 'none'.
  * @returns {null|{ preGame, modelSpread, modelTotal, homeWinProb,
  *   awayWinProb, projectedMargin, sigma, seasonsHeld, classification,
- *   inputs }} — modelSpread is signed from the HOME perspective
- *   (−μ: negative = home favored, like a book line); modelTotal is the
- *   projected combined score the total probability is solved from.
+ *   inputs, modelVersion, inputSchemaVersion }} — modelSpread is signed
+ *   from the HOME perspective (−μ: negative = home favored, like a book
+ *   line); modelTotal is the projected combined score the total
+ *   probability is solved from. Per-team provenance (inputSource,
+ *   rawPpg/rawOppPpg, injurySource, injuryPlayers, injuryDetail) rides
+ *   inside `inputs`; modelVersion / inputSchemaVersion stamp the exact
+ *   definition that produced this read (utils/modelVersion).
  */
 export function buildGameModel(game, aggregatesDoc, extras = {}) {
   if (!game || typeof game !== 'object') return null;
@@ -71,6 +79,7 @@ export function buildGameModel(game, aggregatesDoc, extras = {}) {
     home: { aggregate: teamAggregateFromDoc(aggregatesDoc, game.homeTeam), ...(extras.home || {}) },
     away: { aggregate: teamAggregateFromDoc(aggregatesDoc, game.awayTeam), ...(extras.away || {}) },
     summary: aggregatesDoc?.summary ?? null,
+    modelInputs: extras.modelInputs ?? null,
   });
   if (!inputs) return null; // THE GATE — no stats, no model read.
   const preGame = computePreGameModel(inputs.team1, inputs.team2, inputs.homeAway, game.sport);
@@ -79,6 +88,8 @@ export function buildGameModel(game, aggregatesDoc, extras = {}) {
     projectedMargin: preGame.mu,
     sigma: preGame.sigma,
     modelSpread: -preGame.mu,
+    // Injury is NOT folded into the total: it enters μ exactly once, in
+    // the engine's injEdge (upgrade spec §3, apply-exactly-once).
     modelTotal: inputs.team1.ppg + inputs.team2.ppg,
     homeWinProb: preGame.prob,
     awayWinProb: 1 - preGame.prob,
@@ -86,6 +97,8 @@ export function buildGameModel(game, aggregatesDoc, extras = {}) {
     classification: 'Estimated',
     inputsClassification: inputs.classification,
     inputs,
+    modelVersion: MODEL_VERSION,
+    inputSchemaVersion: INPUT_SCHEMA_VERSION,
   };
 }
 

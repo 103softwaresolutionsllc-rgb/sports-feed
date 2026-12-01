@@ -77,6 +77,27 @@ export function convertLineSet(lineSet) {
   };
 }
 
+/**
+ * Compact per-team input provenance for the archive's model block:
+ * which source produced the scoring inputs, what the injury input was
+ * and on what authority (priced / unverified / none), and the named
+ * players behind a priced number with the report it came from.
+ */
+function archiveInputSummary(teamInputs) {
+  if (!teamInputs || typeof teamInputs !== 'object') return null;
+  return {
+    inputSource: teamInputs.inputSource ?? null,
+    injurySource: teamInputs.injurySource ?? null,
+    injuryPointsLost: typeof teamInputs.injury === 'number' ? teamInputs.injury : null,
+    injuryPlayers: (Array.isArray(teamInputs.injuryPlayers) ? teamInputs.injuryPlayers : []).map((p) => ({
+      name: p.name,
+      status: p.status,
+      appliedPoints: p.appliedPoints,
+    })),
+    injuryReportTs: teamInputs.injuryDetail?.sourceReportTimestamp ?? null,
+  };
+}
+
 /** Native board entry -> the canonical game shape the model consumes. */
 export function canonicalGame(entry) {
   return {
@@ -107,6 +128,11 @@ export function extractPredictions(feed) {
         const read = buildGameModel(game, doc, {
           home: { restDays: restDaysFromSchedule(canonicalGames, game.homeTeam, game.startTime) },
           away: { restDays: restDaysFromSchedule(canonicalGames, game.awayTeam, game.startTime) },
+          // The SAME edition's modelInputs section the app consumed —
+          // the archive prices from the identical priced inputs, so
+          // the graded stream is the app's model, not a reconstruction
+          // of it (1.2.14; closes the v1 no-injury-input gap).
+          modelInputs: feed?.modelInputs?.[entry.sport] ?? null,
         });
         if (read) {
           model = {
@@ -117,6 +143,17 @@ export function extractPredictions(feed) {
             projectedMargin: read.projectedMargin,
             sigma: read.sigma,
             classification: read.classification,
+            // Version stamps (archive v2): the exact model definition
+            // and input schema that produced this probability, plus a
+            // per-team provenance summary — so every archived number
+            // can be traced to its inputs (named players, report
+            // timestamp) without re-deriving anything.
+            modelVersion: read.modelVersion,
+            inputSchemaVersion: read.inputSchemaVersion,
+            inputs: {
+              home: archiveInputSummary(read.inputs?.team1),
+              away: archiveInputSummary(read.inputs?.team2),
+            },
           };
         }
       } catch {
@@ -155,7 +192,11 @@ export function extractPredictions(feed) {
 
   return {
     contract: 'prediction-archive',
-    v: 1,
+    // v2 (1.2.14): the per-game model block carries modelVersion,
+    // inputSchemaVersion, and an inputs provenance summary. v1
+    // snapshots remain readable by the grading run unchanged — it
+    // reads only model.homeWinProb, whose name and meaning are stable.
+    v: 2,
     boardSnapshotRef: feed?.generatedAt ?? null,
     generatedAt: feed?.generatedAt ?? null,
     source: feed?.source ?? null,

@@ -1,0 +1,171 @@
+{
+  "generatedAt": "2026-12-01T02:06:03.756Z",
+  "league": "NBA",
+  "classification": "Estimated",
+  "sourceArchive": "feed-2026-12-01T01-30-00-743Z.json",
+  "adjustment": {
+    "description": "Applied by the existing engine (computePreGameModel): restEdge = (homeRestDays − awayRestDays) × 0.4 points toward the better-rested team; rest clamped to [0,4]; unknown rest defaults to 2; maximum differential effect ±1.6 points",
+    "coefficientPointsPerRestDay": 0.4,
+    "clamp": [
+      0,
+      4
+    ],
+    "defaultWhenUnknown": 2
+  },
+  "games": [
+    {
+      "gameId": "162f2ba4faa79fcb40684730850ad756",
+      "startAt": "2026-12-01T00:10:00.000Z",
+      "home": {
+        "team": "Charlotte Hornets",
+        "restDays": 3,
+        "backToBack": false
+      },
+      "away": {
+        "team": "Washington Wizards",
+        "restDays": 3,
+        "backToBack": false
+      }
+    },
+    {
+      "gameId": "de9f19b83a0f6edafafcecfa5b541362",
+      "startAt": "2026-12-01T00:10:00.000Z",
+      "home": {
+        "team": "Detroit Pistons",
+        "restDays": 2,
+        "backToBack": false
+      },
+      "away": {
+        "team": "Denver Nuggets",
+        "restDays": 2,
+        "backToBack": false
+      }
+    },
+    {
+      "gameId": "c0731b6c03ea0b01b78ee4293d1f0b9c",
+      "startAt": "2026-12-01T00:40:00.000Z",
+      "home": {
+        "team": "Brooklyn Nets",
+        "restDays": 3,
+        "backToBack": false
+      },
+      "away": {
+        "team": "Oklahoma City Thunder",
+        "restDays": 2,
+        "backToBack": false
+      }
+    },
+    {
+      "gameId": "d9f21ab3a43255f67dd938ca8cb7fed9",
+      "startAt": "2026-12-01T00:40:00.000Z",
+      "home": {
+        "team": "Houston Rockets",
+        "restDays": 2,
+        "backToBack": false
+      },
+      "away": {
+        "team": "Los Angeles Lakers",
+        "restDays": 2,
+        "backToBack": false
+      }
+    },
+    {
+      "gameId": "31e81e4a50181633553a1cc4f91472de",
+      "startAt": "2026-12-01T01:10:00.000Z",
+      "home": {
+        "team": "Dallas Mavericks",
+        "restDays": 3,
+        "backToBack": false
+      },
+      "away": {
+        "team": "Boston Celtics",
+        "restDays": 2,
+        "backToBack": false
+      }
+    },
+    {
+      "gameId": "8d7d3f1801bfae92801ef12a01683623",
+      "startAt": "2026-12-01T01:10:00.000Z",
+      "home": {
+        "team": "Milwaukee Bucks",
+        "restDays": 2,
+        "backToBack": false
+      },
+      "away": {
+        "team": "San Antonio Spurs",
+        "restDays": 2,
+        "backToBack": false
+      }
+    },
+    {
+      "gameId": "6f9f1ab05990653e8c9b6dc806d9ecae",
+      "startAt": "2026-12-01T03:10:00.000Z",
+      "home": {
+        "team": "Sacramento Kings",
+        "restDays": 1,
+        "backToBack": true
+      },
+      "away": {
+        "team": "New Orleans Pelicans",
+        "restDays": 2,
+        "backToBack": false
+      }
+    },
+    {
+      "gameId": "9a5909940102f54ed4492ad19236373b",
+      "startAt": "2026-12-05T00:10:00.000Z",
+      "home": {
+        "team": "Atlanta Hawks",
+        "restDays": 6,
+        "backToBack": false
+      },
+      "away": {
+        "team": "Philadelphia 76ers",
+        "restDays": 6,
+        "backToBack": false
+      }
+    },
+    {
+      "gameId": "efc7c7c4a8de1f77ebb8ecd5d7282038",
+      "startAt": "2026-12-05T02:40:00.000Z",
+      "home": {
+        "team": "Dallas Mavericks",
+        "restDays": 7,
+        "backToBack": false
+      },
+      "away": {
+        "team": "San Antonio Spurs",
+        "restDays": 6,
+        "backToBack": false
+      }
+    },
+    {
+      "gameId": "660e53501179ad96e6e960f9b259529e",
+      "startAt": "2026-12-06T00:40:00.000Z",
+      "home": {
+        "team": "Detroit Pistons",
+        "restDays": 7,
+        "backToBack": false
+      },
+      "away": {
+        "team": "Boston Celtics",
+        "restDays": 7,
+        "backToBack": false
+      }
+    },
+    {
+      "gameId": "c831f17ecf92e2899770e70dd077daad",
+      "startAt": "2026-12-06T03:10:00.000Z",
+      "home": {
+        "team": "Portland Trail Blazers",
+        "restDays": 7,
+        "backToBack": false
+      },
+      "away": {
+        "team": "Memphis Grizzlies",
+        "restDays": 7,
+        "backToBack": false
+      }
+    }
+  ]
+}

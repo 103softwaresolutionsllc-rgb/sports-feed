@@ -1,0 +1,279 @@
+{
+  "contract": "team-ratings",
+  "v": 1,
+  "generatedAt": "2026-12-01T02:04:40.243Z",
+  "league": "NBA",
+  "season": "2026-2027",
+  "asOf": "2026-11-30",
+  "classification": "Estimated",
+  "inputsClassification": "Historical",
+  "method": {
+    "estimator": "Iterative least squares (Gauss-Seidel sweeps, alphabetical team order) fitting expectedPtsPer100(i vs j) = leagueAvgPtsPer100 + offAdj_i + defAdj_j; adjustments centred to mean 0 after convergence, with the removed means absorbed into leagueAvg.",
+    "possessionsNote": "Team possessions estimated per team-game as sum over players of (field_goal_attempts + 0.44 * free_throw_attempts + turnovers). The logs carry no offensive/defensive rebound split, so the textbook -offensiveRebounds term is omitted: the estimator overestimates possessions by roughly a team's offensive rebounds per game (~10% at NBA pace; mean estimated game possessions on this fit are printed in leagueAvgPossessionsPerGame, ~113 vs ~100 true). The bias is roughly symmetric across teams, so ordering and net ratings are barely affected, but per-100 LEVELS are scaled down by the same factor and must not be compared directly with ORB-corrected published per-100 figures. Game possessions = mean of the two team estimates, used for both teams.",
+    "homeCourt": {
+      "mode": "venue-neutral",
+      "estimatedFromData": false,
+      "note": "Home/away was not recoverable from the logs: archive snapshots use hex-hash gameIds and harvested raw payloads use API-Sports ids/seasons, neither of which joins the ESPN numeric game_ids in the logs. No home term was fitted; ratings are venue-neutral. homeCourtPtsPer100 is the engine constant converted, not an estimate.",
+      "engineHomeEdgePtsPerGame": 2.8,
+      "conversion": "engineHomeEdgePtsPerGame / leagueAvgPossessionsPerGame * 100"
+    },
+    "ridgeK": 5,
+    "ftaCoefficient": 0.44,
+    "convergenceTolerance": 1e-7,
+    "iterations": 52,
+    "finalMaxRatingChange": 8.128047923605664e-8,
+    "converged": true,
+    "droppedBreakdown": {
+      "total": 0,
+      "notExactlyTwoTeams": 0,
+      "nonPositivePossessions": 0
+    }
+  },
+  "leagueAvgPtsPer100": 100.093,
+  "leagueAvgPossessionsPerGame": 112.77,
+  "homeCourtPtsPer100": 2.483,
+  "gamesUsed": 296,
+  "gamesDropped": 0,
+  "teams": [
+    {
+      "team": "San Antonio Spurs",
+      "offRtg": 103.681,
+      "defRtg": 95.502,
+      "netRtg": 8.179,
+      "tempoPossPerGame": 112.428,
+      "games": 21
+    },
+    {
+      "team": "Minnesota Timberwolves",
+      "offRtg": 100.943,
+      "defRtg": 93.45,
+      "netRtg": 7.493,
+      "tempoPossPerGame": 114.331,
+      "games": 21
+    },
+    {
+      "team": "Houston Rockets",
+      "offRtg": 106.082,
+      "defRtg": 98.682,
+      "netRtg": 7.4,
+      "tempoPossPerGame": 111.033,
+      "games": 20
+    },
+    {
+      "team": "Portland Trail Blazers",
+      "offRtg": 102.822,
+      "defRtg": 96.765,
+      "netRtg": 6.058,
+      "tempoPossPerGame": 113.635,
+      "games": 20
+    },
+    {
+      "team": "Memphis Grizzlies",
+      "offRtg": 103.584,
+      "defRtg": 98.899,
+      "netRtg": 4.685,
+      "tempoPossPerGame": 112.922,
+      "games": 21
+    },
+    {
+      "team": "Boston Celtics",
+      "offRtg": 99.007,
+      "defRtg": 94.976,
+      "netRtg": 4.031,
+      "tempoPossPerGame": 111.208,
+      "games": 20
+    },
+    {
+      "team": "Los Angeles Lakers",
+      "offRtg": 102.586,
+      "defRtg": 98.828,
+      "netRtg": 3.758,
+      "tempoPossPerGame": 113.773,
+      "games": 20
+    },
+    {
+      "team": "New York Knicks",
+      "offRtg": 99.633,
+      "defRtg": 96.607,
+      "netRtg": 3.026,
+      "tempoPossPerGame": 109.162,
+      "games": 20
+    },
+    {
+      "team": "Detroit Pistons",
+      "offRtg": 99.538,
+      "defRtg": 96.814,
+      "netRtg": 2.723,
+      "tempoPossPerGame": 111.925,
+      "games": 19
+    },
+    {
+      "team": "Oklahoma City Thunder",
+      "offRtg": 99.913,
+      "defRtg": 97.97,
+      "netRtg": 1.943,
+      "tempoPossPerGame": 112.6,
+      "games": 20
+    },
+    {
+      "team": "Atlanta Hawks",
+      "offRtg": 98.629,
+      "defRtg": 96.856,
+      "netRtg": 1.773,
+      "tempoPossPerGame": 117.052,
+      "games": 19
+    },
+    {
+      "team": "Dallas Mavericks",
+      "offRtg": 99.754,
+      "defRtg": 98.145,
+      "netRtg": 1.61,
+      "tempoPossPerGame": 113.56,
+      "games": 19
+    },
+    {
+      "team": "Golden State Warriors",
+      "offRtg": 98.905,
+      "defRtg": 98.064,
+      "netRtg": 0.841,
+      "tempoPossPerGame": 112.879,
+      "games": 20
+    },
+    {
+      "team": "Denver Nuggets",
+      "offRtg": 102.567,
+      "defRtg": 101.806,
+      "netRtg": 0.761,
+      "tempoPossPerGame": 111.967,
+      "games": 18
+    },
+    {
+      "team": "Miami Heat",
+      "offRtg": 103.486,
+      "defRtg": 102.786,
+      "netRtg": 0.7,
+      "tempoPossPerGame": 114.788,
+      "games": 19
+    },
+    {
+      "team": "Toronto Raptors",
+      "offRtg": 100.951,
+      "defRtg": 100.605,
+      "netRtg": 0.346,
+      "tempoPossPerGame": 110.956,
+      "games": 19
+    },
+    {
+      "team": "Philadelphia 76ers",
+      "offRtg": 101.751,
+      "defRtg": 101.835,
+      "netRtg": -0.084,
+      "tempoPossPerGame": 110.893,
+      "games": 21
+    },
+    {
+      "team": "Phoenix Suns",
+      "offRtg": 100.332,
+      "defRtg": 100.806,
+      "netRtg": -0.474,
+      "tempoPossPerGame": 113.04,
+      "games": 19
+    },
+    {
+      "team": "Cleveland Cavaliers",
+      "offRtg": 102.761,
+      "defRtg": 103.444,
+      "netRtg": -0.684,
+      "tempoPossPerGame": 113.257,
+      "games": 20
+    },
+    {
+      "team": "Orlando Magic",
+      "offRtg": 99.647,
+      "defRtg": 102.202,
+      "netRtg": -2.555,
+      "tempoPossPerGame": 109.022,
+      "games": 19
+    },
+    {
+      "team": "Utah Jazz",
+      "offRtg": 97.479,
+      "defRtg": 100.127,
+      "netRtg": -2.649,
+      "tempoPossPerGame": 112.641,
+      "games": 21
+    },
+    {
+      "team": "Indiana Pacers",
+      "offRtg": 98.113,
+      "defRtg": 101.447,
+      "netRtg": -3.334,
+      "tempoPossPerGame": 112.458,
+      "games": 20
+    },
+    {
+      "team": "Chicago Bulls",
+      "offRtg": 99.205,
+      "defRtg": 103.031,
+      "netRtg": -3.826,
+      "tempoPossPerGame": 117.638,
+      "games": 19
+    },
+    {
+      "team": "Los Angeles Clippers",
+      "offRtg": 98.394,
+      "defRtg": 102.551,
+      "netRtg": -4.156,
+      "tempoPossPerGame": 112.138,
+      "games": 19
+    },
+    {
+      "team": "New Orleans Pelicans",
+      "offRtg": 98.646,
+      "defRtg": 103.635,
+      "netRtg": -4.988,
+      "tempoPossPerGame": 116.033,
+      "games": 21
+    },
+    {
+      "team": "Washington Wizards",
+      "offRtg": 97.798,
+      "defRtg": 102.859,
+      "netRtg": -5.06,
+      "tempoPossPerGame": 112.727,
+      "games": 20
+    },
+    {
+      "team": "Milwaukee Bucks",
+      "offRtg": 96.256,
+      "defRtg": 102.713,
+      "netRtg": -6.457,
+      "tempoPossPerGame": 114.779,
+      "games": 21
+    },
+    {
+      "team": "Sacramento Kings",
+      "offRtg": 97.53,
+      "defRtg": 104.118,
+      "netRtg": -6.588,
+      "tempoPossPerGame": 112.024,
+      "games": 19
+    },
+    {
+      "team": "Brooklyn Nets",
+      "offRtg": 99.017,
+      "defRtg": 106.097,
+      "netRtg": -7.08,
+      "tempoPossPerGame": 112.171,
+      "games": 19
+    },
+    {
+      "team": "Charlotte Hornets",
+      "offRtg": 93.772,
+      "defRtg": 101.165,
+      "netRtg": -7.393,
+      "tempoPossPerGame": 109.623,
+      "games": 18
+    }
+  ]
+}

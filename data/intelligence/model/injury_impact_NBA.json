@@ -1,0 +1,1243 @@
+{
+  "contract": "injury-impact",
+  "v": 1,
+  "generatedAt": "2026-12-01T02:05:12.300Z",
+  "league": "NBA",
+  "classification": "Estimated",
+  "sourceReportTimestamp": "2026-12-01T02:00:00+00:00",
+  "sourcePlayerValues": {
+    "contract": "player-values",
+    "v": 1,
+    "generatedAt": "2026-12-01T02:05:12.164Z",
+    "season": "2026-2027"
+  },
+  "statusWeights": {
+    "Out": 1,
+    "Doubtful": 0.5,
+    "Questionable": 0,
+    "Probable": 0,
+    "Available": 0
+  },
+  "method": {
+    "formula": "appliedPoints = statusWeights[status] * valuePointsPerGame; team pointsLost = sum(appliedPoints)",
+    "statusWeightRationale": "v1 prices only near-certain absences: Out = full value, Doubtful = half value. Questionable is genuinely uncertain and v1 applies 0 (documented v1 choice), as for Probable and Available.",
+    "join": "Join on player_id; records without player_id fall back to an exact full-name match against the NBA registry and are flagged matchedBy \"name\". A present-but-unknown player_id is never name-matched. Records matching no valued player are listed in unmatched with a reason — never silently dropped.",
+    "teamAttribution": "Team = record.team when it is a canonical team name from the player-values artifact; otherwise the record's own registry_team when canonical (collector defect: page headers such as \"Page 3\" and short names such as \"LA Clippers\" appear in record.team). Corrections are flagged per player as teamCorrectedFrom and counted in counts.teamNamesCorrected.",
+    "reversible": true,
+    "integrationPoint": "Points-denominated replacement for the coarse 0-3 injury level (injuryToLevel in model/utils/predictFlowEngine.js, 3.5 pts/level) at the model/services/board/boardEngineInputs.js seam. Documented only — NOT wired."
+  },
+  "counts": {
+    "recordsProcessed": 116,
+    "matchedById": 116,
+    "matchedByName": 0,
+    "unmatched": 0,
+    "teamNamesCorrected": 29
+  },
+  "teams": [
+    {
+      "team": "San Antonio Spurs",
+      "matchup": "SAS@MIL",
+      "gameDate": "11/30/2026",
+      "pointsLost": 26.243,
+      "players": [
+        {
+          "name": "Victor Wembanyama",
+          "player_id": "plyr-0409",
+          "status": "Out",
+          "valuePointsPerGame": 21.0789,
+          "appliedPoints": 21.0789,
+          "matchedBy": "id",
+          "teamCorrectedFrom": "Page 3"
+        },
+        {
+          "name": "Dylan Harper",
+          "player_id": "plyr-0402",
+          "status": "Out",
+          "valuePointsPerGame": 5.1641,
+          "appliedPoints": 5.1641,
+          "matchedBy": "id"
+        },
+        {
+          "name": "Keldon Johnson",
+          "player_id": "plyr-0403",
+          "status": "Available",
+          "valuePointsPerGame": 0,
+          "appliedPoints": 0,
+          "matchedBy": "id",
+          "teamCorrectedFrom": "Page 3"
+        },
+        {
+          "name": "Tobias Harris",
+          "player_id": "plyr-0498",
+          "status": "Out",
+          "valuePointsPerGame": 0,
+          "appliedPoints": 0,
+          "matchedBy": "id",
+          "valueNote": "insufficient_sample"
+        }
+      ]
+    },
+    {
+      "team": "Golden State Warriors",
+      "matchup": "UTA@GSW",
+      "gameDate": "12/01/2026",
+      "pointsLost": 13.347,
+      "players": [
+        {
+          "name": "Stephen Curry",
+          "player_id": "plyr-0145",
+          "status": "Out",
+          "valuePointsPerGame": 13.347,
+          "appliedPoints": 13.347,
+          "matchedBy": "id"
+        },
+        {
+          "name": "Brandin Podziemski",
+          "player_id": "plyr-0154",
+          "status": "Questionable",
+          "valuePointsPerGame": 1.6829,
+          "appliedPoints": 0,
+          "matchedBy": "id"
+        },
+        {
+          "name": "De'Anthony Melton",
+          "player_id": "plyr-0151",
+          "status": "Questionable",
+          "valuePointsPerGame": 0.5451,
+          "appliedPoints": 0,
+          "matchedBy": "id"
+        },
+        {
+          "name": "Gui Santos",
+          "player_id": "plyr-0156",
+          "status": "Questionable",
+          "valuePointsPerGame": 0.0877,
+          "appliedPoints": 0,
+          "matchedBy": "id"
+        },
+        {
+          "name": "Jimmy Butler III",
+          "player_id": "plyr-0479",
+          "status": "Out",
+          "valuePointsPerGame": 0,
+          "appliedPoints": 0,
+          "matchedBy": "id",
+          "valueNote": "insufficient_sample"
+        },
+        {
+          "name": "Kristaps Porzingis",
+          "player_id": "plyr-0481",
+          "status": "Out",
+          "valuePointsPerGame": 0,
+          "appliedPoints": 0,
+          "matchedBy": "id",
+          "valueNote": "insufficient_sample"
+        },
+        {
+          "name": "Moses Moody",
+          "player_id": "plyr-0480",
+          "status": "Out",
+          "valuePointsPerGame": 0,
+          "appliedPoints": 0,
+          "matchedBy": "id",
+          "valueNote": "insufficient_sample"
+        }
+      ]
+    },
+    {
+      "team": "Memphis Grizzlies",
+      "matchup": "MEM@PHI",
+      "gameDate": "12/01/2026",
+      "pointsLost": 8.6522,
+      "players": [
+        {
+          "name": "Cameron Boozer",
+          "player_id": "plyr-0206",
+          "status": "Out",
+          "valuePointsPerGame": 5.2024,
+          "appliedPoints": 5.2024,
+          "matchedBy": "id"
+        },
+        {
+          "name": "Zach Edey",
+          "player_id": "plyr-0208",
+          "status": "Out",
+          "valuePointsPerGame": 3.3275,
+          "appliedPoints": 3.3275,
+          "matchedBy": "id",
+          "teamCorrectedFrom": "Page 5"
+        },
+        {
+          "name": "Jerami Grant",
+          "player_id": "plyr-0209",
+          "status": "Out",
+          "valuePointsPerGame": 0.1223,
+          "appliedPoints": 0.1223,
+          "matchedBy": "id",
+          "teamCorrectedFrom": "Page 5"
+        },
+        {
+          "name": "GG Jackson",
+          "player_id": "plyr-0211",
+          "status": "Out",
+          "valuePointsPerGame": 0,
+          "appliedPoints": 0,
+          "matchedBy": "id",
+          "teamCorrectedFrom": "Page 5"
+        },
+        {
+          "name": "Isaiah Stewart",
+          "player_id": "plyr-0221",
+          "status": "Questionable",
+          "valuePointsPerGame": 3.0755,
+          "appliedPoints": 0,
+          "matchedBy": "id",
+          "teamCorrectedFrom": "Page 5"
+        },
+        {
+          "name": "Karim Lopez",
+          "player_id": "plyr-0213",
+          "status": "Out",
+          "valuePointsPerGame": 0,
+          "appliedPoints": 0,
+          "matchedBy": "id",
+          "teamCorrectedFrom": "Page 5",
+          "valueNote": "insufficient_sample"
+        },
+        {
+          "name": "Scotty Pippen Jr.",
+          "player_id": "plyr-0216",
+          "status": "Out",
+          "valuePointsPerGame": 0,
+          "appliedPoints": 0,
+          "matchedBy": "id",
+          "teamCorrectedFrom": "Page 5"
+        }
+      ]
+    },
+    {
+      "team": "Chicago Bulls",
+      "matchup": "NYK@CHI",
+      "gameDate": "12/01/2026",
+      "pointsLost": 7.9564,
+      "players": [
+        {
+          "name": "Norman Powell",
+          "player_id": "plyr-0074",
+          "status": "Out",
+          "valuePointsPerGame": 3.8776,
+          "appliedPoints": 3.8776,
+          "matchedBy": "id",
+          "teamCorrectedFrom": "Page 7"
+        },
+        {
+          "name": "Caleb Wilson",
+          "player_id": "plyr-0079",
+          "status": "Out",
+          "valuePointsPerGame": 3.3256,
+          "appliedPoints": 3.3256,
+          "matchedBy": "id",
+          "teamCorrectedFrom": "Page 7"
+        },
+        {
+          "name": "Jaylin Sellers",
+          "player_id": "plyr-0075",
+          "status": "Out",
+          "valuePointsPerGame": 0.7532,
+          "appliedPoints": 0.7532,
+          "matchedBy": "id",
+          "teamCorrectedFrom": "Page 7"
+        },
+        {
+          "name": "Josh Giddey",
+          "player_id": "plyr-0068",
+          "status": "Probable",
+          "valuePointsPerGame": 1.8306,
+          "appliedPoints": 0,
+          "matchedBy": "id"
+        },
+        {
+          "name": "Leonard Miller",
+          "player_id": "plyr-0072",
+          "status": "Questionable",
+          "valuePointsPerGame": 0.17,
+          "appliedPoints": 0,
+          "matchedBy": "id"
+        },
+        {
+          "name": "Tobe Awaka",
+          "player_id": "plyr-0063",
+          "status": "Out",
+          "valuePointsPerGame": 0,
+          "appliedPoints": 0,
+          "matchedBy": "id",
+          "valueNote": "insufficient_sample"
+        }
+      ]
+    },
+    {
+      "team": "Cleveland Cavaliers",
+      "matchup": "IND@CLE",
+      "gameDate": "12/01/2026",
+      "pointsLost": 7.2387,
+      "players": [
+        {
+          "name": "Evan Mobley",
+          "player_id": "plyr-0087",
+          "status": "Out",
+          "valuePointsPerGame": 5.5104,
+          "appliedPoints": 5.5104,
+          "matchedBy": "id"
+        },
+        {
+          "name": "Norchad Omier",
+          "player_id": "plyr-0088",
+          "status": "Out",
+          "valuePointsPerGame": 1.7283,
+          "appliedPoints": 1.7283,
+          "matchedBy": "id"
+        },
+        {
+          "name": "Nae'Qwan Tomlin",
+          "player_id": "plyr-0476",
+          "status": "Out",
+          "valuePointsPerGame": 0,
+          "appliedPoints": 0,
+          "matchedBy": "id",
+          "valueNote": "insufficient_sample"
+        }
+      ]
+    },
+    {
+      "team": "Philadelphia 76ers",
+      "matchup": "MEM@PHI",
+      "gameDate": "12/01/2026",
+      "pointsLost": 5.4357,
+      "players": [
+        {
+          "name": "Jaylen Brown",
+          "player_id": "plyr-0336",
+          "status": "Out",
+          "valuePointsPerGame": 5.4357,
+          "appliedPoints": 5.4357,
+          "matchedBy": "id"
+        },
+        {
+          "name": "Ariel Hukporti",
+          "player_id": "plyr-0492",
+          "status": "Out",
+          "valuePointsPerGame": 0,
+          "appliedPoints": 0,
+          "matchedBy": "id",
+          "valueNote": "insufficient_sample"
+        },
+        {
+          "name": "Dean Wade",
+          "player_id": "plyr-0348",
+          "status": "Out",
+          "valuePointsPerGame": 0,
+          "appliedPoints": 0,
+          "matchedBy": "id"
+        },
+        {
+          "name": "Dominick Barlow",
+          "player_id": "plyr-0491",
+          "status": "Probable",
+          "valuePointsPerGame": 0,
+          "appliedPoints": 0,
+          "matchedBy": "id",
+          "valueNote": "insufficient_sample"
+        },
+        {
+          "name": "Justin Edwards",
+          "player_id": "plyr-0339",
+          "status": "Out",
+          "valuePointsPerGame": 0,
+          "appliedPoints": 0,
+          "matchedBy": "id"
+        }
+      ]
+    },
+    {
+      "team": "Boston Celtics",
+      "matchup": "BOS@DAL",
+      "gameDate": "11/30/2026",
+      "pointsLost": 5.0064,
+      "players": [
+        {
+          "name": "Paul George",
+          "player_id": "plyr-0019",
+          "status": "Out",
+          "valuePointsPerGame": 5.0064,
+          "appliedPoints": 5.0064,
+          "matchedBy": "id"
+        },
+        {
+          "name": "Devin Carter",
+          "player_id": "plyr-0015",
+          "status": "Out",
+          "valuePointsPerGame": 0,
+          "appliedPoints": 0,
+          "matchedBy": "id",
+          "valueNote": "insufficient_sample"
+        },
+        {
+          "name": "Dillon Mitchell",
+          "player_id": "plyr-0023",
+          "status": "Out",
+          "valuePointsPerGame": 0,
+          "appliedPoints": 0,
+          "matchedBy": "id",
+          "valueNote": "insufficient_sample"
+        },
+        {
+          "name": "Mitchell Robinson",
+          "player_id": "plyr-0026",
+          "status": "Available",
+          "valuePointsPerGame": 0.824,
+          "appliedPoints": 0,
+          "matchedBy": "id"
+        }
+      ]
+    },
+    {
+      "team": "New Orleans Pelicans",
+      "matchup": "NOP@SAC",
+      "gameDate": "11/30/2026",
+      "pointsLost": 4.7942,
+      "players": [
+        {
+          "name": "Trey Murphy III",
+          "player_id": "plyr-0280",
+          "status": "Out",
+          "valuePointsPerGame": 3.0765,
+          "appliedPoints": 3.0765,
+          "matchedBy": "id"
+        },
+        {
+          "name": "Yves Missi",
+          "player_id": "plyr-0279",
+          "status": "Out",
+          "valuePointsPerGame": 1.0617,
+          "appliedPoints": 1.0617,
+          "matchedBy": "id"
+        },
+        {
+          "name": "Dejounte Murray",
+          "player_id": "plyr-0281",
+          "status": "Out",
+          "valuePointsPerGame": 0.656,
+          "appliedPoints": 0.656,
+          "matchedBy": "id"
+        },
+        {
+          "name": "Bennedict Mathurin",
+          "player_id": "plyr-0276",
+          "status": "Available",
+          "valuePointsPerGame": 0,
+          "appliedPoints": 0,
+          "matchedBy": "id"
+        },
+        {
+          "name": "Herbert Jones",
+          "player_id": "plyr-0274",
+          "status": "Out",
+          "valuePointsPerGame": 0,
+          "appliedPoints": 0,
+          "matchedBy": "id"
+        },
+        {
+          "name": "Jaron Pierre Jr.",
+          "player_id": "plyr-0282",
+          "status": "Available",
+          "valuePointsPerGame": 0,
+          "appliedPoints": 0,
+          "matchedBy": "id"
+        },
+        {
+          "name": "Julian Reese",
+          "player_id": "plyr-0285",
+          "status": "Out",
+          "valuePointsPerGame": 0,
+          "appliedPoints": 0,
+          "matchedBy": "id",
+          "valueNote": "insufficient_sample"
+        },
+        {
+          "name": "Malik Dia",
+          "player_id": "plyr-0271",
+          "status": "Out",
+          "valuePointsPerGame": 0,
+          "appliedPoints": 0,
+          "matchedBy": "id",
+          "valueNote": "insufficient_sample"
+        }
+      ]
+    },
+    {
+      "team": "Brooklyn Nets",
+      "matchup": "OKC@BKN",
+      "gameDate": "11/30/2026",
+      "pointsLost": 4.7558,
+      "players": [
+        {
+          "name": "Moritz Wagner",
+          "player_id": "plyr-0045",
+          "status": "Out",
+          "valuePointsPerGame": 2.5642,
+          "appliedPoints": 2.5642,
+          "matchedBy": "id"
+        },
+        {
+          "name": "Nolan Traore",
+          "player_id": "plyr-0044",
+          "status": "Out",
+          "valuePointsPerGame": 2.1916,
+          "appliedPoints": 2.1916,
+          "matchedBy": "id"
+        }
+      ]
+    },
+    {
+      "team": "Toronto Raptors",
+      "matchup": "TOR@HOU",
+      "gameDate": "12/01/2026",
+      "pointsLost": 4.3675,
+      "players": [
+        {
+          "name": "RJ Barrett",
+          "player_id": "plyr-0412",
+          "status": "Out",
+          "valuePointsPerGame": 4.3675,
+          "appliedPoints": 4.3675,
+          "matchedBy": "id"
+        },
+        {
+          "name": "Allen Graves",
+          "player_id": "plyr-0415",
+          "status": "Questionable",
+          "valuePointsPerGame": 0,
+          "appliedPoints": 0,
+          "matchedBy": "id"
+        },
+        {
+          "name": "Kawhi Leonard",
+          "player_id": "plyr-0417",
+          "status": "Out",
+          "valuePointsPerGame": 0,
+          "appliedPoints": 0,
+          "matchedBy": "id",
+          "valueNote": "insufficient_sample"
+        }
+      ]
+    },
+    {
+      "team": "Portland Trail Blazers",
+      "matchup": "MIN@POR",
+      "gameDate": "12/01/2026",
+      "pointsLost": 4.1757,
+      "players": [
+        {
+          "name": "Damian Lillard",
+          "player_id": "plyr-0375",
+          "status": "Out",
+          "valuePointsPerGame": 4.1757,
+          "appliedPoints": 4.1757,
+          "matchedBy": "id",
+          "teamCorrectedFrom": "Page 9"
+        },
+        {
+          "name": "Chris Youngblood",
+          "player_id": "plyr-0380",
+          "status": "Questionable",
+          "valuePointsPerGame": 0,
+          "appliedPoints": 0,
+          "matchedBy": "id",
+          "teamCorrectedFrom": "Page 9"
+        },
+        {
+          "name": "Deni Avdija",
+          "player_id": "plyr-0365",
+          "status": "Questionable",
+          "valuePointsPerGame": 8.9995,
+          "appliedPoints": 0,
+          "matchedBy": "id"
+        },
+        {
+          "name": "Robert Williams III",
+          "player_id": "plyr-0379",
+          "status": "Questionable",
+          "valuePointsPerGame": 3.6975,
+          "appliedPoints": 0,
+          "matchedBy": "id",
+          "teamCorrectedFrom": "Page 9"
+        },
+        {
+          "name": "Shaedon Sharpe",
+          "player_id": "plyr-0495",
+          "status": "Out",
+          "valuePointsPerGame": 0,
+          "appliedPoints": 0,
+          "matchedBy": "id",
+          "teamCorrectedFrom": "Page 9",
+          "valueNote": "insufficient_sample"
+        },
+        {
+          "name": "Vit Krejci",
+          "player_id": "plyr-0374",
+          "status": "Out",
+          "valuePointsPerGame": 0,
+          "appliedPoints": 0,
+          "matchedBy": "id"
+        }
+      ]
+    },
+    {
+      "team": "Oklahoma City Thunder",
+      "matchup": "OKC@BKN",
+      "gameDate": "11/30/2026",
+      "pointsLost": 3.7914,
+      "players": [
+        {
+          "name": "Aday Mara",
+          "player_id": "plyr-0311",
+          "status": "Out",
+          "valuePointsPerGame": 3.7914,
+          "appliedPoints": 3.7914,
+          "matchedBy": "id"
+        },
+        {
+          "name": "Cason Wallace",
+          "player_id": "plyr-0317",
+          "status": "Out",
+          "valuePointsPerGame": 0,
+          "appliedPoints": 0,
+          "matchedBy": "id",
+          "teamCorrectedFrom": "Page 2",
+          "valueNote": "insufficient_sample"
+        },
+        {
+          "name": "Chet Holmgren",
+          "player_id": "plyr-0310",
+          "status": "Out",
+          "valuePointsPerGame": 0,
+          "appliedPoints": 0,
+          "matchedBy": "id",
+          "valueNote": "insufficient_sample"
+        },
+        {
+          "name": "Jalen Williams",
+          "player_id": "plyr-0318",
+          "status": "Out",
+          "valuePointsPerGame": 0,
+          "appliedPoints": 0,
+          "matchedBy": "id",
+          "teamCorrectedFrom": "Page 2",
+          "valueNote": "insufficient_sample"
+        },
+        {
+          "name": "Jaylin Williams",
+          "player_id": "plyr-0319",
+          "status": "Out",
+          "valuePointsPerGame": 0,
+          "appliedPoints": 0,
+          "matchedBy": "id",
+          "teamCorrectedFrom": "Page 2"
+        },
+        {
+          "name": "Nikola Topic",
+          "player_id": "plyr-0316",
+          "status": "Out",
+          "valuePointsPerGame": 0,
+          "appliedPoints": 0,
+          "matchedBy": "id",
+          "teamCorrectedFrom": "Page 2",
+          "valueNote": "insufficient_sample"
+        }
+      ]
+    },
+    {
+      "team": "Utah Jazz",
+      "matchup": "UTA@GSW",
+      "gameDate": "12/01/2026",
+      "pointsLost": 3.2882,
+      "players": [
+        {
+          "name": "Lauri Markkanen",
+          "player_id": "plyr-0434",
+          "status": "Out",
+          "valuePointsPerGame": 3.2882,
+          "appliedPoints": 3.2882,
+          "matchedBy": "id",
+          "teamCorrectedFrom": "Page 8"
+        },
+        {
+          "name": "Harrison Ingram",
+          "player_id": "plyr-0501",
+          "status": "Out",
+          "valuePointsPerGame": 0,
+          "appliedPoints": 0,
+          "matchedBy": "id",
+          "valueNote": "insufficient_sample"
+        },
+        {
+          "name": "Jaren Jackson Jr.",
+          "player_id": "plyr-0433",
+          "status": "Out",
+          "valuePointsPerGame": 0,
+          "appliedPoints": 0,
+          "matchedBy": "id",
+          "valueNote": "insufficient_sample"
+        },
+        {
+          "name": "Jonas Aidoo",
+          "player_id": "plyr-3695",
+          "status": "Out",
+          "valuePointsPerGame": 0,
+          "appliedPoints": 0,
+          "matchedBy": "id",
+          "valueNote": "insufficient_sample"
+        },
+        {
+          "name": "Kobe Bufkin",
+          "player_id": "plyr-0500",
+          "status": "Out",
+          "valuePointsPerGame": 0,
+          "appliedPoints": 0,
+          "matchedBy": "id",
+          "valueNote": "insufficient_sample"
+        },
+        {
+          "name": "Svi Mykhailiuk",
+          "player_id": "plyr-0435",
+          "status": "Out",
+          "valuePointsPerGame": 0,
+          "appliedPoints": 0,
+          "matchedBy": "id",
+          "teamCorrectedFrom": "Page 8"
+        }
+      ]
+    },
+    {
+      "team": "Atlanta Hawks",
+      "matchup": "ATL@MIA",
+      "gameDate": "12/01/2026",
+      "pointsLost": 3.2448,
+      "players": [
+        {
+          "name": "CJ McCollum",
+          "player_id": "plyr-0011",
+          "status": "Out",
+          "valuePointsPerGame": 2.0482,
+          "appliedPoints": 2.0482,
+          "matchedBy": "id",
+          "teamCorrectedFrom": "Page 6"
+        },
+        {
+          "name": "Jock Landale",
+          "player_id": "plyr-0010",
+          "status": "Out",
+          "valuePointsPerGame": 1.1966,
+          "appliedPoints": 1.1966,
+          "matchedBy": "id"
+        },
+        {
+          "name": "Asa Newell",
+          "player_id": "plyr-0012",
+          "status": "Out",
+          "valuePointsPerGame": 0,
+          "appliedPoints": 0,
+          "matchedBy": "id",
+          "teamCorrectedFrom": "Page 6"
+        },
+        {
+          "name": "Jalen Wilson",
+          "player_id": "plyr-0472",
+          "status": "Doubtful",
+          "valuePointsPerGame": 0,
+          "appliedPoints": 0,
+          "matchedBy": "id",
+          "teamCorrectedFrom": "Page 6",
+          "valueNote": "insufficient_sample"
+        },
+        {
+          "name": "Mouhamed Gueye",
+          "player_id": "plyr-0471",
+          "status": "Out",
+          "valuePointsPerGame": 0,
+          "appliedPoints": 0,
+          "matchedBy": "id",
+          "valueNote": "insufficient_sample"
+        }
+      ]
+    },
+    {
+      "team": "Sacramento Kings",
+      "matchup": "NOP@SAC",
+      "gameDate": "11/30/2026",
+      "pointsLost": 3.2265,
+      "players": [
+        {
+          "name": "Zach LaVine",
+          "player_id": "plyr-0387",
+          "status": "Out",
+          "valuePointsPerGame": 3.2265,
+          "appliedPoints": 3.2265,
+          "matchedBy": "id"
+        },
+        {
+          "name": "Jonathan Mogbo",
+          "player_id": "plyr-0388",
+          "status": "Out",
+          "valuePointsPerGame": 0,
+          "appliedPoints": 0,
+          "matchedBy": "id"
+        },
+        {
+          "name": "Maxime Raynaud",
+          "player_id": "plyr-0497",
+          "status": "Out",
+          "valuePointsPerGame": 0,
+          "appliedPoints": 0,
+          "matchedBy": "id",
+          "valueNote": "insufficient_sample"
+        },
+        {
+          "name": "Sean Pedulla",
+          "player_id": "plyr-0496",
+          "status": "Out",
+          "valuePointsPerGame": 0,
+          "appliedPoints": 0,
+          "matchedBy": "id",
+          "valueNote": "insufficient_sample"
+        }
+      ]
+    },
+    {
+      "team": "Minnesota Timberwolves",
+      "matchup": "MIN@POR",
+      "gameDate": "12/01/2026",
+      "pointsLost": 3.1167,
+      "players": [
+        {
+          "name": "LaMelo Ball",
+          "player_id": "plyr-0255",
+          "status": "Out",
+          "valuePointsPerGame": 3.1167,
+          "appliedPoints": 3.1167,
+          "matchedBy": "id"
+        },
+        {
+          "name": "Anthony Edwards",
+          "player_id": "plyr-0259",
+          "status": "Out",
+          "valuePointsPerGame": 0,
+          "appliedPoints": 0,
+          "matchedBy": "id",
+          "valueNote": "insufficient_sample"
+        },
+        {
+          "name": "Donte DiVincenzo",
+          "player_id": "plyr-0488",
+          "status": "Out",
+          "valuePointsPerGame": 0,
+          "appliedPoints": 0,
+          "matchedBy": "id",
+          "valueNote": "insufficient_sample"
+        },
+        {
+          "name": "Jaylen Clark",
+          "player_id": "plyr-0257",
+          "status": "Out",
+          "valuePointsPerGame": 0,
+          "appliedPoints": 0,
+          "matchedBy": "id"
+        },
+        {
+          "name": "Joan Beringer",
+          "player_id": "plyr-0256",
+          "status": "Available",
+          "valuePointsPerGame": 1.3876,
+          "appliedPoints": 0,
+          "matchedBy": "id"
+        }
+      ]
+    },
+    {
+      "team": "Milwaukee Bucks",
+      "matchup": "SAS@MIL",
+      "gameDate": "11/30/2026",
+      "pointsLost": 2.7247,
+      "players": [
+        {
+          "name": "Jaime Jaquez Jr.",
+          "player_id": "plyr-0245",
+          "status": "Out",
+          "valuePointsPerGame": 1.771,
+          "appliedPoints": 1.771,
+          "matchedBy": "id"
+        },
+        {
+          "name": "Kasparas Jakucionis",
+          "player_id": "plyr-0244",
+          "status": "Out",
+          "valuePointsPerGame": 0.9537,
+          "appliedPoints": 0.9537,
+          "matchedBy": "id"
+        },
+        {
+          "name": "Bogoljub Markovic",
+          "player_id": "plyr-0248",
+          "status": "Out",
+          "valuePointsPerGame": 0,
+          "appliedPoints": 0,
+          "matchedBy": "id",
+          "valueNote": "insufficient_sample"
+        },
+        {
+          "name": "Cormac Ryan",
+          "player_id": "plyr-0486",
+          "status": "Out",
+          "valuePointsPerGame": 0,
+          "appliedPoints": 0,
+          "matchedBy": "id",
+          "valueNote": "insufficient_sample"
+        },
+        {
+          "name": "Kam Jones",
+          "player_id": "plyr-0485",
+          "status": "Out",
+          "valuePointsPerGame": 0,
+          "appliedPoints": 0,
+          "matchedBy": "id",
+          "valueNote": "insufficient_sample"
+        },
+        {
+          "name": "Myles Turner",
+          "player_id": "plyr-0253",
+          "status": "Out",
+          "valuePointsPerGame": 0,
+          "appliedPoints": 0,
+          "matchedBy": "id"
+        }
+      ]
+    },
+    {
+      "team": "New York Knicks",
+      "matchup": "NYK@CHI",
+      "gameDate": "12/01/2026",
+      "pointsLost": 1.6341,
+      "players": [
+        {
+          "name": "Andre Drummond",
+          "player_id": "plyr-0296",
+          "status": "Out",
+          "valuePointsPerGame": 1.6341,
+          "appliedPoints": 1.6341,
+          "matchedBy": "id"
+        },
+        {
+          "name": "Jordan Clarkson",
+          "player_id": "plyr-0293",
+          "status": "Questionable",
+          "valuePointsPerGame": 0.421,
+          "appliedPoints": 0,
+          "matchedBy": "id"
+        },
+        {
+          "name": "Josh Hart",
+          "player_id": "plyr-0297",
+          "status": "Questionable",
+          "valuePointsPerGame": 0,
+          "appliedPoints": 0,
+          "matchedBy": "id"
+        }
+      ]
+    },
+    {
+      "team": "Houston Rockets",
+      "matchup": "LAL@HOU",
+      "gameDate": "11/30/2026",
+      "pointsLost": 0.6307,
+      "players": [
+        {
+          "name": "Isaiah Crawford",
+          "player_id": "plyr-0161",
+          "status": "Out",
+          "valuePointsPerGame": 0.6307,
+          "appliedPoints": 0.6307,
+          "matchedBy": "id"
+        },
+        {
+          "name": "Julian Phillips",
+          "player_id": "plyr-0482",
+          "status": "Out",
+          "valuePointsPerGame": 0,
+          "appliedPoints": 0,
+          "matchedBy": "id",
+          "valueNote": "insufficient_sample"
+        },
+        {
+          "name": "Steven Adams",
+          "player_id": "plyr-0158",
+          "status": "Available",
+          "valuePointsPerGame": 1.0941,
+          "appliedPoints": 0,
+          "matchedBy": "id"
+        }
+      ]
+    },
+    {
+      "team": "Dallas Mavericks",
+      "matchup": "BOS@DAL",
+      "gameDate": "11/30/2026",
+      "pointsLost": 0,
+      "players": [
+        {
+          "name": "Caleb Martin",
+          "player_id": "plyr-0106",
+          "status": "Out",
+          "valuePointsPerGame": 0,
+          "appliedPoints": 0,
+          "matchedBy": "id"
+        },
+        {
+          "name": "Daniel Gafford",
+          "player_id": "plyr-0100",
+          "status": "Available",
+          "valuePointsPerGame": 3.2903,
+          "appliedPoints": 0,
+          "matchedBy": "id"
+        },
+        {
+          "name": "Dereck Lively II",
+          "player_id": "plyr-0477",
+          "status": "Out",
+          "valuePointsPerGame": 0,
+          "appliedPoints": 0,
+          "matchedBy": "id",
+          "valueNote": "insufficient_sample"
+        },
+        {
+          "name": "Sergio de Larrea",
+          "player_id": "plyr-0098",
+          "status": "Out",
+          "valuePointsPerGame": 0,
+          "appliedPoints": 0,
+          "matchedBy": "id",
+          "valueNote": "insufficient_sample"
+        },
+        {
+          "name": "Tobi Lawal",
+          "player_id": "plyr-0104",
+          "status": "Out",
+          "valuePointsPerGame": 0,
+          "appliedPoints": 0,
+          "matchedBy": "id",
+          "valueNote": "insufficient_sample"
+        }
+      ]
+    },
+    {
+      "team": "Indiana Pacers",
+      "matchup": "IND@CLE",
+      "gameDate": "12/01/2026",
+      "pointsLost": 0,
+      "players": [
+        {
+          "name": "Ben Sheppard",
+          "player_id": "plyr-0182",
+          "status": "Out",
+          "valuePointsPerGame": 0,
+          "appliedPoints": 0,
+          "matchedBy": "id",
+          "valueNote": "insufficient_sample"
+        },
+        {
+          "name": "Johnny Furphy",
+          "player_id": "plyr-0483",
+          "status": "Out",
+          "valuePointsPerGame": 0,
+          "appliedPoints": 0,
+          "matchedBy": "id",
+          "valueNote": "insufficient_sample"
+        },
+        {
+          "name": "T.J. McConnell",
+          "player_id": "plyr-0177",
+          "status": "Questionable",
+          "valuePointsPerGame": 2.6289,
+          "appliedPoints": 0,
+          "matchedBy": "id"
+        },
+        {
+          "name": "Tyrese Haliburton",
+          "player_id": "plyr-0174",
+          "status": "Probable",
+          "valuePointsPerGame": 0,
+          "appliedPoints": 0,
+          "matchedBy": "id",
+          "valueNote": "insufficient_sample"
+        }
+      ]
+    },
+    {
+      "team": "Los Angeles Clippers",
+      "matchup": "LAC@PHX",
+      "gameDate": "12/01/2026",
+      "pointsLost": 0,
+      "players": [
+        {
+          "name": "Bradley Beal",
+          "player_id": "plyr-0505",
+          "status": "Out",
+          "valuePointsPerGame": 0,
+          "appliedPoints": 0,
+          "matchedBy": "id",
+          "teamCorrectedFrom": "LA Clippers",
+          "valueNote": "insufficient_sample"
+        },
+        {
+          "name": "Cam Christie",
+          "player_id": "plyr-0455",
+          "status": "Out",
+          "valuePointsPerGame": 0,
+          "appliedPoints": 0,
+          "matchedBy": "id",
+          "teamCorrectedFrom": "LA Clippers",
+          "valueNote": "insufficient_sample"
+        },
+        {
+          "name": "Jordan Miller",
+          "player_id": "plyr-0507",
+          "status": "Out",
+          "valuePointsPerGame": 0,
+          "appliedPoints": 0,
+          "matchedBy": "id",
+          "teamCorrectedFrom": "LA Clippers",
+          "valueNote": "insufficient_sample"
+        },
+        {
+          "name": "Nick Martinelli",
+          "player_id": "plyr-0463",
+          "status": "Out",
+          "valuePointsPerGame": 0,
+          "appliedPoints": 0,
+          "matchedBy": "id",
+          "teamCorrectedFrom": "LA Clippers",
+          "valueNote": "insufficient_sample"
+        },
+        {
+          "name": "Yanic Konan Niederhauser",
+          "player_id": "plyr-0465",
+          "status": "Questionable",
+          "valuePointsPerGame": 0,
+          "appliedPoints": 0,
+          "matchedBy": "id",
+          "teamCorrectedFrom": "LA Clippers"
+        }
+      ]
+    },
+    {
+      "team": "Los Angeles Lakers",
+      "matchup": "LAL@HOU",
+      "gameDate": "11/30/2026",
+      "pointsLost": 0,
+      "players": [
+        {
+          "name": "Bronny James",
+          "player_id": "plyr-0194",
+          "status": "Out",
+          "valuePointsPerGame": 0,
+          "appliedPoints": 0,
+          "matchedBy": "id",
+          "valueNote": "insufficient_sample"
+        },
+        {
+          "name": "Quentin Grimes",
+          "player_id": "plyr-0192",
+          "status": "Available",
+          "valuePointsPerGame": 0,
+          "appliedPoints": 0,
+          "matchedBy": "id"
+        }
+      ]
+    },
+    {
+      "team": "Miami Heat",
+      "matchup": "ATL@MIA",
+      "gameDate": "12/01/2026",
+      "pointsLost": 0,
+      "players": [
+        {
+          "name": "Andrew Wiggins",
+          "player_id": "plyr-0238",
+          "status": "Available",
+          "valuePointsPerGame": 0,
+          "appliedPoints": 0,
+          "matchedBy": "id"
+        },
+        {
+          "name": "Giannis Antetokounmpo",
+          "player_id": "plyr-0224",
+          "status": "Questionable",
+          "valuePointsPerGame": 17.1707,
+          "appliedPoints": 0,
+          "matchedBy": "id"
+        },
+        {
+          "name": "Pelle Larsson",
+          "player_id": "plyr-0232",
+          "status": "Questionable",
+          "valuePointsPerGame": 0,
+          "appliedPoints": 0,
+          "matchedBy": "id"
+        },
+        {
+          "name": "Simone Fontecchio",
+          "player_id": "plyr-0227",
+          "status": "Available",
+          "valuePointsPerGame": 0,
+          "appliedPoints": 0,
+          "matchedBy": "id"
+        },
+        {
+          "name": "Tre Donaldson",
+          "player_id": "plyr-0226",
+          "status": "Out",
+          "valuePointsPerGame": 0,
+          "appliedPoints": 0,
+          "matchedBy": "id",
+          "valueNote": "insufficient_sample"
+        },
+        {
+          "name": "Vladislav Goldin",
+          "player_id": "plyr-0484",
+          "status": "Out",
+          "valuePointsPerGame": 0,
+          "appliedPoints": 0,
+          "matchedBy": "id",
+          "valueNote": "insufficient_sample"
+        }
+      ]
+    },
+    {
+      "team": "Phoenix Suns",
+      "matchup": "LAC@PHX",
+      "gameDate": "12/01/2026",
+      "pointsLost": 0,
+      "players": [
+        {
+          "name": "Mark Williams",
+          "player_id": "plyr-0494",
+          "status": "Out",
+          "valuePointsPerGame": 0,
+          "appliedPoints": 0,
+          "matchedBy": "id",
+          "valueNote": "insufficient_sample"
+        }
+      ]
+    }
+  ],
+  "unmatched": []
+}

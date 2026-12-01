@@ -1,0 +1,227 @@
+{
+  "generatedAt": "2026-12-01T02:06:03.756Z",
+  "league": "NFL",
+  "classification": "Estimated",
+  "sourceArchive": "feed-2026-12-01T01-30-00-743Z.json",
+  "adjustment": {
+    "description": "Applied by the existing engine (computePreGameModel): restEdge = (homeRestDays − awayRestDays) × 0.4 points toward the better-rested team; rest clamped to [0,4]; unknown rest defaults to 2; maximum differential effect ±1.6 points",
+    "coefficientPointsPerRestDay": 0.4,
+    "clamp": [
+      0,
+      4
+    ],
+    "defaultWhenUnknown": 2
+  },
+  "games": [
+    {
+      "gameId": "2cdaecba7c0bff9b58a48a82e6ee17a7",
+      "startAt": "2026-12-01T01:15:00.000Z",
+      "home": {
+        "team": "Tampa Bay Buccaneers",
+        "restDays": 22,
+        "backToBack": false
+      },
+      "away": {
+        "team": "Carolina Panthers",
+        "restDays": 16,
+        "backToBack": false
+      }
+    },
+    {
+      "gameId": "06e52a676b516186989e3b181a37c8a7",
+      "startAt": "2026-12-04T01:15:00.000Z",
+      "home": {
+        "team": "Los Angeles Rams",
+        "restDays": 19,
+        "backToBack": false
+      },
+      "away": {
+        "team": "Kansas City Chiefs",
+        "restDays": 19,
+        "backToBack": false
+      }
+    },
+    {
+      "gameId": "c94419ba8fb818fc36a5b21b526aab75",
+      "startAt": "2026-12-06T18:00:00.000Z",
+      "home": {
+        "team": "Atlanta Falcons",
+        "restDays": 21,
+        "backToBack": false
+      },
+      "away": {
+        "team": "Detroit Lions",
+        "restDays": 21,
+        "backToBack": false
+      }
+    },
+    {
+      "gameId": "0236f9aa68d65ea03bd1ca025b749c20",
+      "startAt": "2026-12-06T18:00:00.000Z",
+      "home": {
+        "team": "Chicago Bears",
+        "restDays": 27,
+        "backToBack": false
+      },
+      "away": {
+        "team": "Jacksonville Jaguars",
+        "restDays": 21,
+        "backToBack": false
+      }
+    },
+    {
+      "gameId": "b447fab53534af892f98a74eae26c1c6",
+      "startAt": "2026-12-06T18:00:00.000Z",
+      "home": {
+        "team": "Cleveland Browns",
+        "restDays": 21,
+        "backToBack": false
+      },
+      "away": {
+        "team": "Cincinnati Bengals",
+        "restDays": 20,
+        "backToBack": false
+      }
+    },
+    {
+      "gameId": "9a55467e1cd6310ae2af20d8154612e1",
+      "startAt": "2026-12-06T18:00:00.000Z",
+      "home": {
+        "team": "Denver Broncos",
+        "restDays": 28,
+        "backToBack": false
+      },
+      "away": {
+        "team": "Miami Dolphins",
+        "restDays": 21,
+        "backToBack": false
+      }
+    },
+    {
+      "gameId": "1ccb61b811b7aae4270df22a67e6459f",
+      "startAt": "2026-12-06T18:00:00.000Z",
+      "home": {
+        "team": "New Orleans Saints",
+        "restDays": 21,
+        "backToBack": false
+      },
+      "away": {
+        "team": "Green Bay Packers",
+        "restDays": 21,
+        "backToBack": false
+      }
+    },
+    {
+      "gameId": "f8a92363386bd337975650879086cca6",
+      "startAt": "2026-12-06T18:00:00.000Z",
+      "home": {
+        "team": "Tampa Bay Buccaneers",
+        "restDays": 27,
+        "backToBack": false
+      },
+      "away": {
+        "team": "Los Angeles Chargers",
+        "restDays": 19,
+        "backToBack": false
+      }
+    },
+    {
+      "gameId": "a5495c3360b3bb13da76ba23a675c9ef",
+      "startAt": "2026-12-06T18:00:00.000Z",
+      "home": {
+        "team": "New York Giants",
+        "restDays": 23,
+        "backToBack": false
+      },
+      "away": {
+        "team": "San Francisco 49ers",
+        "restDays": 21,
+        "backToBack": false
+      }
+    },
+    {
+      "gameId": "ae3429e95ee704c7fd001cade20072d0",
+      "startAt": "2026-12-06T18:00:00.000Z",
+      "home": {
+        "team": "Tennessee Titans",
+        "restDays": 21,
+        "backToBack": false
+      },
+      "away": {
+        "team": "Washington Commanders",
+        "restDays": 23,
+        "backToBack": false
+      }
+    },
+    {
+      "gameId": "f4897f48a5351881280f7598bd826408",
+      "startAt": "2026-12-06T21:05:00.000Z",
+      "home": {
+        "team": "Arizona Cardinals",
+        "restDays": 21,
+        "backToBack": false
+      },
+      "away": {
+        "team": "Philadelphia Eagles",
+        "restDays": 28,
+        "backToBack": false
+      }
+    },
+    {
+      "gameId": "4116dbff75ab7957b69c2152f204b74d",
+      "startAt": "2026-12-06T21:25:00.000Z",
+      "home": {
+        "team": "New England Patriots",
+        "restDays": 21,
+        "backToBack": false
+      },
+      "away": {
+        "team": "Buffalo Bills",
+        "restDays": 21,
+        "backToBack": false
+      }
+    },
+    {
+      "gameId": "c186c605febd6370b292469c9151cfb3",
+      "startAt": "2026-12-06T21:25:00.000Z",
+      "home": {
+        "team": "Minnesota Vikings",
+        "restDays": 21,
+        "backToBack": false
+      },
+      "away": {
+        "team": "Carolina Panthers",
+        "restDays": 21,
+        "backToBack": false
+      }
+    },
+    {
+      "gameId": "26bf8e165d2d273ed0772a355f07ab16",
+      "startAt": "2026-12-07T01:20:00.000Z",
+      "home": {
+        "team": "Pittsburgh Steelers",
+        "restDays": 21,
+        "backToBack": false
+      },
+      "away": {
+        "team": "Houston Texans",
+        "restDays": 17,
+        "backToBack": false
+      }
+    },
+    {
+      "gameId": "0db4646c964ecdff19957373fe707546",
+      "startAt": "2026-12-08T01:15:00.000Z",
+      "home": {
+        "team": "Seattle Seahawks",
+        "restDays": 23,
+        "backToBack": false
+      },
+      "away": {
+        "team": "Dallas Cowboys",
+        "restDays": 23,
+        "backToBack": false
+      }
+    }
+  ]
+}

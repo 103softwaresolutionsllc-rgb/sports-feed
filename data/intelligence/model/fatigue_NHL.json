@@ -1,0 +1,87 @@
+{
+  "generatedAt": "2026-12-01T02:06:03.756Z",
+  "league": "NHL",
+  "classification": "Estimated",
+  "sourceArchive": "feed-2026-12-01T01-30-00-743Z.json",
+  "adjustment": {
+    "description": "Applied by the existing engine (computePreGameModel): restEdge = (homeRestDays − awayRestDays) × 0.4 points toward the better-rested team; rest clamped to [0,4]; unknown rest defaults to 2; maximum differential effect ±1.6 points",
+    "coefficientPointsPerRestDay": 0.4,
+    "clamp": [
+      0,
+      4
+    ],
+    "defaultWhenUnknown": 2
+  },
+  "games": [
+    {
+      "gameId": "e57f7eecd0a73bcdc59c19bbfac0a67e",
+      "startAt": "2026-12-01T00:09:00.000Z",
+      "home": {
+        "team": "New York Rangers",
+        "restDays": 3,
+        "backToBack": false
+      },
+      "away": {
+        "team": "Carolina Hurricanes",
+        "restDays": 3,
+        "backToBack": false
+      }
+    },
+    {
+      "gameId": "92e7c1d160b09ee3dd29c68a141d2029",
+      "startAt": "2026-12-01T00:10:00.000Z",
+      "home": {
+        "team": "Pittsburgh Penguins",
+        "restDays": 3,
+        "backToBack": false
+      },
+      "away": {
+        "team": "Columbus Blue Jackets",
+        "restDays": 4,
+        "backToBack": false
+      }
+    },
+    {
+      "gameId": "c4b95270452b6b1f7d3e24b0ebbc92a6",
+      "startAt": "2026-12-01T00:39:00.000Z",
+      "home": {
+        "team": "Toronto Maple Leafs",
+        "restDays": 3,
+        "backToBack": false
+      },
+      "away": {
+        "team": "Philadelphia Flyers",
+        "restDays": 3,
+        "backToBack": false
+      }
+    },
+    {
+      "gameId": "e50f9ea415b1d9ac72776dc7b15ecdc2",
+      "startAt": "2026-12-01T00:40:00.000Z",
+      "home": {
+        "team": "Winnipeg Jets",
+        "restDays": 3,
+        "backToBack": false
+      },
+      "away": {
+        "team": "Chicago Blackhawks",
+        "restDays": 2,
+        "backToBack": false
+      }
+    },
+    {
+      "gameId": "0c0256e4976c6cc2f31e529e734f2831",
+      "startAt": "2026-12-01T02:40:00.000Z",
+      "home": {
+        "team": "Utah Mammoth",
+        "restDays": 3,
+        "backToBack": false
+      },
+      "away": {
+        "team": "Montréal Canadiens",
+        "restDays": 3,
+        "backToBack": false
+      }
+    }
+  ]
+}

@@ -2,7 +2,7 @@
   "source": "espn-fallback",
   "sport": "NHL",
   "month": "2026-11",
-  "fetchedAt": "2026-11-18T08:47:21.864Z",
+  "fetchedAt": "2026-12-01T02:03:19.236Z",
   "url": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard?dates=202611&limit=1000",
   "games": [
     {
@@ -940,6 +940,702 @@
       "away": "Calgary Flames",
       "homeScore": 2,
       "awayScore": 5
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-19T00:30Z",
+      "home": "Detroit Red Wings",
+      "away": "Boston Bruins",
+      "homeScore": 1,
+      "awayScore": 4
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-19T00:30Z",
+      "home": "New Jersey Devils",
+      "away": "Montreal Canadiens",
+      "homeScore": 2,
+      "awayScore": 3
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-19T03:00Z",
+      "home": "Utah Mammoth",
+      "away": "Colorado Avalanche",
+      "homeScore": 4,
+      "awayScore": 1
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-20T00:00Z",
+      "home": "Toronto Maple Leafs",
+      "away": "Los Angeles Kings",
+      "homeScore": 3,
+      "awayScore": 4
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-20T00:00Z",
+      "home": "Ottawa Senators",
+      "away": "Philadelphia Flyers",
+      "homeScore": 5,
+      "awayScore": 6
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-20T00:00Z",
+      "home": "Pittsburgh Penguins",
+      "away": "St. Louis Blues",
+      "homeScore": 2,
+      "awayScore": 5
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-20T00:00Z",
+      "home": "Washington Capitals",
+      "away": "Buffalo Sabres",
+      "homeScore": 3,
+      "awayScore": 6
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-20T00:00Z",
+      "home": "Carolina Hurricanes",
+      "away": "Montreal Canadiens",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-20T00:00Z",
+      "home": "Winnipeg Jets",
+      "away": "New York Islanders",
+      "homeScore": 4,
+      "awayScore": 3
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-20T00:30Z",
+      "home": "Tampa Bay Lightning",
+      "away": "Edmonton Oilers",
+      "homeScore": 3,
+      "awayScore": 1
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-20T01:00Z",
+      "home": "Chicago Blackhawks",
+      "away": "Columbus Blue Jackets",
+      "homeScore": 2,
+      "awayScore": 4
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-20T01:00Z",
+      "home": "Calgary Flames",
+      "away": "Minnesota Wild",
+      "homeScore": 1,
+      "awayScore": 4
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-20T02:00Z",
+      "home": "Colorado Avalanche",
+      "away": "Anaheim Ducks",
+      "homeScore": 4,
+      "awayScore": 0
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-20T02:40Z",
+      "home": "Seattle Kraken",
+      "away": "Vancouver Canucks",
+      "homeScore": 5,
+      "awayScore": 1
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-20T03:00Z",
+      "home": "Vegas Golden Knights",
+      "away": "Dallas Stars",
+      "homeScore": 3,
+      "awayScore": 4
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-21T18:00Z",
+      "home": "Carolina Hurricanes",
+      "away": "Edmonton Oilers",
+      "homeScore": 7,
+      "awayScore": 4
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-21T20:30Z",
+      "home": "Calgary Flames",
+      "away": "Chicago Blackhawks",
+      "homeScore": 3,
+      "awayScore": 4
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-21T23:00Z",
+      "home": "Florida Panthers",
+      "away": "Buffalo Sabres",
+      "homeScore": 4,
+      "awayScore": 3
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-21T23:00Z",
+      "home": "Nashville Predators",
+      "away": "Pittsburgh Penguins",
+      "homeScore": 4,
+      "awayScore": 3
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-22T00:00Z",
+      "home": "Boston Bruins",
+      "away": "Washington Capitals",
+      "homeScore": 7,
+      "awayScore": 5
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-22T00:00Z",
+      "home": "Toronto Maple Leafs",
+      "away": "Columbus Blue Jackets",
+      "homeScore": 3,
+      "awayScore": 4
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-22T00:00Z",
+      "home": "Montreal Canadiens",
+      "away": "Philadelphia Flyers",
+      "homeScore": 3,
+      "awayScore": 4
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-22T00:00Z",
+      "home": "Ottawa Senators",
+      "away": "Los Angeles Kings",
+      "homeScore": 4,
+      "awayScore": 2
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-22T00:00Z",
+      "home": "Detroit Red Wings",
+      "away": "New York Islanders",
+      "homeScore": 2,
+      "awayScore": 3
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-22T00:00Z",
+      "home": "St. Louis Blues",
+      "away": "New Jersey Devils",
+      "homeScore": 9,
+      "awayScore": 6
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-22T00:00Z",
+      "home": "Winnipeg Jets",
+      "away": "Vegas Golden Knights",
+      "homeScore": 4,
+      "awayScore": 5
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-22T02:00Z",
+      "home": "Utah Mammoth",
+      "away": "Anaheim Ducks",
+      "homeScore": 3,
+      "awayScore": 2
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-22T03:00Z",
+      "home": "Vancouver Canucks",
+      "away": "Minnesota Wild",
+      "homeScore": 4,
+      "awayScore": 3
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-22T03:00Z",
+      "home": "San Jose Sharks",
+      "away": "Seattle Kraken",
+      "homeScore": 4,
+      "awayScore": 3
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-22T17:30Z",
+      "home": "New York Rangers",
+      "away": "Carolina Hurricanes",
+      "homeScore": 2,
+      "awayScore": 5
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-22T22:00Z",
+      "home": "Tampa Bay Lightning",
+      "away": "Buffalo Sabres",
+      "homeScore": 2,
+      "awayScore": 6
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-23T00:00Z",
+      "home": "St. Louis Blues",
+      "away": "Edmonton Oilers",
+      "homeScore": 5,
+      "awayScore": 4
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-23T00:00Z",
+      "home": "Dallas Stars",
+      "away": "Pittsburgh Penguins",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-23T01:00Z",
+      "home": "Vancouver Canucks",
+      "away": "Chicago Blackhawks",
+      "homeScore": 3,
+      "awayScore": 6
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-24T00:00Z",
+      "home": "New Jersey Devils",
+      "away": "Columbus Blue Jackets",
+      "homeScore": 3,
+      "awayScore": 2
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-24T00:30Z",
+      "home": "Montreal Canadiens",
+      "away": "Los Angeles Kings",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-24T00:30Z",
+      "home": "Ottawa Senators",
+      "away": "Calgary Flames",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-24T00:30Z",
+      "home": "New York Islanders",
+      "away": "Toronto Maple Leafs",
+      "homeScore": 2,
+      "awayScore": 4
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-24T00:30Z",
+      "home": "Winnipeg Jets",
+      "away": "Utah Mammoth",
+      "homeScore": 4,
+      "awayScore": 2
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-24T02:40Z",
+      "home": "Seattle Kraken",
+      "away": "Anaheim Ducks",
+      "homeScore": 3,
+      "awayScore": 2
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-24T03:00Z",
+      "home": "San Jose Sharks",
+      "away": "Minnesota Wild",
+      "homeScore": 2,
+      "awayScore": 5
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-25T01:00Z",
+      "home": "Edmonton Oilers",
+      "away": "Vegas Golden Knights",
+      "homeScore": 3,
+      "awayScore": 5
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-26T00:00Z",
+      "home": "Boston Bruins",
+      "away": "Winnipeg Jets",
+      "homeScore": 2,
+      "awayScore": 4
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-26T00:00Z",
+      "home": "Buffalo Sabres",
+      "away": "New York Rangers",
+      "homeScore": 5,
+      "awayScore": 1
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-26T00:00Z",
+      "home": "Tampa Bay Lightning",
+      "away": "Carolina Hurricanes",
+      "homeScore": 1,
+      "awayScore": 3
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-26T00:00Z",
+      "home": "Florida Panthers",
+      "away": "Ottawa Senators",
+      "homeScore": 5,
+      "awayScore": 3
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-26T00:00Z",
+      "home": "New York Islanders",
+      "away": "St. Louis Blues",
+      "homeScore": 3,
+      "awayScore": 2
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-26T00:00Z",
+      "home": "Pittsburgh Penguins",
+      "away": "Calgary Flames",
+      "homeScore": 3,
+      "awayScore": 6
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-26T00:00Z",
+      "home": "Washington Capitals",
+      "away": "Philadelphia Flyers",
+      "homeScore": 7,
+      "awayScore": 3
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-26T00:00Z",
+      "home": "Columbus Blue Jackets",
+      "away": "New Jersey Devils",
+      "homeScore": 2,
+      "awayScore": 3
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-26T00:30Z",
+      "home": "Detroit Red Wings",
+      "away": "Vancouver Canucks",
+      "homeScore": 5,
+      "awayScore": 1
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-26T01:00Z",
+      "home": "Dallas Stars",
+      "away": "Nashville Predators",
+      "homeScore": 1,
+      "awayScore": 3
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-26T01:00Z",
+      "home": "Minnesota Wild",
+      "away": "Utah Mammoth",
+      "homeScore": 3,
+      "awayScore": 4
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-26T02:30Z",
+      "home": "Colorado Avalanche",
+      "away": "Montreal Canadiens",
+      "homeScore": 6,
+      "awayScore": 0
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-26T02:40Z",
+      "home": "Seattle Kraken",
+      "away": "Chicago Blackhawks",
+      "homeScore": 1,
+      "awayScore": 3
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-26T03:00Z",
+      "home": "Anaheim Ducks",
+      "away": "San Jose Sharks",
+      "homeScore": 7,
+      "awayScore": 0
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-27T18:00Z",
+      "home": "Boston Bruins",
+      "away": "Toronto Maple Leafs",
+      "homeScore": 1,
+      "awayScore": 3
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-27T18:00Z",
+      "home": "New Jersey Devils",
+      "away": "Calgary Flames",
+      "homeScore": 5,
+      "awayScore": 3
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-27T18:00Z",
+      "home": "Nashville Predators",
+      "away": "Utah Mammoth",
+      "homeScore": 5,
+      "awayScore": 6
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-27T19:00Z",
+      "home": "St. Louis Blues",
+      "away": "Dallas Stars",
+      "homeScore": 5,
+      "awayScore": 3
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-27T20:00Z",
+      "home": "Tampa Bay Lightning",
+      "away": "Ottawa Senators",
+      "homeScore": 2,
+      "awayScore": 6
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-27T20:00Z",
+      "home": "Philadelphia Flyers",
+      "away": "Vancouver Canucks",
+      "homeScore": 5,
+      "awayScore": 2
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-27T20:00Z",
+      "home": "Washington Capitals",
+      "away": "Florida Panthers",
+      "homeScore": 2,
+      "awayScore": 3
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-27T20:00Z",
+      "home": "Columbus Blue Jackets",
+      "away": "Detroit Red Wings",
+      "homeScore": 0,
+      "awayScore": 2
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-27T21:00Z",
+      "home": "Minnesota Wild",
+      "away": "Colorado Avalanche",
+      "homeScore": 3,
+      "awayScore": 4
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-27T21:00Z",
+      "home": "Anaheim Ducks",
+      "away": "Los Angeles Kings",
+      "homeScore": 3,
+      "awayScore": 5
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-27T21:00Z",
+      "home": "San Jose Sharks",
+      "away": "Vegas Golden Knights",
+      "homeScore": 4,
+      "awayScore": 1
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-27T22:30Z",
+      "home": "Chicago Blackhawks",
+      "away": "New York Rangers",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-28T00:30Z",
+      "home": "New York Islanders",
+      "away": "Winnipeg Jets",
+      "homeScore": 1,
+      "awayScore": 3
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-28T01:00Z",
+      "home": "Buffalo Sabres",
+      "away": "Pittsburgh Penguins",
+      "homeScore": 3,
+      "awayScore": 6
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-28T01:00Z",
+      "home": "Edmonton Oilers",
+      "away": "Seattle Kraken",
+      "homeScore": 2,
+      "awayScore": 4
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-28T21:00Z",
+      "home": "Vegas Golden Knights",
+      "away": "Montreal Canadiens",
+      "homeScore": 6,
+      "awayScore": 2
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-28T23:00Z",
+      "home": "Florida Panthers",
+      "away": "Tampa Bay Lightning",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-29T00:00Z",
+      "home": "Detroit Red Wings",
+      "away": "Nashville Predators",
+      "homeScore": 2,
+      "awayScore": 3
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-29T00:00Z",
+      "home": "New Jersey Devils",
+      "away": "Winnipeg Jets",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-29T00:00Z",
+      "home": "New York Rangers",
+      "away": "Calgary Flames",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-29T00:00Z",
+      "home": "Pittsburgh Penguins",
+      "away": "Toronto Maple Leafs",
+      "homeScore": 3,
+      "awayScore": 2
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-29T00:00Z",
+      "home": "Carolina Hurricanes",
+      "away": "Ottawa Senators",
+      "homeScore": 3,
+      "awayScore": 2
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-29T00:00Z",
+      "home": "St. Louis Blues",
+      "away": "Washington Capitals",
+      "homeScore": 1,
+      "awayScore": 4
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-29T00:30Z",
+      "home": "Philadelphia Flyers",
+      "away": "New York Islanders",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-29T01:00Z",
+      "home": "Dallas Stars",
+      "away": "Utah Mammoth",
+      "homeScore": 7,
+      "awayScore": 4
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-29T02:00Z",
+      "home": "Colorado Avalanche",
+      "away": "San Jose Sharks",
+      "homeScore": 6,
+      "awayScore": 3
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-29T02:00Z",
+      "home": "Los Angeles Kings",
+      "away": "Anaheim Ducks",
+      "homeScore": 5,
+      "awayScore": 4
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-29T03:00Z",
+      "home": "Seattle Kraken",
+      "away": "Edmonton Oilers",
+      "homeScore": 2,
+      "awayScore": 3
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-29T19:00Z",
+      "home": "Chicago Blackhawks",
+      "away": "Minnesota Wild",
+      "homeScore": 3,
+      "awayScore": 2
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-29T22:00Z",
+      "home": "Boston Bruins",
+      "away": "Vancouver Canucks",
+      "homeScore": 4,
+      "awayScore": 3
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-11-30T18:00Z",
+      "home": "Nashville Predators",
+      "away": "Ottawa Senators",
+      "homeScore": 2,
+      "awayScore": 3
     }
   ]
 }

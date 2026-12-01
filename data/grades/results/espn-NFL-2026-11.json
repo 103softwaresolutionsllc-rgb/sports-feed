@@ -2,7 +2,7 @@
   "source": "espn-fallback",
   "sport": "NFL",
   "month": "2026-11",
-  "fetchedAt": "2026-11-18T08:47:20.881Z",
+  "fetchedAt": "2026-12-01T02:03:18.602Z",
   "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=202611&limit=1000",
   "games": [
     {
@@ -340,6 +340,230 @@
       "away": "Los Angeles Chargers",
       "homeScore": 20,
       "awayScore": 23
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-11-20T01:15Z",
+      "home": "Houston Texans",
+      "away": "Indianapolis Colts",
+      "homeScore": 26,
+      "awayScore": 3
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-11-22T18:00Z",
+      "home": "Buffalo Bills",
+      "away": "Miami Dolphins",
+      "homeScore": 26,
+      "awayScore": 9
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-11-22T18:00Z",
+      "home": "Chicago Bears",
+      "away": "New Orleans Saints",
+      "homeScore": 21,
+      "awayScore": 13
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-11-22T18:00Z",
+      "home": "Dallas Cowboys",
+      "away": "Tennessee Titans",
+      "homeScore": 51,
+      "awayScore": 30
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-11-22T18:00Z",
+      "home": "Detroit Lions",
+      "away": "Tampa Bay Buccaneers",
+      "homeScore": 31,
+      "awayScore": 21
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-11-22T18:00Z",
+      "home": "Kansas City Chiefs",
+      "away": "Arizona Cardinals",
+      "homeScore": 34,
+      "awayScore": 7
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-11-22T18:00Z",
+      "home": "Philadelphia Eagles",
+      "away": "Pittsburgh Steelers",
+      "homeScore": 19,
+      "awayScore": 16
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-11-22T18:00Z",
+      "home": "Carolina Panthers",
+      "away": "Baltimore Ravens",
+      "homeScore": 35,
+      "awayScore": 33
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-11-22T21:05Z",
+      "home": "Los Angeles Chargers",
+      "away": "New York Jets",
+      "homeScore": 24,
+      "awayScore": 27
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-11-22T21:25Z",
+      "home": "Denver Broncos",
+      "away": "Las Vegas Raiders",
+      "homeScore": 38,
+      "awayScore": 24
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-11-22T21:25Z",
+      "home": "New York Giants",
+      "away": "Jacksonville Jaguars",
+      "homeScore": 23,
+      "awayScore": 18
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-11-23T01:20Z",
+      "home": "San Francisco 49ers",
+      "away": "Minnesota Vikings",
+      "homeScore": 35,
+      "awayScore": 10
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-11-24T01:15Z",
+      "home": "Washington Commanders",
+      "away": "Cincinnati Bengals",
+      "homeScore": 22,
+      "awayScore": 20
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-11-26T01:00Z",
+      "home": "Los Angeles Rams",
+      "away": "Green Bay Packers",
+      "homeScore": 26,
+      "awayScore": 13
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-11-26T18:00Z",
+      "home": "Detroit Lions",
+      "away": "Chicago Bears",
+      "homeScore": 35,
+      "awayScore": 39
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-11-26T21:30Z",
+      "home": "Dallas Cowboys",
+      "away": "Philadelphia Eagles",
+      "homeScore": 38,
+      "awayScore": 39
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-11-27T01:20Z",
+      "home": "Buffalo Bills",
+      "away": "Kansas City Chiefs",
+      "homeScore": 13,
+      "awayScore": 10
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-11-27T20:00Z",
+      "home": "Pittsburgh Steelers",
+      "away": "Denver Broncos",
+      "homeScore": 27,
+      "awayScore": 5
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-11-29T18:00Z",
+      "home": "Cincinnati Bengals",
+      "away": "New Orleans Saints",
+      "homeScore": 19,
+      "awayScore": 9
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-11-29T18:00Z",
+      "home": "Indianapolis Colts",
+      "away": "New York Giants",
+      "homeScore": 30,
+      "awayScore": 34
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-11-29T18:00Z",
+      "home": "Miami Dolphins",
+      "away": "New York Jets",
+      "homeScore": 12,
+      "awayScore": 23
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-11-29T18:00Z",
+      "home": "Minnesota Vikings",
+      "away": "Atlanta Falcons",
+      "homeScore": 28,
+      "awayScore": 14
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-11-29T18:00Z",
+      "home": "Jacksonville Jaguars",
+      "away": "Tennessee Titans",
+      "homeScore": 37,
+      "awayScore": 20
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-11-29T18:00Z",
+      "home": "Houston Texans",
+      "away": "Baltimore Ravens",
+      "homeScore": 26,
+      "awayScore": 23
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-11-29T21:05Z",
+      "home": "Los Angeles Chargers",
+      "away": "New England Patriots",
+      "homeScore": 10,
+      "awayScore": 35
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-11-29T21:25Z",
+      "home": "Arizona Cardinals",
+      "away": "Washington Commanders",
+      "homeScore": 17,
+      "awayScore": 27
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-11-29T21:25Z",
+      "home": "San Francisco 49ers",
+      "away": "Seattle Seahawks",
+      "homeScore": 20,
+      "awayScore": 17
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-11-30T01:20Z",
+      "home": "Cleveland Browns",
+      "away": "Las Vegas Raiders",
+      "homeScore": 13,
+      "awayScore": 16
     }
   ]
 }

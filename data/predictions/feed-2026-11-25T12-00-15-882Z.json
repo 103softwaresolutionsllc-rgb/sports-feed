@@ -1,0 +1,3349 @@
+{
+  "contract": "prediction-archive",
+  "v": 1,
+  "boardSnapshotRef": "2026-11-25T12:00:15.882Z",
+  "generatedAt": "2026-11-25T12:00:15.882Z",
+  "source": "103 sports-feed collector — API-Sports (games/stats), The Odds API (board odds + notable lines), ESPN (news)",
+  "games": [
+    {
+      "id": "apisp-board-Basketball-4f6d199bb67cf3a517a3880fd2f00b26",
+      "gameId": "4f6d199bb67cf3a517a3880fd2f00b26",
+      "sport": "Basketball",
+      "league": "NBA",
+      "home": "Philadelphia 76ers",
+      "away": "Miami Heat",
+      "startAt": "2026-11-25T22:10:00.000Z",
+      "startTs": 1795644600000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-11-25T00:00:15.392Z",
+          "moneyline": {
+            "home": -116,
+            "away": -102
+          },
+          "spread": {
+            "line": -1.5,
+            "home": -106,
+            "away": -114
+          },
+          "total": {
+            "line": 238.5,
+            "over": -110,
+            "under": -110
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.6132599996268575,
+        "awayWinProb": 0.3867400003731425,
+        "projectedMargin": 3.310000000000005,
+        "sigma": 11.5,
+        "classification": "Estimated"
+      }
+    },
+    {
+      "id": "apisp-board-Hockey-71f3e5885a8f467260baa9aa31c62332",
+      "gameId": "71f3e5885a8f467260baa9aa31c62332",
+      "sport": "Hockey",
+      "league": "NHL",
+      "home": "Boston Bruins",
+      "away": "Winnipeg Jets",
+      "startAt": "2026-11-26T00:00:00.000Z",
+      "startTs": 1795651200000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-11-25T00:00:15.392Z",
+          "moneyline": {
+            "home": -162,
+            "away": 136
+          },
+          "spread": {
+            "line": -1.5,
+            "home": 154,
+            "away": -185
+          },
+          "total": {
+            "line": 6.5,
+            "over": -110,
+            "under": -110
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.5796786131700712,
+        "awayWinProb": 0.4203213868299288,
+        "projectedMargin": 0.5630000000000002,
+        "sigma": 2.8,
+        "classification": "Estimated"
+      }
+    },
+    {
+      "id": "apisp-board-Hockey-a96a74be66899182f7eea8d72ec0e0fb",
+      "gameId": "a96a74be66899182f7eea8d72ec0e0fb",
+      "sport": "Hockey",
+      "league": "NHL",
+      "home": "Buffalo Sabres",
+      "away": "New York Rangers",
+      "startAt": "2026-11-26T00:00:00.000Z",
+      "startTs": 1795651200000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-11-25T00:00:15.392Z",
+          "moneyline": {
+            "home": -135,
+            "away": 114
+          },
+          "spread": {
+            "line": -1.5,
+            "home": 185,
+            "away": -225
+          },
+          "total": {
+            "line": 6.5,
+            "over": 105,
+            "under": -125
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.4927339153914665,
+        "awayWinProb": 0.5072660846085335,
+        "projectedMargin": -0.0510000000000006,
+        "sigma": 2.8,
+        "classification": "Estimated"
+      }
+    },
+    {
+      "id": "apisp-board-Hockey-52d88f1e2ea2e8165d992430998b84f1",
+      "gameId": "52d88f1e2ea2e8165d992430998b84f1",
+      "sport": "Hockey",
+      "league": "NHL",
+      "home": "Pittsburgh Penguins",
+      "away": "Calgary Flames",
+      "startAt": "2026-11-26T00:00:00.000Z",
+      "startTs": 1795651200000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-11-25T00:00:15.392Z",
+          "moneyline": {
+            "home": -162,
+            "away": 136
+          },
+          "spread": {
+            "line": -1.5,
+            "home": 164,
+            "away": -198
+          },
+          "total": {
+            "line": 5.5,
+            "over": -135,
+            "under": 114
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.583584199853572,
+        "awayWinProb": 0.416415800146428,
+        "projectedMargin": 0.5910000000000002,
+        "sigma": 2.8,
+        "classification": "Estimated"
+      }
+    },
+    {
+      "id": "apisp-board-Hockey-b8dd63eeebfa6db1cdb18fb101d4a323",
+      "gameId": "b8dd63eeebfa6db1cdb18fb101d4a323",
+      "sport": "Hockey",
+      "league": "NHL",
+      "home": "Tampa Bay Lightning",
+      "away": "Carolina Hurricanes",
+      "startAt": "2026-11-26T00:00:00.000Z",
+      "startTs": 1795651200000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-11-25T00:00:15.392Z",
+          "moneyline": {
+            "home": 110,
+            "away": -130
+          },
+          "spread": {
+            "line": 1.5,
+            "home": -230,
+            "away": 190
+          },
+          "total": {
+            "line": 6.5,
+            "over": 102,
+            "under": -122
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.6813326276587016,
+        "awayWinProb": 0.3186673723412984,
+        "projectedMargin": 1.3199999999999998,
+        "sigma": 2.8,
+        "classification": "Estimated"
+      }
+    },
+    {
+      "id": "apisp-board-Hockey-b06dda80256fb0e1b5efc78c0fca6d97",
+      "gameId": "b06dda80256fb0e1b5efc78c0fca6d97",
+      "sport": "Hockey",
+      "league": "NHL",
+      "home": "Columbus Blue Jackets",
+      "away": "New Jersey Devils",
+      "startAt": "2026-11-26T00:00:00.000Z",
+      "startTs": 1795651200000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-11-25T00:00:15.392Z",
+          "moneyline": {
+            "home": 130,
+            "away": -155
+          },
+          "spread": {
+            "line": 1.5,
+            "home": -198,
+            "away": 164
+          },
+          "total": {
+            "line": 6.5,
+            "over": 114,
+            "under": -135
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.5317394127871464,
+        "awayWinProb": 0.4682605872128536,
+        "projectedMargin": 0.2230000000000003,
+        "sigma": 2.8,
+        "classification": "Estimated"
+      }
+    },
+    {
+      "id": "apisp-board-Hockey-03b050660209b2ef14e1e40ef22a585e",
+      "gameId": "03b050660209b2ef14e1e40ef22a585e",
+      "sport": "Hockey",
+      "league": "NHL",
+      "home": "Florida Panthers",
+      "away": "Ottawa Senators",
+      "startAt": "2026-11-26T00:00:00.000Z",
+      "startTs": 1795651200000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-11-25T00:00:15.392Z",
+          "moneyline": {
+            "home": -130,
+            "away": 110
+          },
+          "spread": {
+            "line": -1.5,
+            "home": 195,
+            "away": -238
+          },
+          "total": {
+            "line": 5.5,
+            "over": -120,
+            "under": 100
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.6979701925104626,
+        "awayWinProb": 0.30202980748953745,
+        "projectedMargin": 1.452,
+        "sigma": 2.8,
+        "classification": "Estimated"
+      }
+    },
+    {
+      "id": "apisp-board-Hockey-70e9e98dccc07e86adad8349ad0c07fa",
+      "gameId": "70e9e98dccc07e86adad8349ad0c07fa",
+      "sport": "Hockey",
+      "league": "NHL",
+      "home": "New York Islanders",
+      "away": "St Louis Blues",
+      "startAt": "2026-11-26T00:00:00.000Z",
+      "startTs": 1795651200000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-11-25T00:00:15.392Z",
+          "moneyline": {
+            "home": -120,
+            "away": 100
+          },
+          "spread": {
+            "line": -1.5,
+            "home": 215,
+            "away": -265
+          },
+          "total": {
+            "line": 5.5,
+            "over": -130,
+            "under": 110
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": null
+    },
+    {
+      "id": "apisp-board-Hockey-c29af8a41ac40846cff6811e8a345682",
+      "gameId": "c29af8a41ac40846cff6811e8a345682",
+      "sport": "Hockey",
+      "league": "NHL",
+      "home": "Washington Capitals",
+      "away": "Philadelphia Flyers",
+      "startAt": "2026-11-26T00:00:00.000Z",
+      "startTs": 1795651200000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-11-25T00:00:15.392Z",
+          "moneyline": {
+            "home": -162,
+            "away": 136
+          },
+          "spread": {
+            "line": -1.5,
+            "home": 160,
+            "away": -192
+          },
+          "total": {
+            "line": 6.5,
+            "over": -102,
+            "under": -118
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.6845132593361223,
+        "awayWinProb": 0.3154867406638777,
+        "projectedMargin": 1.3449999999999998,
+        "sigma": 2.8,
+        "classification": "Estimated"
+      }
+    },
+    {
+      "id": "apisp-board-Hockey-54f5b5907980a875945c22ecce9a7537",
+      "gameId": "54f5b5907980a875945c22ecce9a7537",
+      "sport": "Hockey",
+      "league": "NHL",
+      "home": "Detroit Red Wings",
+      "away": "Vancouver Canucks",
+      "startAt": "2026-11-26T00:30:00.000Z",
+      "startTs": 1795653000000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-11-25T00:00:15.392Z",
+          "moneyline": {
+            "home": -218,
+            "away": 180
+          },
+          "spread": {
+            "line": -1.5,
+            "home": 114,
+            "away": -135
+          },
+          "total": {
+            "line": 6.5,
+            "over": 110,
+            "under": -130
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.5589131898364901,
+        "awayWinProb": 0.4410868101635099,
+        "projectedMargin": 0.41500000000000004,
+        "sigma": 2.8,
+        "classification": "Estimated"
+      }
+    },
+    {
+      "id": "apisp-board-Basketball-f08629281f1510f47d91cc408f86a2a8",
+      "gameId": "f08629281f1510f47d91cc408f86a2a8",
+      "sport": "Basketball",
+      "league": "NBA",
+      "home": "New York Knicks",
+      "away": "Cleveland Cavaliers",
+      "startAt": "2026-11-26T00:40:00.000Z",
+      "startTs": 1795653600000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-11-25T00:00:15.392Z",
+          "moneyline": {
+            "home": -163,
+            "away": 137
+          },
+          "spread": {
+            "line": -3.5,
+            "home": -105,
+            "away": -115
+          },
+          "total": {
+            "line": 220.5,
+            "over": -110,
+            "under": -110
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.6471231384430712,
+        "awayWinProb": 0.35287686155692877,
+        "projectedMargin": 4.341999999999987,
+        "sigma": 11.5,
+        "classification": "Estimated"
+      }
+    },
+    {
+      "id": "apisp-board-Basketball-07421d1675d6bc51bb5fa91f84a09eb3",
+      "gameId": "07421d1675d6bc51bb5fa91f84a09eb3",
+      "sport": "Basketball",
+      "league": "NBA",
+      "home": "Oklahoma City Thunder",
+      "away": "Minnesota Timberwolves",
+      "startAt": "2026-11-26T00:40:00.000Z",
+      "startTs": 1795653600000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-11-25T00:00:15.392Z",
+          "moneyline": {
+            "home": -125,
+            "away": 105
+          },
+          "spread": {
+            "line": -1.5,
+            "home": -110,
+            "away": -110
+          },
+          "total": {
+            "line": 224.5,
+            "over": -105,
+            "under": -115
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.8707251910802448,
+        "awayWinProb": 0.12927480891975518,
+        "projectedMargin": 12.992999999999999,
+        "sigma": 11.5,
+        "classification": "Estimated"
+      }
+    },
+    {
+      "id": "apisp-board-Football-5b612899d6dcdf998107f2c6c6e49a58",
+      "gameId": "5b612899d6dcdf998107f2c6c6e49a58",
+      "sport": "Football",
+      "league": "NFL",
+      "home": "Los Angeles Rams",
+      "away": "Green Bay Packers",
+      "startAt": "2026-11-26T01:00:00.000Z",
+      "startTs": 1795654800000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-11-25T00:00:15.392Z",
+          "moneyline": {
+            "home": -133,
+            "away": 112
+          },
+          "spread": {
+            "line": -2.5,
+            "home": -109,
+            "away": -110
+          },
+          "total": {
+            "line": 43.5,
+            "over": -121,
+            "under": 101
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.6118231266970067,
+        "awayWinProb": 0.38817687330299333,
+        "projectedMargin": 3.8350000000000044,
+        "sigma": 13.5,
+        "classification": "Estimated"
+      }
+    },
+    {
+      "id": "apisp-board-Hockey-73d5e978fab618f46090f2dc47721bda",
+      "gameId": "73d5e978fab618f46090f2dc47721bda",
+      "sport": "Hockey",
+      "league": "NHL",
+      "home": "Dallas Stars",
+      "away": "Nashville Predators",
+      "startAt": "2026-11-26T01:00:00.000Z",
+      "startTs": 1795654800000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-11-25T00:00:15.392Z",
+          "moneyline": {
+            "home": -170,
+            "away": 142
+          },
+          "spread": {
+            "line": -1.5,
+            "home": 164,
+            "away": -198
+          },
+          "total": {
+            "line": 5.5,
+            "over": -118,
+            "under": -102
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.711650997374958,
+        "awayWinProb": 0.28834900262504204,
+        "projectedMargin": 1.5629999999999997,
+        "sigma": 2.8,
+        "classification": "Estimated"
+      }
+    },
+    {
+      "id": "apisp-board-Hockey-696cf3d8787917f769a8d9a18560e2f0",
+      "gameId": "696cf3d8787917f769a8d9a18560e2f0",
+      "sport": "Hockey",
+      "league": "NHL",
+      "home": "Minnesota Wild",
+      "away": "Utah Mammoth",
+      "startAt": "2026-11-26T01:10:00.000Z",
+      "startTs": 1795655400000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-11-25T00:00:15.392Z",
+          "moneyline": {
+            "home": -155,
+            "away": 130
+          },
+          "spread": {
+            "line": -1.5,
+            "home": 170,
+            "away": -205
+          },
+          "total": {
+            "line": 6.5,
+            "over": 100,
+            "under": -120
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": null
+    },
+    {
+      "id": "apisp-board-Basketball-60fd73164f7b0d1848f998d922155d87",
+      "gameId": "60fd73164f7b0d1848f998d922155d87",
+      "sport": "Basketball",
+      "league": "NBA",
+      "home": "Houston Rockets",
+      "away": "Phoenix Suns",
+      "startAt": "2026-11-26T01:40:00.000Z",
+      "startTs": 1795657200000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-11-25T00:00:15.392Z",
+          "moneyline": {
+            "home": -406,
+            "away": 319
+          },
+          "spread": {
+            "line": -8.5,
+            "home": -118,
+            "away": -103
+          },
+          "total": {
+            "line": 224.5,
+            "over": -108,
+            "under": -112
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.7563770419229549,
+        "awayWinProb": 0.24362295807704515,
+        "projectedMargin": 7.989000000000007,
+        "sigma": 11.5,
+        "classification": "Estimated"
+      }
+    },
+    {
+      "id": "apisp-board-Hockey-b99129d0236ae270cae2b42a0befc503",
+      "gameId": "b99129d0236ae270cae2b42a0befc503",
+      "sport": "Hockey",
+      "league": "NHL",
+      "home": "Colorado Avalanche",
+      "away": "Montréal Canadiens",
+      "startAt": "2026-11-26T02:40:00.000Z",
+      "startTs": 1795660800000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-11-25T00:00:15.392Z",
+          "moneyline": {
+            "home": -125,
+            "away": 105
+          },
+          "spread": {
+            "line": -1.5,
+            "home": 180,
+            "away": -218
+          },
+          "total": {
+            "line": 6.5,
+            "over": -102,
+            "under": -118
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": null
+    },
+    {
+      "id": "apisp-board-Hockey-d2f0dc1f1216c62c2b7206c15f84bc02",
+      "gameId": "d2f0dc1f1216c62c2b7206c15f84bc02",
+      "sport": "Hockey",
+      "league": "NHL",
+      "home": "Seattle Kraken",
+      "away": "Chicago Blackhawks",
+      "startAt": "2026-11-26T02:50:00.000Z",
+      "startTs": 1795661400000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-11-25T00:00:15.392Z",
+          "moneyline": {
+            "home": -166,
+            "away": 140
+          },
+          "spread": {
+            "line": -1.5,
+            "home": 160,
+            "away": -192
+          },
+          "total": {
+            "line": 6.5,
+            "over": -105,
+            "under": -115
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.731665298027333,
+        "awayWinProb": 0.26833470197266696,
+        "projectedMargin": 1.73,
+        "sigma": 2.8,
+        "classification": "Estimated"
+      }
+    },
+    {
+      "id": "apisp-board-Hockey-c68f7a448ea05f866093dfb4221e076e",
+      "gameId": "c68f7a448ea05f866093dfb4221e076e",
+      "sport": "Hockey",
+      "league": "NHL",
+      "home": "Anaheim Ducks",
+      "away": "San Jose Sharks",
+      "startAt": "2026-11-26T03:10:00.000Z",
+      "startTs": 1795662600000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-11-25T00:00:15.392Z",
+          "moneyline": {
+            "home": -148,
+            "away": 124
+          },
+          "spread": {
+            "line": -1.5,
+            "home": 170,
+            "away": -205
+          },
+          "total": {
+            "line": 6.5,
+            "over": -122,
+            "under": 102
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.6501458043682853,
+        "awayWinProb": 0.3498541956317147,
+        "projectedMargin": 1.08,
+        "sigma": 2.8,
+        "classification": "Estimated"
+      }
+    },
+    {
+      "id": "apisp-board-Football-9b825e6518156008da499be041975fdd",
+      "gameId": "9b825e6518156008da499be041975fdd",
+      "sport": "Football",
+      "league": "NFL",
+      "home": "Detroit Lions",
+      "away": "Chicago Bears",
+      "startAt": "2026-11-26T18:00:00.000Z",
+      "startTs": 1795716000000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-11-25T00:00:15.392Z",
+          "moneyline": {
+            "home": 116,
+            "away": -138
+          },
+          "spread": {
+            "line": 2.5,
+            "home": -111,
+            "away": -108
+          },
+          "total": {
+            "line": 55.5,
+            "over": -104,
+            "under": -115
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.8337366471103355,
+        "awayWinProb": 0.16626335288966454,
+        "projectedMargin": 13.082,
+        "sigma": 13.5,
+        "classification": "Estimated"
+      }
+    },
+    {
+      "id": "apisp-board-Football-ffaa06af56a7137d4b078c5c46c0b730",
+      "gameId": "ffaa06af56a7137d4b078c5c46c0b730",
+      "sport": "Football",
+      "league": "NFL",
+      "home": "Dallas Cowboys",
+      "away": "Philadelphia Eagles",
+      "startAt": "2026-11-26T21:30:00.000Z",
+      "startTs": 1795728600000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-11-25T00:00:15.392Z",
+          "moneyline": {
+            "home": -471,
+            "away": 364
+          },
+          "spread": {
+            "line": -8.5,
+            "home": -111,
+            "away": -108
+          },
+          "total": {
+            "line": 47.5,
+            "over": -115,
+            "under": -105
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.45065759791712334,
+        "awayWinProb": 0.5493424020828767,
+        "projectedMargin": -1.674000000000003,
+        "sigma": 13.5,
+        "classification": "Estimated"
+      }
+    },
+    {
+      "id": "apisp-board-Football-f36f518585aec40e8cb40e071c0844aa",
+      "gameId": "f36f518585aec40e8cb40e071c0844aa",
+      "sport": "Football",
+      "league": "NFL",
+      "home": "Buffalo Bills",
+      "away": "Kansas City Chiefs",
+      "startAt": "2026-11-27T01:20:00.000Z",
+      "startTs": 1795742400000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-11-25T00:00:15.392Z",
+          "moneyline": {
+            "home": -149,
+            "away": 126
+          },
+          "spread": {
+            "line": -3,
+            "home": 100,
+            "away": -120
+          },
+          "total": {
+            "line": 47.5,
+            "over": -107,
+            "under": -112
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.7559498740168972,
+        "awayWinProb": 0.24405012598310283,
+        "projectedMargin": 9.36,
+        "sigma": 13.5,
+        "classification": "Estimated"
+      }
+    },
+    {
+      "id": "apisp-board-MMA-40cabf3c032f9083d1717c358395aac4",
+      "gameId": "40cabf3c032f9083d1717c358395aac4",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Craig Rawlins",
+      "away": "Graham Sheehan",
+      "startAt": "2026-11-27T18:00:00.000Z",
+      "startTs": 1795802400000,
+      "lineSets": [
+        {
+          "bookmaker": "BetOnline.ag",
+          "fetchedAt": "2026-11-25T01:30:00.412Z",
+          "moneyline": {
+            "home": 237,
+            "away": -290
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-Football-44a3bcf5bd002583ddef2207a92dd977",
+      "gameId": "44a3bcf5bd002583ddef2207a92dd977",
+      "sport": "Football",
+      "league": "NFL",
+      "home": "Pittsburgh Steelers",
+      "away": "Denver Broncos",
+      "startAt": "2026-11-27T20:00:00.000Z",
+      "startTs": 1795809600000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-11-25T00:00:15.392Z",
+          "moneyline": {
+            "home": 132,
+            "away": -157
+          },
+          "spread": {
+            "line": 3,
+            "home": -117,
+            "away": -102
+          },
+          "total": {
+            "line": 37.5,
+            "over": -115,
+            "under": -104
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.6975382662147778,
+        "awayWinProb": 0.30246173378522223,
+        "projectedMargin": 6.984000000000002,
+        "sigma": 13.5,
+        "classification": "Estimated"
+      }
+    },
+    {
+      "id": "apisp-board-MMA-cc022da6331148082703284ab157d183",
+      "gameId": "cc022da6331148082703284ab157d183",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Alexander Loof",
+      "away": "Oscar Ownsworth",
+      "startAt": "2026-11-27T20:00:00.000Z",
+      "startTs": 1795809600000,
+      "lineSets": [
+        {
+          "bookmaker": "BetOnline.ag",
+          "fetchedAt": "2026-11-25T01:30:00.412Z",
+          "moneyline": {
+            "home": -130,
+            "away": 110
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-3036b6a6997ddbb0e0f48fd88e92e26a",
+      "gameId": "3036b6a6997ddbb0e0f48fd88e92e26a",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Michael Pagani",
+      "away": "Ali Taleb",
+      "startAt": "2026-11-27T20:00:00.000Z",
+      "startTs": 1795809600000,
+      "lineSets": [
+        {
+          "bookmaker": "BetOnline.ag",
+          "fetchedAt": "2026-11-25T01:30:00.412Z",
+          "moneyline": {
+            "home": -275,
+            "away": 226
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-890fa91c3fcab34f6067dba64bc13265",
+      "gameId": "890fa91c3fcab34f6067dba64bc13265",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Victor Yeo",
+      "away": "Charlie Boulton",
+      "startAt": "2026-11-27T20:00:00.000Z",
+      "startTs": 1795809600000,
+      "lineSets": [
+        {
+          "bookmaker": "BetOnline.ag",
+          "fetchedAt": "2026-11-25T01:30:00.412Z",
+          "moneyline": {
+            "home": -165,
+            "away": 145
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-ce6df4508d9f17df90d6687e46be1078",
+      "gameId": "ce6df4508d9f17df90d6687e46be1078",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Tanio Pagliariccio",
+      "away": "Igor Wojtas",
+      "startAt": "2026-11-27T20:00:00.000Z",
+      "startTs": 1795809600000,
+      "lineSets": [
+        {
+          "bookmaker": "BetOnline.ag",
+          "fetchedAt": "2026-11-25T01:30:00.412Z",
+          "moneyline": {
+            "home": -120,
+            "away": 100
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-edb93436b5919c30694ef1702772cda2",
+      "gameId": "edb93436b5919c30694ef1702772cda2",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Gary Rooney",
+      "away": "Sheldon Ryan",
+      "startAt": "2026-11-28T17:00:00.000Z",
+      "startTs": 1795885200000,
+      "lineSets": [
+        {
+          "bookmaker": "BetOnline.ag",
+          "fetchedAt": "2026-11-25T01:30:00.412Z",
+          "moneyline": {
+            "home": -250,
+            "away": 207
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-c9559d5328dafc7ed4e88a7326414cf7",
+      "gameId": "c9559d5328dafc7ed4e88a7326414cf7",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Ieuan Davies",
+      "away": "Jordan Vucenic",
+      "startAt": "2026-11-28T17:00:00.000Z",
+      "startTs": 1795885200000,
+      "lineSets": [
+        {
+          "bookmaker": "BetOnline.ag",
+          "fetchedAt": "2026-11-25T01:30:00.412Z",
+          "moneyline": {
+            "home": 130,
+            "away": -150
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-be890a985b14dd10915e048f51d1e1e9",
+      "gameId": "be890a985b14dd10915e048f51d1e1e9",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Teddy Adlington-Stringer",
+      "away": "Stefano Catacoli",
+      "startAt": "2026-11-28T17:00:00.000Z",
+      "startTs": 1795885200000,
+      "lineSets": [
+        {
+          "bookmaker": "BetOnline.ag",
+          "fetchedAt": "2026-11-25T01:30:00.412Z",
+          "moneyline": {
+            "home": -245,
+            "away": 203
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-51998b80f027de243df8f165161f19ae",
+      "gameId": "51998b80f027de243df8f165161f19ae",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Arman Tsarukyan",
+      "away": "Anthony Pettis",
+      "startAt": "2026-11-29T01:00:00.000Z",
+      "startTs": 1795914000000,
+      "lineSets": [
+        {
+          "bookmaker": "BetOnline.ag",
+          "fetchedAt": "2026-11-25T01:30:00.412Z",
+          "moneyline": {
+            "home": -10000,
+            "away": 2000
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-8be7bf349f33ba0858de2ed933a7f768",
+      "gameId": "8be7bf349f33ba0858de2ed933a7f768",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Sergio Pettis",
+      "away": "Cody Garbrandt",
+      "startAt": "2026-11-29T01:00:00.000Z",
+      "startTs": 1795914000000,
+      "lineSets": [
+        {
+          "bookmaker": "BetOnline.ag",
+          "fetchedAt": "2026-11-25T01:30:00.412Z",
+          "moneyline": {
+            "home": 300,
+            "away": -500
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-a89f51733b0bc6ca78ec5d658039e746",
+      "gameId": "a89f51733b0bc6ca78ec5d658039e746",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Henry Cejudo",
+      "away": "Song Yadong",
+      "startAt": "2026-11-29T01:00:00.000Z",
+      "startTs": 1795914000000,
+      "lineSets": [
+        {
+          "bookmaker": "BetOnline.ag",
+          "fetchedAt": "2026-11-25T01:30:00.412Z",
+          "moneyline": {
+            "home": -1250,
+            "away": 575
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-Football-6a05021bdb6bab24b9bb381ffff10f0c",
+      "gameId": "6a05021bdb6bab24b9bb381ffff10f0c",
+      "sport": "Football",
+      "league": "NFL",
+      "home": "Minnesota Vikings",
+      "away": "Atlanta Falcons",
+      "startAt": "2026-11-29T18:00:00.000Z",
+      "startTs": 1795975200000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-11-25T00:00:15.392Z",
+          "moneyline": {
+            "home": -339,
+            "away": 273
+          },
+          "spread": {
+            "line": -7,
+            "home": 100,
+            "away": -120
+          },
+          "total": {
+            "line": 41.5,
+            "over": -113,
+            "under": -107
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.6783045239467549,
+        "awayWinProb": 0.3216954760532451,
+        "projectedMargin": 6.2500000000000036,
+        "sigma": 13.5,
+        "classification": "Estimated"
+      }
+    },
+    {
+      "id": "apisp-board-Football-60d0c074801985c1062795362a24200e",
+      "gameId": "60d0c074801985c1062795362a24200e",
+      "sport": "Football",
+      "league": "NFL",
+      "home": "Houston Texans",
+      "away": "Baltimore Ravens",
+      "startAt": "2026-11-29T18:00:00.000Z",
+      "startTs": 1795975200000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-11-25T00:00:15.392Z",
+          "moneyline": {
+            "home": -328,
+            "away": 264
+          },
+          "spread": {
+            "line": -7,
+            "home": -105,
+            "away": -114
+          },
+          "total": {
+            "line": 47.5,
+            "over": -103,
+            "under": -117
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.3854265890556751,
+        "awayWinProb": 0.6145734109443248,
+        "projectedMargin": -3.9319999999999986,
+        "sigma": 13.5,
+        "classification": "Estimated"
+      }
+    },
+    {
+      "id": "apisp-board-Football-f7d3ae7a8fe2438cef7d7d7bc67e31db",
+      "gameId": "f7d3ae7a8fe2438cef7d7d7bc67e31db",
+      "sport": "Football",
+      "league": "NFL",
+      "home": "Cincinnati Bengals",
+      "away": "New Orleans Saints",
+      "startAt": "2026-11-29T18:00:00.000Z",
+      "startTs": 1795975200000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-11-25T00:00:15.392Z",
+          "moneyline": {
+            "home": -610,
+            "away": 449
+          },
+          "spread": {
+            "line": -10,
+            "home": -107,
+            "away": -112
+          },
+          "total": {
+            "line": 50.5,
+            "over": -107,
+            "under": -112
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.5844664777955301,
+        "awayWinProb": 0.41553352220446993,
+        "projectedMargin": 2.879999999999999,
+        "sigma": 13.5,
+        "classification": "Estimated"
+      }
+    },
+    {
+      "id": "apisp-board-Football-e9da808e36e1b7475698a57465ad4519",
+      "gameId": "e9da808e36e1b7475698a57465ad4519",
+      "sport": "Football",
+      "league": "NFL",
+      "home": "Indianapolis Colts",
+      "away": "New York Giants",
+      "startAt": "2026-11-29T18:00:00.000Z",
+      "startTs": 1795975200000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-11-25T00:00:15.392Z",
+          "moneyline": {
+            "home": 252,
+            "away": -311
+          },
+          "spread": {
+            "line": 6.5,
+            "home": -104,
+            "away": -115
+          },
+          "total": {
+            "line": 41.5,
+            "over": -110,
+            "under": -109
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.7794599533481877,
+        "awayWinProb": 0.22054004665181226,
+        "projectedMargin": 10.400000000000002,
+        "sigma": 13.5,
+        "classification": "Estimated"
+      }
+    },
+    {
+      "id": "apisp-board-Football-81a8fee5b649a3ad5ad59e9528f2f376",
+      "gameId": "81a8fee5b649a3ad5ad59e9528f2f376",
+      "sport": "Football",
+      "league": "NFL",
+      "home": "Jacksonville Jaguars",
+      "away": "Tennessee Titans",
+      "startAt": "2026-11-29T18:00:00.000Z",
+      "startTs": 1795975200000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-11-25T00:00:15.392Z",
+          "moneyline": {
+            "home": -1280,
+            "away": 780
+          },
+          "spread": {
+            "line": -14.5,
+            "home": -104,
+            "away": -116
+          },
+          "total": {
+            "line": 48.5,
+            "over": -109,
+            "under": -110
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.8349901196554889,
+        "awayWinProb": 0.16500988034451114,
+        "projectedMargin": 13.150000000000002,
+        "sigma": 13.5,
+        "classification": "Estimated"
+      }
+    },
+    {
+      "id": "apisp-board-Football-5ea0e3ea5944b0ad5169f21c0787b331",
+      "gameId": "5ea0e3ea5944b0ad5169f21c0787b331",
+      "sport": "Football",
+      "league": "NFL",
+      "home": "Miami Dolphins",
+      "away": "New York Jets",
+      "startAt": "2026-11-29T18:00:00.000Z",
+      "startTs": 1795975200000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-11-25T00:00:15.392Z",
+          "moneyline": {
+            "home": 167,
+            "away": -199
+          },
+          "spread": {
+            "line": 3.5,
+            "home": -103,
+            "away": -117
+          },
+          "total": {
+            "line": 40.5,
+            "over": -115,
+            "under": -104
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.8710425377563136,
+        "awayWinProb": 0.12895746224368643,
+        "projectedMargin": 15.272999999999996,
+        "sigma": 13.5,
+        "classification": "Estimated"
+      }
+    },
+    {
+      "id": "apisp-board-Football-c64ceba13ede564e8658693e3171e7f9",
+      "gameId": "c64ceba13ede564e8658693e3171e7f9",
+      "sport": "Football",
+      "league": "NFL",
+      "home": "Los Angeles Chargers",
+      "away": "New England Patriots",
+      "startAt": "2026-11-29T21:05:00.000Z",
+      "startTs": 1795986300000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-11-25T00:00:15.392Z",
+          "moneyline": {
+            "home": -113,
+            "away": -104
+          },
+          "spread": {
+            "line": -1.5,
+            "home": 102,
+            "away": -122
+          },
+          "total": {
+            "line": 35.5,
+            "over": -109,
+            "under": -110
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.7584987752580246,
+        "awayWinProb": 0.24150122474197544,
+        "projectedMargin": 9.469999999999999,
+        "sigma": 13.5,
+        "classification": "Estimated"
+      }
+    },
+    {
+      "id": "apisp-board-Football-69a1dbe9de3d3212c3a7a55be5d204ab",
+      "gameId": "69a1dbe9de3d3212c3a7a55be5d204ab",
+      "sport": "Football",
+      "league": "NFL",
+      "home": "Arizona Cardinals",
+      "away": "Washington Commanders",
+      "startAt": "2026-11-29T21:25:00.000Z",
+      "startTs": 1795987500000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-11-25T00:00:15.392Z",
+          "moneyline": {
+            "home": 280,
+            "away": -348
+          },
+          "spread": {
+            "line": 7,
+            "home": -110,
+            "away": -109
+          },
+          "total": {
+            "line": 41.5,
+            "over": -111,
+            "under": -108
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.5953515600906006,
+        "awayWinProb": 0.40464843990939936,
+        "projectedMargin": 3.2580000000000027,
+        "sigma": 13.5,
+        "classification": "Estimated"
+      }
+    },
+    {
+      "id": "apisp-board-Football-d68dced0b26726890b9c79bd19a5ffe5",
+      "gameId": "d68dced0b26726890b9c79bd19a5ffe5",
+      "sport": "Football",
+      "league": "NFL",
+      "home": "San Francisco 49ers",
+      "away": "Seattle Seahawks",
+      "startAt": "2026-11-29T21:25:00.000Z",
+      "startTs": 1795987500000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-11-25T00:00:15.392Z",
+          "moneyline": {
+            "home": -180,
+            "away": 151
+          },
+          "spread": {
+            "line": -3.5,
+            "home": -101,
+            "away": -118
+          },
+          "total": {
+            "line": 45.5,
+            "over": -107,
+            "under": -112
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.7254259542841284,
+        "awayWinProb": 0.27457404571587163,
+        "projectedMargin": 8.087,
+        "sigma": 13.5,
+        "classification": "Estimated"
+      }
+    },
+    {
+      "id": "apisp-board-Football-eaa993c3d62d6b5aeb6142cdd7862fd5",
+      "gameId": "eaa993c3d62d6b5aeb6142cdd7862fd5",
+      "sport": "Football",
+      "league": "NFL",
+      "home": "Cleveland Browns",
+      "away": "Las Vegas Raiders",
+      "startAt": "2026-11-30T01:20:00.000Z",
+      "startTs": 1796001600000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-11-25T00:00:15.392Z",
+          "moneyline": {
+            "home": -217,
+            "away": 181
+          },
+          "spread": {
+            "line": -4.5,
+            "home": -105,
+            "away": -114
+          },
+          "total": {
+            "line": 40.5,
+            "over": -111,
+            "under": -108
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.7667612869106658,
+        "awayWinProb": 0.2332387130893342,
+        "projectedMargin": 9.831,
+        "sigma": 13.5,
+        "classification": "Estimated"
+      }
+    },
+    {
+      "id": "apisp-board-Football-2cdaecba7c0bff9b58a48a82e6ee17a7",
+      "gameId": "2cdaecba7c0bff9b58a48a82e6ee17a7",
+      "sport": "Football",
+      "league": "NFL",
+      "home": "Tampa Bay Buccaneers",
+      "away": "Carolina Panthers",
+      "startAt": "2026-12-01T01:15:00.000Z",
+      "startTs": 1796087700000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-11-25T00:00:15.392Z",
+          "moneyline": {
+            "home": -155,
+            "away": 131
+          },
+          "spread": {
+            "line": -3,
+            "home": -105,
+            "away": -115
+          },
+          "total": {
+            "line": 43.5,
+            "over": -110,
+            "under": -109
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.830856547035078,
+        "awayWinProb": 0.16914345296492195,
+        "projectedMargin": 12.927,
+        "sigma": 13.5,
+        "classification": "Estimated"
+      }
+    },
+    {
+      "id": "apisp-board-Football-06e52a676b516186989e3b181a37c8a7",
+      "gameId": "06e52a676b516186989e3b181a37c8a7",
+      "sport": "Football",
+      "league": "NFL",
+      "home": "Los Angeles Rams",
+      "away": "Kansas City Chiefs",
+      "startAt": "2026-12-04T01:15:00.000Z",
+      "startTs": 1796346900000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-11-25T00:00:15.392Z",
+          "moneyline": {
+            "home": -110,
+            "away": -108
+          },
+          "spread": {
+            "line": -1.5,
+            "home": 102,
+            "away": -122
+          },
+          "total": {
+            "line": 46.5,
+            "over": -105,
+            "under": -114
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.5827035659013036,
+        "awayWinProb": 0.41729643409869643,
+        "projectedMargin": 2.8190000000000026,
+        "sigma": 13.5,
+        "classification": "Estimated"
+      }
+    },
+    {
+      "id": "apisp-board-MMA-b2d17a539f3a97af2d4802d186ebb1ce",
+      "gameId": "b2d17a539f3a97af2d4802d186ebb1ce",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Abdul Hussein",
+      "away": "Enrique Hecher Sosa",
+      "startAt": "2026-12-05T15:00:00.000Z",
+      "startTs": 1796482800000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-11-25T01:30:00.412Z",
+          "moneyline": {
+            "home": -148,
+            "away": 124
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-53024378937033d8acee14c343adc20d",
+      "gameId": "53024378937033d8acee14c343adc20d",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Mairon Santos",
+      "away": "Akbar Abdullaev",
+      "startAt": "2026-12-05T15:00:00.000Z",
+      "startTs": 1796482800000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-11-25T01:30:00.412Z",
+          "moneyline": {
+            "home": 245,
+            "away": -305
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-faadf3eb804b674d7cc9da923736241a",
+      "gameId": "faadf3eb804b674d7cc9da923736241a",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Bruno Silva",
+      "away": "Jafel Filho",
+      "startAt": "2026-12-05T15:00:00.000Z",
+      "startTs": 1796482800000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-11-25T01:30:00.412Z",
+          "moneyline": {
+            "home": 124,
+            "away": -148
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-72baff83bde1ebdb4d9d97e7ac788164",
+      "gameId": "72baff83bde1ebdb4d9d97e7ac788164",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Mateusz Rebecki",
+      "away": "Elves Brenner",
+      "startAt": "2026-12-05T15:00:00.000Z",
+      "startTs": 1796482800000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-11-25T01:30:00.412Z",
+          "moneyline": {
+            "home": -142,
+            "away": 120
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-e3a813853d3bc601c54daeac901744ae",
+      "gameId": "e3a813853d3bc601c54daeac901744ae",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Luke Riley",
+      "away": "Gabriel Santos",
+      "startAt": "2026-12-05T15:00:00.000Z",
+      "startTs": 1796482800000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-11-25T01:30:00.412Z",
+          "moneyline": {
+            "home": -148,
+            "away": 124
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-0dcfd414fb7809d77d819533c745f917",
+      "gameId": "0dcfd414fb7809d77d819533c745f917",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Magomed Tuchalov",
+      "away": "Ion Cutelaba",
+      "startAt": "2026-12-05T15:00:00.000Z",
+      "startTs": 1796482800000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-11-25T01:30:00.412Z",
+          "moneyline": {
+            "home": -192,
+            "away": 160
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-a9bfd20752c6309195c13f973b8871fe",
+      "gameId": "a9bfd20752c6309195c13f973b8871fe",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Levan Chokheli",
+      "away": "Islam Dulatov",
+      "startAt": "2026-12-05T15:00:00.000Z",
+      "startTs": 1796482800000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-11-25T01:30:00.412Z",
+          "moneyline": {
+            "home": 164,
+            "away": -198
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-acfb3f7e5e9592a593583e3af3a892a4",
+      "gameId": "acfb3f7e5e9592a593583e3af3a892a4",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Ivan Gnizditskiy",
+      "away": "Uran Satybaldiev",
+      "startAt": "2026-12-05T15:00:00.000Z",
+      "startTs": 1796482800000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-11-25T01:30:00.412Z",
+          "moneyline": {
+            "home": -102,
+            "away": -118
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-1501f5362c3adda915ca14e0f89d1c13",
+      "gameId": "1501f5362c3adda915ca14e0f89d1c13",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Marco Tulio Silva",
+      "away": "Jun Yong Park",
+      "startAt": "2026-12-05T15:00:00.000Z",
+      "startTs": 1796482800000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-11-25T01:30:00.412Z",
+          "moneyline": {
+            "home": -180,
+            "away": 150
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-b6b6418ef8930c168a89cebaa361ffb3",
+      "gameId": "b6b6418ef8930c168a89cebaa361ffb3",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Sergey Spivak",
+      "away": "Mario Pinto",
+      "startAt": "2026-12-05T15:00:00.000Z",
+      "startTs": 1796482800000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-11-25T01:30:00.412Z",
+          "moneyline": {
+            "home": 275,
+            "away": -345
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-158c893daf73ec4d5242e91852ab660f",
+      "gameId": "158c893daf73ec4d5242e91852ab660f",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Modestino Rodrigues",
+      "away": "Matthieu Duclos",
+      "startAt": "2026-12-05T15:00:00.000Z",
+      "startTs": 1796482800000,
+      "lineSets": [
+        {
+          "bookmaker": "FanDuel",
+          "fetchedAt": "2026-11-25T01:30:00.412Z",
+          "moneyline": {
+            "home": 122,
+            "away": -156
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-5af4b390dfa63048a155aebc8c0ceecc",
+      "gameId": "5af4b390dfa63048a155aebc8c0ceecc",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Mehemmedeli Osmanli",
+      "away": "Pavel Andrusca",
+      "startAt": "2026-12-05T15:00:00.000Z",
+      "startTs": 1796482800000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-11-25T01:30:00.412Z",
+          "moneyline": {
+            "home": 114,
+            "away": -135
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-5deff01a5210d783263a2f02b6ca6f3e",
+      "gameId": "5deff01a5210d783263a2f02b6ca6f3e",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Modestino Rodrigues",
+      "away": "Matthieu Letho",
+      "startAt": "2026-12-05T16:15:00.000Z",
+      "startTs": 1796487300000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-11-25T01:30:00.412Z",
+          "moneyline": {
+            "home": 114,
+            "away": -135
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-456bfad38cecf187ca1851aa801a2d9f",
+      "gameId": "456bfad38cecf187ca1851aa801a2d9f",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Ian Garry",
+      "away": "Yaroslav Amosov",
+      "startAt": "2026-12-05T20:15:00.000Z",
+      "startTs": 1796501700000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-11-25T01:30:00.412Z",
+          "moneyline": {
+            "home": -180,
+            "away": 150
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-e21c50b4bf66587fcd47063550868725",
+      "gameId": "e21c50b4bf66587fcd47063550868725",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Israel Adesanya",
+      "away": "Shara Magomedov",
+      "startAt": "2026-12-05T20:45:00.000Z",
+      "startTs": 1796503500000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-11-25T01:30:00.412Z",
+          "moneyline": {
+            "home": -170,
+            "away": 142
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-Football-c94419ba8fb818fc36a5b21b526aab75",
+      "gameId": "c94419ba8fb818fc36a5b21b526aab75",
+      "sport": "Football",
+      "league": "NFL",
+      "home": "Atlanta Falcons",
+      "away": "Detroit Lions",
+      "startAt": "2026-12-06T18:00:00.000Z",
+      "startTs": 1796580000000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-11-25T00:00:15.392Z",
+          "moneyline": {
+            "home": 157,
+            "away": -188
+          },
+          "spread": {
+            "line": 3.5,
+            "home": -115,
+            "away": -104
+          },
+          "total": {
+            "line": 49.5,
+            "over": -115,
+            "under": -104
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.7396115624374479,
+        "awayWinProb": 0.26038843756255214,
+        "projectedMargin": 8.668999999999997,
+        "sigma": 13.5,
+        "classification": "Estimated"
+      }
+    },
+    {
+      "id": "apisp-board-Football-0236f9aa68d65ea03bd1ca025b749c20",
+      "gameId": "0236f9aa68d65ea03bd1ca025b749c20",
+      "sport": "Football",
+      "league": "NFL",
+      "home": "Chicago Bears",
+      "away": "Jacksonville Jaguars",
+      "startAt": "2026-12-06T18:00:00.000Z",
+      "startTs": 1796580000000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-11-25T00:00:15.392Z",
+          "moneyline": {
+            "home": -155,
+            "away": 131
+          },
+          "spread": {
+            "line": -3,
+            "home": -104,
+            "away": -115
+          },
+          "total": {
+            "line": 49.5,
+            "over": -115,
+            "under": -104
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.6395787971662291,
+        "awayWinProb": 0.3604212028337709,
+        "projectedMargin": 4.824000000000002,
+        "sigma": 13.5,
+        "classification": "Estimated"
+      }
+    },
+    {
+      "id": "apisp-board-Football-b447fab53534af892f98a74eae26c1c6",
+      "gameId": "b447fab53534af892f98a74eae26c1c6",
+      "sport": "Football",
+      "league": "NFL",
+      "home": "Cleveland Browns",
+      "away": "Cincinnati Bengals",
+      "startAt": "2026-12-06T18:00:00.000Z",
+      "startTs": 1796580000000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-11-25T00:00:15.392Z",
+          "moneyline": {
+            "home": 212,
+            "away": -257
+          },
+          "spread": {
+            "line": 6,
+            "home": -110,
+            "away": -110
+          },
+          "total": {
+            "line": 46.5,
+            "over": -113,
+            "under": -106
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.732663688710936,
+        "awayWinProb": 0.267336311289064,
+        "projectedMargin": 8.382000000000001,
+        "sigma": 13.5,
+        "classification": "Estimated"
+      }
+    },
+    {
+      "id": "apisp-board-Football-9a55467e1cd6310ae2af20d8154612e1",
+      "gameId": "9a55467e1cd6310ae2af20d8154612e1",
+      "sport": "Football",
+      "league": "NFL",
+      "home": "Denver Broncos",
+      "away": "Miami Dolphins",
+      "startAt": "2026-12-06T18:00:00.000Z",
+      "startTs": 1796580000000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-11-25T00:00:15.392Z",
+          "moneyline": {
+            "home": -1120,
+            "away": 710
+          },
+          "spread": {
+            "line": -14.5,
+            "home": -105,
+            "away": -114
+          },
+          "total": {
+            "line": 39.5,
+            "over": -110,
+            "under": -109
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.7473418594221108,
+        "awayWinProb": 0.25265814057788916,
+        "projectedMargin": 8.993000000000002,
+        "sigma": 13.5,
+        "classification": "Estimated"
+      }
+    },
+    {
+      "id": "apisp-board-Football-1ccb61b811b7aae4270df22a67e6459f",
+      "gameId": "1ccb61b811b7aae4270df22a67e6459f",
+      "sport": "Football",
+      "league": "NFL",
+      "home": "New Orleans Saints",
+      "away": "Green Bay Packers",
+      "startAt": "2026-12-06T18:00:00.000Z",
+      "startTs": 1796580000000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-11-25T00:00:15.392Z",
+          "moneyline": {
+            "home": 206,
+            "away": -250
+          },
+          "spread": {
+            "line": 5.5,
+            "home": -106,
+            "away": -113
+          },
+          "total": {
+            "line": 46.5,
+            "over": -109,
+            "under": -110
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.6699509373021895,
+        "awayWinProb": 0.33004906269781054,
+        "projectedMargin": 5.937000000000001,
+        "sigma": 13.5,
+        "classification": "Estimated"
+      }
+    },
+    {
+      "id": "apisp-board-Football-f8a92363386bd337975650879086cca6",
+      "gameId": "f8a92363386bd337975650879086cca6",
+      "sport": "Football",
+      "league": "NFL",
+      "home": "Tampa Bay Buccaneers",
+      "away": "Los Angeles Chargers",
+      "startAt": "2026-12-06T18:00:00.000Z",
+      "startTs": 1796580000000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-11-25T00:00:15.392Z",
+          "moneyline": {
+            "home": -256,
+            "away": 211
+          },
+          "spread": {
+            "line": -5.5,
+            "home": -110,
+            "away": -110
+          },
+          "total": {
+            "line": 40.5,
+            "over": -110,
+            "under": -110
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.6370251375198708,
+        "awayWinProb": 0.3629748624801292,
+        "projectedMargin": 4.731999999999999,
+        "sigma": 13.5,
+        "classification": "Estimated"
+      }
+    },
+    {
+      "id": "apisp-board-Football-a5495c3360b3bb13da76ba23a675c9ef",
+      "gameId": "a5495c3360b3bb13da76ba23a675c9ef",
+      "sport": "Football",
+      "league": "NFL",
+      "home": "New York Giants",
+      "away": "San Francisco 49ers",
+      "startAt": "2026-12-06T18:00:00.000Z",
+      "startTs": 1796580000000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-11-25T00:00:15.392Z",
+          "moneyline": {
+            "home": 239,
+            "away": -293
+          },
+          "spread": {
+            "line": 6.5,
+            "home": -110,
+            "away": -110
+          },
+          "total": {
+            "line": 47.5,
+            "over": -110,
+            "under": -110
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.5997656622566852,
+        "awayWinProb": 0.40023433774331485,
+        "projectedMargin": 3.411999999999999,
+        "sigma": 13.5,
+        "classification": "Estimated"
+      }
+    },
+    {
+      "id": "apisp-board-Football-ae3429e95ee704c7fd001cade20072d0",
+      "gameId": "ae3429e95ee704c7fd001cade20072d0",
+      "sport": "Football",
+      "league": "NFL",
+      "home": "Tennessee Titans",
+      "away": "Washington Commanders",
+      "startAt": "2026-12-06T18:00:00.000Z",
+      "startTs": 1796580000000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-11-25T00:00:15.392Z",
+          "moneyline": {
+            "home": 176,
+            "away": -211
+          },
+          "spread": {
+            "line": 3.5,
+            "home": -105,
+            "away": -114
+          },
+          "total": {
+            "line": 47.5,
+            "over": -109,
+            "under": -110
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.6506355511585917,
+        "awayWinProb": 0.34936444884140827,
+        "projectedMargin": 5.225000000000001,
+        "sigma": 13.5,
+        "classification": "Estimated"
+      }
+    },
+    {
+      "id": "apisp-board-Football-f4897f48a5351881280f7598bd826408",
+      "gameId": "f4897f48a5351881280f7598bd826408",
+      "sport": "Football",
+      "league": "NFL",
+      "home": "Arizona Cardinals",
+      "away": "Philadelphia Eagles",
+      "startAt": "2026-12-06T21:05:00.000Z",
+      "startTs": 1796591100000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-11-25T00:00:15.392Z",
+          "moneyline": {
+            "home": 131,
+            "away": -156
+          },
+          "spread": {
+            "line": 3,
+            "home": -109,
+            "away": -110
+          },
+          "total": {
+            "line": 36.5,
+            "over": -115,
+            "under": -104
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.4333790511421547,
+        "awayWinProb": 0.5666209488578453,
+        "projectedMargin": -2.2650000000000006,
+        "sigma": 13.5,
+        "classification": "Estimated"
+      }
+    },
+    {
+      "id": "apisp-board-Football-4116dbff75ab7957b69c2152f204b74d",
+      "gameId": "4116dbff75ab7957b69c2152f204b74d",
+      "sport": "Football",
+      "league": "NFL",
+      "home": "New England Patriots",
+      "away": "Buffalo Bills",
+      "startAt": "2026-12-06T21:25:00.000Z",
+      "startTs": 1796592300000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-11-25T00:00:15.392Z",
+          "moneyline": {
+            "home": 549,
+            "away": -780
+          },
+          "spread": {
+            "line": 12.5,
+            "home": -110,
+            "away": -109
+          },
+          "total": {
+            "line": 44.5,
+            "over": -110,
+            "under": -110
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.5713364762487337,
+        "awayWinProb": 0.42866352375126626,
+        "projectedMargin": 2.4269999999999996,
+        "sigma": 13.5,
+        "classification": "Estimated"
+      }
+    },
+    {
+      "id": "apisp-board-Football-c186c605febd6370b292469c9151cfb3",
+      "gameId": "c186c605febd6370b292469c9151cfb3",
+      "sport": "Football",
+      "league": "NFL",
+      "home": "Minnesota Vikings",
+      "away": "Carolina Panthers",
+      "startAt": "2026-12-06T21:25:00.000Z",
+      "startTs": 1796592300000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-11-25T00:00:15.392Z",
+          "moneyline": {
+            "home": -248,
+            "away": 205
+          },
+          "spread": {
+            "line": -5.5,
+            "home": -110,
+            "away": -110
+          },
+          "total": {
+            "line": 43.5,
+            "over": -104,
+            "under": -115
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.8520312787341653,
+        "awayWinProb": 0.1479687212658347,
+        "projectedMargin": 14.110000000000003,
+        "sigma": 13.5,
+        "classification": "Estimated"
+      }
+    },
+    {
+      "id": "apisp-board-Football-26bf8e165d2d273ed0772a355f07ab16",
+      "gameId": "26bf8e165d2d273ed0772a355f07ab16",
+      "sport": "Football",
+      "league": "NFL",
+      "home": "Pittsburgh Steelers",
+      "away": "Houston Texans",
+      "startAt": "2026-12-07T01:20:00.000Z",
+      "startTs": 1796606400000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-11-25T00:00:15.392Z",
+          "moneyline": {
+            "home": 132,
+            "away": -156
+          },
+          "spread": {
+            "line": 3,
+            "home": -109,
+            "away": -110
+          },
+          "total": {
+            "line": 42.5,
+            "over": -113,
+            "under": -106
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.6513481741211666,
+        "awayWinProb": 0.34865182587883337,
+        "projectedMargin": 5.251000000000001,
+        "sigma": 13.5,
+        "classification": "Estimated"
+      }
+    },
+    {
+      "id": "apisp-board-Football-0db4646c964ecdff19957373fe707546",
+      "gameId": "0db4646c964ecdff19957373fe707546",
+      "sport": "Football",
+      "league": "NFL",
+      "home": "Seattle Seahawks",
+      "away": "Dallas Cowboys",
+      "startAt": "2026-12-08T01:15:00.000Z",
+      "startTs": 1796692500000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-11-25T00:00:15.392Z",
+          "moneyline": {
+            "home": -263,
+            "away": 216
+          },
+          "spread": {
+            "line": -6,
+            "home": -110,
+            "away": -110
+          },
+          "total": {
+            "line": 50.5,
+            "over": -110,
+            "under": -110
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.70471149689293,
+        "awayWinProb": 0.29528850310707,
+        "projectedMargin": 7.263000000000002,
+        "sigma": 13.5,
+        "classification": "Estimated"
+      }
+    },
+    {
+      "id": "apisp-board-MMA-579d237070d5d36330194867176cb694",
+      "gameId": "579d237070d5d36330194867176cb694",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Sergey Pavlovich",
+      "away": "Alex Pereira",
+      "startAt": "2026-12-13T03:30:00.000Z",
+      "startTs": 1797132600000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-11-25T01:30:00.412Z",
+          "moneyline": {
+            "home": -198,
+            "away": 164
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-a76e5fe6c1ea7ed1398b624857d980fc",
+      "gameId": "a76e5fe6c1ea7ed1398b624857d980fc",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Charles Oliveira",
+      "away": "Diego Lopes",
+      "startAt": "2026-12-13T04:00:00.000Z",
+      "startTs": 1797134400000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-11-25T01:30:00.412Z",
+          "moneyline": {
+            "home": -148,
+            "away": 124
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-c0d24eeb24d69c7f938f38f857924c72",
+      "gameId": "c0d24eeb24d69c7f938f38f857924c72",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Justin Gaethje",
+      "away": "Ilia Topuria",
+      "startAt": "2026-12-31T05:00:00.000Z",
+      "startTs": 1798693200000,
+      "lineSets": [
+        {
+          "bookmaker": "BetOnline.ag",
+          "fetchedAt": "2026-11-25T01:30:00.412Z",
+          "moneyline": {
+            "home": 210,
+            "away": -250
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-944dd8a4945ba0df2c4370de73387c5d",
+      "gameId": "944dd8a4945ba0df2c4370de73387c5d",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Conor McGregor",
+      "away": "Jorge Masvidal",
+      "startAt": "2026-12-31T17:00:00.000Z",
+      "startTs": 1798736400000,
+      "lineSets": [
+        {
+          "bookmaker": "BetOnline.ag",
+          "fetchedAt": "2026-11-25T01:30:00.412Z",
+          "moneyline": {
+            "home": -145,
+            "away": 125
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-f270ef6ee2185e18fb06a519ce69ff22",
+      "gameId": "f270ef6ee2185e18fb06a519ce69ff22",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Natalia Silva",
+      "away": "Alexa Grasso",
+      "startAt": "2027-01-01T03:00:00.000Z",
+      "startTs": 1798772400000,
+      "lineSets": [
+        {
+          "bookmaker": "BetOnline.ag",
+          "fetchedAt": "2026-11-25T01:30:00.412Z",
+          "moneyline": {
+            "home": -300,
+            "away": 250
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-8488c2a34f7093513d463d4b2730572e",
+      "gameId": "8488c2a34f7093513d463d4b2730572e",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Khamzat Chimaev",
+      "away": "Paulo Henrique Costa",
+      "startAt": "2027-01-01T03:00:00.000Z",
+      "startTs": 1798772400000,
+      "lineSets": [
+        {
+          "bookmaker": "BetOnline.ag",
+          "fetchedAt": "2026-11-25T01:30:00.412Z",
+          "moneyline": {
+            "home": -500,
+            "away": 375
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-e697d4df59aa825d85fa764db999757f",
+      "gameId": "e697d4df59aa825d85fa764db999757f",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Sean Strickland",
+      "away": "Khamzat Chimaev",
+      "startAt": "2027-01-01T03:00:00.000Z",
+      "startTs": 1798772400000,
+      "lineSets": [
+        {
+          "bookmaker": "BetOnline.ag",
+          "fetchedAt": "2026-11-25T01:30:00.412Z",
+          "moneyline": {
+            "home": 175,
+            "away": -205
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-408347757571816aeae5ff71d1fd3849",
+      "gameId": "408347757571816aeae5ff71d1fd3849",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Max Holloway",
+      "away": "Paddy Pimblett",
+      "startAt": "2027-01-01T03:00:00.000Z",
+      "startTs": 1798772400000,
+      "lineSets": [
+        {
+          "bookmaker": "BetOnline.ag",
+          "fetchedAt": "2026-11-25T01:30:00.412Z",
+          "moneyline": {
+            "home": -180,
+            "away": 155
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-ead94688d843f96aba0f1486ce663b61",
+      "gameId": "ead94688d843f96aba0f1486ce663b61",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Sean Strickland",
+      "away": "Nassourdine Imavov",
+      "startAt": "2027-01-01T03:00:00.000Z",
+      "startTs": 1798772400000,
+      "lineSets": [
+        {
+          "bookmaker": "BetOnline.ag",
+          "fetchedAt": "2026-11-25T01:30:00.412Z",
+          "moneyline": {
+            "home": -125,
+            "away": 105
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-8ecba67676067ae49594bb3f9bc86673",
+      "gameId": "8ecba67676067ae49594bb3f9bc86673",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Valentina Shevchenko",
+      "away": "Natalia Silva",
+      "startAt": "2027-01-01T03:00:00.000Z",
+      "startTs": 1798772400000,
+      "lineSets": [
+        {
+          "bookmaker": "BetOnline.ag",
+          "fetchedAt": "2026-11-25T01:30:00.412Z",
+          "moneyline": {
+            "home": -190,
+            "away": 165
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-72f8e455cf7ea9870ba0a5b4efb10def",
+      "gameId": "72f8e455cf7ea9870ba0a5b4efb10def",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Sergey Pavlovich",
+      "away": "Alex Pereira",
+      "startAt": "2027-01-13T03:00:00.000Z",
+      "startTs": 1799809200000,
+      "lineSets": [
+        {
+          "bookmaker": "BetOnline.ag",
+          "fetchedAt": "2026-11-25T01:30:00.412Z",
+          "moneyline": {
+            "home": -200,
+            "away": 169
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-17bcd84de1b1485471a9d682cfe279ed",
+      "gameId": "17bcd84de1b1485471a9d682cfe279ed",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Carlos Prates",
+      "away": "Michael Morales",
+      "startAt": "2027-01-31T04:30:00.000Z",
+      "startTs": 1801369800000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-11-25T01:30:00.412Z",
+          "moneyline": {
+            "home": -185,
+            "away": 154
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-ae2d8dbd5af0e0cb50bad15082c50b71",
+      "gameId": "ae2d8dbd5af0e0cb50bad15082c50b71",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Joshua Van",
+      "away": "Manel Kape",
+      "startAt": "2027-01-31T05:00:00.000Z",
+      "startTs": 1801371600000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-11-25T01:30:00.412Z",
+          "moneyline": {
+            "home": -130,
+            "away": 110
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-f9372526439f374b4044fe1882c24df9",
+      "gameId": "f9372526439f374b4044fe1882c24df9",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Bogdan Guskov",
+      "away": "Robert Whittaker",
+      "startAt": "2027-02-06T20:00:00.000Z",
+      "startTs": 1801944000000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-11-25T01:30:00.412Z",
+          "moneyline": {
+            "home": 120,
+            "away": -142
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-041f81fb9129cc14bf131d1a4474681c",
+      "gameId": "041f81fb9129cc14bf131d1a4474681c",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Quillan Salkilld",
+      "away": "Benoit Saint-Denis",
+      "startAt": "2027-02-06T22:00:00.000Z",
+      "startTs": 1801951200000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-11-25T01:30:00.412Z",
+          "moneyline": {
+            "home": -345,
+            "away": 275
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-a07b585e39e3bdba3b3d2692e0552524",
+      "gameId": "a07b585e39e3bdba3b3d2692e0552524",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Islam Makhachev",
+      "away": "Carlos Prates",
+      "startAt": "2027-04-25T02:00:00.000Z",
+      "startTs": 1808618400000,
+      "lineSets": [
+        {
+          "bookmaker": "BetOnline.ag",
+          "fetchedAt": "2026-11-25T01:30:00.412Z",
+          "moneyline": {
+            "home": -225,
+            "away": 189
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-5f889b13fd30ec2449fda285a1343314",
+      "gameId": "5f889b13fd30ec2449fda285a1343314",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Islam Makhachev",
+      "away": "Michael Morales",
+      "startAt": "2027-04-25T02:00:00.000Z",
+      "startTs": 1808618400000,
+      "lineSets": [
+        {
+          "bookmaker": "BetOnline.ag",
+          "fetchedAt": "2026-11-25T01:30:00.412Z",
+          "moneyline": {
+            "home": -200,
+            "away": 174
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-a937ca5a3966417458788442d90d953f",
+      "gameId": "a937ca5a3966417458788442d90d953f",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Alex Volkanovski",
+      "away": "Jean Silva",
+      "startAt": "2027-06-27T02:00:00.000Z",
+      "startTs": 1814061600000,
+      "lineSets": [
+        {
+          "bookmaker": "BetOnline.ag",
+          "fetchedAt": "2026-11-25T01:30:00.412Z",
+          "moneyline": {
+            "home": -115,
+            "away": -105
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-48a262741dc76111ac60e56190fb4407",
+      "gameId": "48a262741dc76111ac60e56190fb4407",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Petr Yan",
+      "away": "Sean O'Malley",
+      "startAt": "2027-06-27T02:00:00.000Z",
+      "startTs": 1814061600000,
+      "lineSets": [
+        {
+          "bookmaker": "BetOnline.ag",
+          "fetchedAt": "2026-11-25T01:30:00.412Z",
+          "moneyline": {
+            "home": -250,
+            "away": 207
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-fcee675894f8285afc8daf0808198b74",
+      "gameId": "fcee675894f8285afc8daf0808198b74",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Islam Makhachev",
+      "away": "Kamaru Usman",
+      "startAt": "2027-07-02T02:00:00.000Z",
+      "startTs": 1814493600000,
+      "lineSets": [
+        {
+          "bookmaker": "BetOnline.ag",
+          "fetchedAt": "2026-11-25T01:30:00.412Z",
+          "moneyline": {
+            "home": -400,
+            "away": 330
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-9f2a5922ae9758c3b18ad1a31ea88959",
+      "gameId": "9f2a5922ae9758c3b18ad1a31ea88959",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Paddy Pimblett",
+      "away": "Conor McGregor",
+      "startAt": "2027-07-11T00:00:00.000Z",
+      "startTs": 1815264000000,
+      "lineSets": [
+        {
+          "bookmaker": "BetOnline.ag",
+          "fetchedAt": "2026-11-25T01:30:00.412Z",
+          "moneyline": {
+            "home": -160,
+            "away": 140
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-d6f19cd9b3e49b813cf2dfe131b480dc",
+      "gameId": "d6f19cd9b3e49b813cf2dfe131b480dc",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Petr Yan",
+      "away": "Song Yadong",
+      "startAt": "2027-07-25T02:00:00.000Z",
+      "startTs": 1816480800000,
+      "lineSets": [
+        {
+          "bookmaker": "BetOnline.ag",
+          "fetchedAt": "2026-11-25T01:30:00.412Z",
+          "moneyline": {
+            "home": -250,
+            "away": 207
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-51c1b5be2ac155f167f99a26ed20bf4d",
+      "gameId": "51c1b5be2ac155f167f99a26ed20bf4d",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Magomed Ankalaev",
+      "away": "Carlos Ulberg",
+      "startAt": "2027-08-01T02:00:00.000Z",
+      "startTs": 1817085600000,
+      "lineSets": [
+        {
+          "bookmaker": "BetOnline.ag",
+          "fetchedAt": "2026-11-25T01:30:00.412Z",
+          "moneyline": {
+            "home": -180,
+            "away": 157
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-0d48546636ab555d10e35fa641b41eb1",
+      "gameId": "0d48546636ab555d10e35fa641b41eb1",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Magomed Ankalaev",
+      "away": "Jiri Prochazka",
+      "startAt": "2027-08-01T02:00:00.000Z",
+      "startTs": 1817085600000,
+      "lineSets": [
+        {
+          "bookmaker": "BetOnline.ag",
+          "fetchedAt": "2026-11-25T01:30:00.412Z",
+          "moneyline": {
+            "home": -200,
+            "away": 174
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-829902d2c0aa457978027b0478d0f48e",
+      "gameId": "829902d2c0aa457978027b0478d0f48e",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Kayla Harrison",
+      "away": "Valentina Shevchenko",
+      "startAt": "2027-08-01T02:00:00.000Z",
+      "startTs": 1817085600000,
+      "lineSets": [
+        {
+          "bookmaker": "BetOnline.ag",
+          "fetchedAt": "2026-11-25T01:30:00.412Z",
+          "moneyline": {
+            "home": -230,
+            "away": 195
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-04ba8611730f21fa9f0d12fa539c4f01",
+      "gameId": "04ba8611730f21fa9f0d12fa539c4f01",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Justin Gaethje",
+      "away": "Alex Volkanovski",
+      "startAt": "2027-10-25T02:00:00.000Z",
+      "startTs": 1824429600000,
+      "lineSets": [
+        {
+          "bookmaker": "BetOnline.ag",
+          "fetchedAt": "2026-11-25T01:30:00.412Z",
+          "moneyline": {
+            "home": -180,
+            "away": 157
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-5967c5d718610dbcd151b3516a53a922",
+      "gameId": "5967c5d718610dbcd151b3516a53a922",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Ciryl Gane",
+      "away": "Alexander Volkov",
+      "startAt": "2027-12-02T03:00:00.000Z",
+      "startTs": 1827716400000,
+      "lineSets": [
+        {
+          "bookmaker": "BetOnline.ag",
+          "fetchedAt": "2026-11-25T01:30:00.412Z",
+          "moneyline": {
+            "home": -150,
+            "away": 130
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-c9dca1dd57693a5dbc247c7f9cced891",
+      "gameId": "c9dca1dd57693a5dbc247c7f9cced891",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Tom Aspinall",
+      "away": "Ciryl Gane",
+      "startAt": "2027-12-02T03:00:00.000Z",
+      "startTs": 1827716400000,
+      "lineSets": [
+        {
+          "bookmaker": "BetOnline.ag",
+          "fetchedAt": "2026-11-25T01:30:00.412Z",
+          "moneyline": {
+            "home": -125,
+            "away": 105
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-0943ede9ca8b47dc9a72e5d1b8dea00c",
+      "gameId": "0943ede9ca8b47dc9a72e5d1b8dea00c",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Kayla Harrison",
+      "away": "Joselyne Edwards",
+      "startAt": "2027-12-02T03:00:00.000Z",
+      "startTs": 1827716400000,
+      "lineSets": [
+        {
+          "bookmaker": "BetOnline.ag",
+          "fetchedAt": "2026-11-25T01:30:00.412Z",
+          "moneyline": {
+            "home": -600,
+            "away": 450
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-a161950b3a1d3cb63af59f18d045e0b5",
+      "gameId": "a161950b3a1d3cb63af59f18d045e0b5",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Justin Gaethje",
+      "away": "Arman Tsarukyan",
+      "startAt": "2028-07-30T04:00:00.000Z",
+      "startTs": 1848542400000,
+      "lineSets": [
+        {
+          "bookmaker": "BetOnline.ag",
+          "fetchedAt": "2026-11-25T01:30:00.412Z",
+          "moneyline": {
+            "home": 350,
+            "away": -450
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    }
+  ],
+  "picks": [
+    {
+      "id": "apisp-pick-Basketball-4f6d199bb67cf3a517a3880fd2f00b26",
+      "sport": "Basketball",
+      "sportLabel": "NBA",
+      "teamA": "Miami Heat",
+      "teamB": "Philadelphia 76ers",
+      "pick": "Philadelphia 76ers -1.5",
+      "footer": "DraftKings · Spread + moneyline · Today 2:10 PM",
+      "startTs": 1795644600000,
+      "winProb": 54,
+      "impliedProb": 0.54,
+      "origin": "book-implied",
+      "stream": "book-implied-pick-card"
+    },
+    {
+      "id": "apisp-pick-Hockey-03b050660209b2ef14e1e40ef22a585e",
+      "sport": "Hockey",
+      "sportLabel": "NHL",
+      "teamA": "Ottawa Senators",
+      "teamB": "Florida Panthers",
+      "pick": "Florida Panthers -1.5",
+      "footer": "DraftKings · Spread + moneyline · Tomorrow 4:00 PM",
+      "startTs": 1795651200000,
+      "winProb": 57,
+      "impliedProb": 0.57,
+      "origin": "book-implied",
+      "stream": "book-implied-pick-card"
+    },
+    {
+      "id": "apisp-pick-Hockey-70e9e98dccc07e86adad8349ad0c07fa",
+      "sport": "Hockey",
+      "sportLabel": "NHL",
+      "teamA": "St Louis Blues",
+      "teamB": "New York Islanders",
+      "pick": "New York Islanders -1.5",
+      "footer": "DraftKings · Spread + moneyline · Tomorrow 4:00 PM",
+      "startTs": 1795651200000,
+      "winProb": 55,
+      "impliedProb": 0.55,
+      "origin": "book-implied",
+      "stream": "book-implied-pick-card"
+    },
+    {
+      "id": "apisp-pick-Basketball-07421d1675d6bc51bb5fa91f84a09eb3",
+      "sport": "Basketball",
+      "sportLabel": "NBA",
+      "teamA": "Minnesota Timberwolves",
+      "teamB": "Oklahoma City Thunder",
+      "pick": "Oklahoma City Thunder -1.5",
+      "footer": "DraftKings · Spread + moneyline · Tomorrow 4:40 PM",
+      "startTs": 1795653600000,
+      "winProb": 56,
+      "impliedProb": 0.56,
+      "origin": "book-implied",
+      "stream": "book-implied-pick-card"
+    },
+    {
+      "id": "apisp-pick-Basketball-f08629281f1510f47d91cc408f86a2a8",
+      "sport": "Basketball",
+      "sportLabel": "NBA",
+      "teamA": "Cleveland Cavaliers",
+      "teamB": "New York Knicks",
+      "pick": "New York Knicks -3.5",
+      "footer": "DraftKings · Spread + moneyline · Tomorrow 4:40 PM",
+      "startTs": 1795653600000,
+      "winProb": 62,
+      "impliedProb": 0.62,
+      "origin": "book-implied",
+      "stream": "book-implied-pick-card"
+    },
+    {
+      "id": "apisp-pick-Football-5b612899d6dcdf998107f2c6c6e49a58",
+      "sport": "Football",
+      "sportLabel": "NFL",
+      "teamA": "Green Bay Packers",
+      "teamB": "Los Angeles Rams",
+      "pick": "Los Angeles Rams -2.5",
+      "footer": "DraftKings · Spread + moneyline · Tomorrow 5:00 PM",
+      "startTs": 1795654800000,
+      "winProb": 57,
+      "impliedProb": 0.57,
+      "origin": "book-implied",
+      "stream": "book-implied-pick-card"
+    },
+    {
+      "id": "apisp-pick-Hockey-b99129d0236ae270cae2b42a0befc503",
+      "sport": "Hockey",
+      "sportLabel": "NHL",
+      "teamA": "Montréal Canadiens",
+      "teamB": "Colorado Avalanche",
+      "pick": "Colorado Avalanche -1.5",
+      "footer": "DraftKings · Spread + moneyline · Tomorrow 6:40 PM",
+      "startTs": 1795660800000,
+      "winProb": 56,
+      "impliedProb": 0.56,
+      "origin": "book-implied",
+      "stream": "book-implied-pick-card"
+    }
+  ]
+}

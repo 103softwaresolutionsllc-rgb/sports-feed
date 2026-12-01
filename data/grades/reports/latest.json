@@ -1,66 +1,133 @@
 {
   "contract": "grading-report",
   "v": 1,
-  "generatedAt": "2026-11-18T09:44:21.478Z",
-  "recordCount": 40,
+  "generatedAt": "2026-12-01T02:03:22.270Z",
+  "recordCount": 528,
   "streams": {
     "book-implied": {
       "label": "Book-implied stream (devigged bookmaker prices — NOT the model)",
       "sports": {
         "NHL": {
-          "n": 11,
-          "wins": 6,
-          "losses": 5,
+          "n": 93,
+          "wins": 46,
+          "losses": 47,
           "pushes": 0,
           "probMissing": 0,
-          "brierN": 11,
-          "brier": 0.24575011211097111,
+          "brierN": 93,
+          "brier": 0.23914519737419823,
           "buckets": [
             {
               "range": "0.5-0.6",
-              "n": 10,
-              "meanPredicted": 0.5566541012904277,
-              "actualRate": 0.4,
-              "deviation": 0.15665410129042767
+              "n": 67,
+              "meanPredicted": 0.5464090238206345,
+              "actualRate": 0.5522388059701493,
+              "deviation": 0.005829782149514795
             },
             {
               "range": "0.6-0.7",
-              "n": 1,
-              "meanPredicted": 0.644729178800233,
-              "actualRate": 1,
-              "deviation": 0.35527082119976705
-            }
-          ]
-        },
-        "NBA": {
-          "n": 5,
-          "wins": 2,
-          "losses": 3,
-          "pushes": 0,
-          "probMissing": 0,
-          "brierN": 5,
-          "brier": 0.29737617250365567,
-          "buckets": [
-            {
-              "range": "0.5-0.6",
-              "n": 2,
-              "meanPredicted": 0.5652153448482504,
-              "actualRate": 1,
-              "deviation": 0.4347846551517496
-            },
-            {
-              "range": "0.6-0.7",
-              "n": 1,
-              "meanPredicted": 0.6765116857760848,
-              "actualRate": 0,
-              "deviation": 0.6765116857760848
+              "n": 24,
+              "meanPredicted": 0.6444158973244675,
+              "actualRate": 0.7083333333333334,
+              "deviation": 0.0639174360088659
             },
             {
               "range": "0.7-0.8",
               "n": 2,
-              "meanPredicted": 0.7477504493300031,
+              "meanPredicted": 0.7179705215419501,
               "actualRate": 0.5,
-              "deviation": 0.24775044933000312
+              "deviation": 0.21797052154195007
+            }
+          ]
+        },
+        "NBA": {
+          "n": 91,
+          "wins": 46,
+          "losses": 45,
+          "pushes": 0,
+          "probMissing": 0,
+          "brierN": 91,
+          "brier": 0.23295171248211696,
+          "buckets": [
+            {
+              "range": "0.5-0.6",
+              "n": 27,
+              "meanPredicted": 0.5585455793684345,
+              "actualRate": 0.48148148148148145,
+              "deviation": 0.07706409788695306
+            },
+            {
+              "range": "0.6-0.7",
+              "n": 26,
+              "meanPredicted": 0.6524169987898968,
+              "actualRate": 0.6153846153846154,
+              "deviation": 0.037032383405281366
+            },
+            {
+              "range": "0.7-0.8",
+              "n": 25,
+              "meanPredicted": 0.7500219766147262,
+              "actualRate": 0.68,
+              "deviation": 0.0700219766147262
+            },
+            {
+              "range": "0.8-0.9",
+              "n": 12,
+              "meanPredicted": 0.8378470269083597,
+              "actualRate": 0.75,
+              "deviation": 0.08784702690835966
+            },
+            {
+              "range": "0.9-1.0",
+              "n": 1,
+              "meanPredicted": 0.9029466791393825,
+              "actualRate": 1,
+              "deviation": 0.09705332086061746
+            }
+          ]
+        },
+        "NFL": {
+          "n": 29,
+          "wins": 20,
+          "losses": 9,
+          "pushes": 0,
+          "probMissing": 0,
+          "brierN": 29,
+          "brier": 0.20763263318219335,
+          "buckets": [
+            {
+              "range": "0.5-0.6",
+              "n": 5,
+              "meanPredicted": 0.5517805136622109,
+              "actualRate": 0.8,
+              "deviation": 0.24821948633778912
+            },
+            {
+              "range": "0.6-0.7",
+              "n": 10,
+              "meanPredicted": 0.6542997031774752,
+              "actualRate": 0.5,
+              "deviation": 0.1542997031774752
+            },
+            {
+              "range": "0.7-0.8",
+              "n": 7,
+              "meanPredicted": 0.7460804449211847,
+              "actualRate": 0.5714285714285714,
+              "deviation": 0.17465187349261335
+            },
+            {
+              "range": "0.8-0.9",
+              "n": 6,
+              "meanPredicted": 0.8487108128436079,
+              "actualRate": 1,
+              "deviation": 0.15128918715639206
+            },
+            {
+              "range": "0.9-1.0",
+              "n": 1,
+              "meanPredicted": 0.9038901601830663,
+              "actualRate": 1,
+              "deviation": 0.09610983981693366
             }
           ]
         }
@@ -70,34 +137,126 @@
       "label": "App model stream (the board's Gaussian probabilities, from archived editions)",
       "sports": {
         "NBA": {
-          "n": 5,
-          "wins": 2,
-          "losses": 3,
+          "n": 91,
+          "wins": 46,
+          "losses": 45,
           "pushes": 0,
           "probMissing": 0,
-          "brierN": 5,
-          "brier": 0.309230936172688,
+          "brierN": 91,
+          "brier": 0.33174699065891083,
           "buckets": [
             {
               "range": "0.5-0.6",
-              "n": 1,
-              "meanPredicted": 0.509053522304971,
-              "actualRate": 0,
-              "deviation": 0.509053522304971
+              "n": 21,
+              "meanPredicted": 0.5450556992375799,
+              "actualRate": 0.38095238095238093,
+              "deviation": 0.16410331828519897
             },
             {
               "range": "0.6-0.7",
-              "n": 1,
-              "meanPredicted": 0.6332681058989081,
-              "actualRate": 0,
-              "deviation": 0.6332681058989081
+              "n": 24,
+              "meanPredicted": 0.6472701810771468,
+              "actualRate": 0.6666666666666666,
+              "deviation": 0.019396485589519785
+            },
+            {
+              "range": "0.7-0.8",
+              "n": 17,
+              "meanPredicted": 0.7522847731558345,
+              "actualRate": 0.4117647058823529,
+              "deviation": 0.3405200672734816
+            },
+            {
+              "range": "0.8-0.9",
+              "n": 19,
+              "meanPredicted": 0.8525925436129459,
+              "actualRate": 0.3684210526315789,
+              "deviation": 0.48417149098136697
             },
             {
               "range": "0.9-1.0",
-              "n": 3,
-              "meanPredicted": 0.9255516287231774,
-              "actualRate": 0.6666666666666666,
-              "deviation": 0.2588849620565108
+              "n": 10,
+              "meanPredicted": 0.925521762746131,
+              "actualRate": 0.5,
+              "deviation": 0.42552176274613096
+            }
+          ]
+        },
+        "NFL": {
+          "n": 29,
+          "wins": 20,
+          "losses": 9,
+          "pushes": 0,
+          "probMissing": 0,
+          "brierN": 29,
+          "brier": 0.24534596142339338,
+          "buckets": [
+            {
+              "range": "0.5-0.6",
+              "n": 6,
+              "meanPredicted": 0.5728525440025726,
+              "actualRate": 0.8333333333333334,
+              "deviation": 0.2604807893307608
+            },
+            {
+              "range": "0.6-0.7",
+              "n": 7,
+              "meanPredicted": 0.6541729024057543,
+              "actualRate": 0.8571428571428571,
+              "deviation": 0.20296995473710278
+            },
+            {
+              "range": "0.7-0.8",
+              "n": 11,
+              "meanPredicted": 0.7473584372171327,
+              "actualRate": 0.5454545454545454,
+              "deviation": 0.20190389176258727
+            },
+            {
+              "range": "0.8-0.9",
+              "n": 5,
+              "meanPredicted": 0.8385014585359688,
+              "actualRate": 0.6,
+              "deviation": 0.23850145853596882
+            }
+          ]
+        },
+        "NHL": {
+          "n": 70,
+          "wins": 32,
+          "losses": 38,
+          "pushes": 0,
+          "probMissing": 0,
+          "brierN": 70,
+          "brier": 0.28403181614108025,
+          "buckets": [
+            {
+              "range": "0.5-0.6",
+              "n": 23,
+              "meanPredicted": 0.540342689098288,
+              "actualRate": 0.34782608695652173,
+              "deviation": 0.19251660214176625
+            },
+            {
+              "range": "0.6-0.7",
+              "n": 34,
+              "meanPredicted": 0.6443146501994461,
+              "actualRate": 0.4411764705882353,
+              "deviation": 0.20313817961121083
+            },
+            {
+              "range": "0.7-0.8",
+              "n": 11,
+              "meanPredicted": 0.7387596628792216,
+              "actualRate": 0.36363636363636365,
+              "deviation": 0.3751232992428579
+            },
+            {
+              "range": "0.8-0.9",
+              "n": 2,
+              "meanPredicted": 0.8149584478536459,
+              "actualRate": 1,
+              "deviation": 0.1850415521463541
             }
           ]
         }
@@ -107,41 +266,119 @@
       "label": "Book-implied pick-card stream (published winProb, raw implied — NOT the model)",
       "sports": {
         "NFL": {
-          "n": 19,
-          "wins": 14,
-          "losses": 5,
-          "pushes": 0,
+          "n": 38,
+          "wins": 22,
+          "losses": 15,
+          "pushes": 1,
           "probMissing": 0,
-          "brierN": 19,
-          "brier": 0.17423684210526313,
+          "brierN": 38,
+          "brier": 0.2369,
           "buckets": [
             {
               "range": "0.5-0.6",
-              "n": 1,
-              "meanPredicted": 0.58,
-              "actualRate": 0,
-              "deviation": 0.58
+              "n": 5,
+              "meanPredicted": 0.57,
+              "actualRate": 0.4,
+              "deviation": 0.16999999999999993
             },
             {
               "range": "0.6-0.7",
+              "n": 16,
+              "meanPredicted": 0.6550000000000001,
+              "actualRate": 0.625,
+              "deviation": 0.030000000000000138
+            },
+            {
+              "range": "0.7-0.8",
               "n": 11,
-              "meanPredicted": 0.6563636363636364,
-              "actualRate": 0.6363636363636364,
-              "deviation": 0.020000000000000018
+              "meanPredicted": 0.7309090909090908,
+              "actualRate": 0.5454545454545454,
+              "deviation": 0.18545454545454543
+            },
+            {
+              "range": "0.8-0.9",
+              "n": 5,
+              "meanPredicted": 0.844,
+              "actualRate": 0.8,
+              "deviation": 0.04399999999999993
+            }
+          ]
+        },
+        "NBA": {
+          "n": 49,
+          "wins": 25,
+          "losses": 24,
+          "pushes": 0,
+          "probMissing": 0,
+          "brierN": 49,
+          "brier": 0.2758020408163265,
+          "buckets": [
+            {
+              "range": "0.5-0.6",
+              "n": 18,
+              "meanPredicted": 0.5694444444444443,
+              "actualRate": 0.4444444444444444,
+              "deviation": 0.12499999999999989
+            },
+            {
+              "range": "0.6-0.7",
+              "n": 17,
+              "meanPredicted": 0.6376470588235295,
+              "actualRate": 0.5294117647058824,
+              "deviation": 0.1082352941176471
+            },
+            {
+              "range": "0.7-0.8",
+              "n": 9,
+              "meanPredicted": 0.7566666666666667,
+              "actualRate": 0.6666666666666666,
+              "deviation": 0.09000000000000008
+            },
+            {
+              "range": "0.8-0.9",
+              "n": 4,
+              "meanPredicted": 0.8324999999999999,
+              "actualRate": 0.5,
+              "deviation": 0.3324999999999999
+            },
+            {
+              "range": "0.9-1.0",
+              "n": 1,
+              "meanPredicted": 0.9,
+              "actualRate": 0,
+              "deviation": 0.9
+            }
+          ]
+        },
+        "NHL": {
+          "n": 38,
+          "wins": 9,
+          "losses": 29,
+          "pushes": 0,
+          "probMissing": 0,
+          "brierN": 38,
+          "brier": 0.30080526315789474,
+          "buckets": [
+            {
+              "range": "0.5-0.6",
+              "n": 28,
+              "meanPredicted": 0.5457142857142857,
+              "actualRate": 0.21428571428571427,
+              "deviation": 0.3314285714285714
+            },
+            {
+              "range": "0.6-0.7",
+              "n": 6,
+              "meanPredicted": 0.6433333333333333,
+              "actualRate": 0.3333333333333333,
+              "deviation": 0.31
             },
             {
               "range": "0.7-0.8",
               "n": 4,
-              "meanPredicted": 0.7350000000000001,
-              "actualRate": 1,
-              "deviation": 0.2649999999999999
-            },
-            {
-              "range": "0.8-0.9",
-              "n": 3,
-              "meanPredicted": 0.8366666666666666,
-              "actualRate": 1,
-              "deviation": 0.16333333333333344
+              "meanPredicted": 0.73,
+              "actualRate": 0.25,
+              "deviation": 0.48
             }
           ]
         }

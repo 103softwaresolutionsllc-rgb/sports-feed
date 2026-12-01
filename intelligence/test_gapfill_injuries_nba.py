@@ -75,6 +75,69 @@ class FixtureParseTests(unittest.TestCase):
             self.assertIn(r["status"], gf.STATUSES)
 
 
+def _w(p, y, x, t):
+    return {"p": p, "y": y, "x": x, "t": t}
+
+
+# Header row calibrating the Player column edge at x=425 — the
+# Nov 30, 2026 layout, under which the footer's page number
+# (x=417.9) falls INSIDE the Team cell.
+_HEADER_425 = [
+    _w(0, 50.0, 23.1, "Game"), _w(0, 50.0, 60.0, "Date"),
+    _w(0, 50.0, 119.6, "Game"), _w(0, 50.0, 160.0, "Time"),
+    _w(0, 50.0, 200.0, "Matchup"), _w(0, 50.0, 264.2, "Team"),
+    _w(0, 50.0, 425.0, "Player"), _w(0, 50.0, 470.0, "Name"),
+    _w(0, 50.0, 585.7, "Current"), _w(0, 50.0, 630.0, "Status"),
+    _w(0, 50.0, 666.1, "Reason"),
+]
+
+
+class PageFurnitureTests(unittest.TestCase):
+    def test_page_footer_does_not_poison_team(self):
+        # Regression (Nov 30, 2026 report): the "Page 2 of 10"
+        # footer updated the carry-forward team to "Page 2" and
+        # every later row of the block inherited it (24 published
+        # records, incl. Wembanyama's team block on a later page).
+        words = list(_HEADER_425) + [
+            _w(0, 100.0, 23.1, "11/30/2026"),
+            _w(0, 100.0, 119.6, "07:30"), _w(0, 100.0, 150.0, "(ET)"),
+            _w(0, 100.0, 200.0, "SAS@MIL"),
+            _w(0, 100.0, 264.2, "San"), _w(0, 100.0, 290.0, "Antonio"),
+            _w(0, 100.0, 340.0, "Spurs"),
+            _w(0, 100.0, 425.0, "Wembanyama,"),
+            _w(0, 100.0, 500.0, "Victor"),
+            _w(0, 100.0, 585.7, "Out"),
+            _w(0, 100.0, 666.1, "Injury/Illness"),
+            # page footer, exactly as pdftotext places it
+            _w(0, 112.0, 396.0, "Page"), _w(0, 112.0, 417.9, "2"),
+            _w(0, 112.0, 425.2, "of"), _w(0, 112.0, 435.8, "10"),
+            # next page: continuation row, team carried forward
+            _w(1, 100.0, 425.0, "Harper,"), _w(1, 100.0, 480.0, "Dylan"),
+            _w(1, 100.0, 585.7, "Out"),
+            _w(1, 100.0, 666.1, "Injury/Illness"),
+        ]
+        rows, stats = gf.parse_report(words)
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(rows[0]["team"], "San Antonio Spurs")
+        self.assertEqual(rows[1]["team"], "San Antonio Spurs")
+        self.assertEqual(stats["dropped_no_status"], 0)
+
+    def test_la_clippers_normalized_to_registry_name(self):
+        # The report prints "LA Clippers"; the registry's canonical
+        # name is "Los Angeles Clippers".
+        words = list(_HEADER_425) + [
+            _w(0, 100.0, 119.6, "09:00"), _w(0, 100.0, 150.0, "(ET)"),
+            _w(0, 100.0, 200.0, "LAC@PHX"),
+            _w(0, 100.0, 264.2, "LA"), _w(0, 100.0, 278.0, "Clippers"),
+            _w(0, 100.0, 425.0, "Beal,"), _w(0, 100.0, 450.0, "Bradley"),
+            _w(0, 100.0, 585.7, "Out"),
+            _w(0, 100.0, 666.1, "Injury/Illness"),
+        ]
+        rows, _ = gf.parse_report(words)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["team"], "Los Angeles Clippers")
+
+
 class KeyingTests(unittest.TestCase):
     def setUp(self):
         self.index = {

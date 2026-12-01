@@ -39,6 +39,10 @@ columns are calibrated from the header row, rows cluster by y,
 status-bearing lines anchor records, and reason-only orphan lines
 attach to the adjacent anchor whose cell they complete (top
 fragment precedes its anchor, bottom fragment follows it).
+Page furniture (the repeated title/header rows and the
+"Page N of M" footer) is recognized and skipped before it can
+touch the carry-forward context, and team names are normalized
+to the registry's canonical forms (_TEAM_ALIASES).
 
 CLI:
   python3 gapfill_injuries_nba.py --data-root <path>
@@ -71,6 +75,28 @@ USER_AGENT = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
               "Chrome/120.0 Safari/537.36")
 STATUSES = {"Out", "Doubtful", "Questionable", "Probable", "Available"}
 EASTERN = ZoneInfo("America/New_York")
+
+# The report prints one team's name in a short form the player
+# registry does not use. Normalize at parse time so the published
+# team, keying, and team corroboration all compare like with like.
+_TEAM_ALIASES = {"LA Clippers": "Los Angeles Clippers"}
+
+
+def canonical_team(name: str | None) -> str | None:
+    if name is None:
+        return None
+    return _TEAM_ALIASES.get(name, name)
+
+
+# Page-footer line ("Page 2 of 10"): depending on where the header
+# row calibrates the Player column edge, the page number lands in
+# the Team cell ("Page 2") or the Player cell ("Page"). Either way
+# the Team cell matches this pattern and the line is furniture,
+# never a team header — it must not reach the carry-forward
+# context (the Nov 30, 2026 report poisoned 24 published records
+# with team="Page N" when the number fell inside the Team cell
+# and the old exact-"Page" guard missed it).
+_PAGE_FOOTER_TEAM = re.compile(r"^Page( \d+)?$")
 
 # Fallback column left-edges (points) from the verified 2026-11-21
 # report, used only when the header row cannot be located.
@@ -219,7 +245,8 @@ def parse_report(words: list[dict]) -> tuple[list[dict], dict]:
         stats["lines_seen"] += 1
         joined = " ".join(cells.values())
         if not joined.strip() \
-                or cells["team"] in ("Page", "Injury Report:") \
+                or cells["team"] == "Injury Report:" \
+                or _PAGE_FOOTER_TEAM.match(cells["team"]) \
                 or cells["player"] == "Player Name" \
                 or cells["date"].startswith("Game"):
             continue
@@ -230,7 +257,7 @@ def parse_report(words: list[dict]) -> tuple[list[dict], dict]:
         if cells["matchup"]:
             ctx["matchup"] = cells["matchup"]
         if cells["team"]:
-            ctx["team"] = cells["team"]
+            ctx["team"] = canonical_team(cells["team"])
         if is_reason_only(cells):
             pending_top.append(cells["reason"])
             stats["orphan_reason_lines"] += 1

@@ -9,14 +9,22 @@
  *   and emits a per-team points-lost artifact: how many points of player
  *   value each team is missing for tonight's game, player by player.
  *
- * INTEGRATION POINT (documented, NOT wired by this script)
- *   The existing engine takes injuries as a coarse level 0-3
- *   (`injuryToLevel` in model/utils/predictFlowEngine.js), worth 3.5 points
- *   per level in computePreGameModel, applied at the
- *   model/services/board/boardEngineInputs.js seam. This points-denominated
- *   artifact is the finer instrument that would replace that 0-3 label at
- *   the boardEngineInputs seam. Nothing here imports or modifies the
- *   canonical model in sports-feed-git/model/.
+ * INTEGRATION POINT (wired by the 1.2.14 coordinated model upgrade)
+ *   This points-denominated artifact replaces the coarse 0-3 injury
+ *   level at the model/services/board/boardEngineInputs.js seam: the
+ *   collector republishes it in the feed's `modelInputs` section
+ *   (modelInputs.mjs, after validation + edition-compatibility checks)
+ *   and the adapter feeds `pointsLost` to the engine at full precision.
+ *   This script itself imports or modifies nothing in the canonical
+ *   model — it only writes the artifact.
+ *
+ * COVERAGE BLOCK (Safeguard A)
+ *   The artifact carries a `coverage` block stating, for every
+ *   canonical team, whether the source report was read for it in this
+ *   edition (report record counts by status, priced/unmatched counts,
+ *   the covered slate). A covered team's zero is thereby computed, not
+ *   inferred; a team the edition does not cover is marked
+ *   covered: false with pointsLost: null — never readable as healthy.
  *
  * METHOD — v1, DETERMINISTIC, REVERSIBLE
  *   Status weights (stated v1 constants, also in the artifact):
@@ -140,6 +148,7 @@ for (const p of registry.players ?? []) {
 const records = injuries.records ?? [];
 const teamsByName = new Map(); // effective team -> { team, matchup, gameDate, players: [] }
 const unmatched = [];
+const reportByTeam = new Map(); // effective team -> { records, byStatus } (Safeguard A accounting)
 let matchedById = 0;
 let matchedByName = 0;
 let teamNamesCorrected = 0;
@@ -163,6 +172,15 @@ for (const rec of records) {
       teamUnverified = true;
     }
   }
+
+  // Safeguard A accounting: EVERY source-report record counts toward
+  // its team's coverage, priced or not, matched or not — this is what
+  // lets the coverage block below prove a team's zero instead of
+  // letting a reader infer one from the team's absence.
+  if (!reportByTeam.has(team)) reportByTeam.set(team, { records: 0, byStatus: {} });
+  const reportEntry = reportByTeam.get(team);
+  reportEntry.records += 1;
+  reportEntry.byStatus[status] = (reportEntry.byStatus[status] ?? 0) + 1;
 
   if (!(status in STATUS_WEIGHTS)) {
     unmatched.push({ name, team, status, reason: `unknown_status:${status}` });
@@ -235,6 +253,55 @@ const teams = [...teamsByName.values()].map((t) => {
 teams.sort((a, b) => b.pointsLost - a.pointsLost || a.team.localeCompare(b.team));
 unmatched.sort((a, b) => a.name.localeCompare(b.name));
 
+// ---------------------------------------------------------------- coverage
+// Safeguard A (decision record, Nov 30 2026): a verified zero must be
+// distinguishable from unknown coverage. This block states, for EVERY
+// canonical team, whether the source report was read for it in this
+// edition — so a team absent from `teams` is never readable as a
+// healthy team, and a covered team's zero is computed (report records
+// counted, priced records counted, unmatched records counted), not
+// inferred. The published injury set is slate-scoped to upcoming
+// games, so a team with no records was either not playing in the
+// covered window or its game had already tipped when the report was
+// pulled — the block says `covered: false` and claims nothing more.
+const slateByKey = new Map();
+for (const rec of records) {
+  if (rec.matchup && rec.game_date) {
+    slateByKey.set(`${rec.matchup}|${rec.game_date}`, { matchup: rec.matchup, gameDate: rec.game_date });
+  }
+}
+const pricedByTeam = new Map(teams.map((t) => [t.team, t]));
+const unmatchedByTeam = new Map();
+for (const u of unmatched) unmatchedByTeam.set(u.team, (unmatchedByTeam.get(u.team) ?? 0) + 1);
+const coverage = {
+  slate: [...slateByKey.values()].sort(
+    (a, b) => a.gameDate.localeCompare(b.gameDate) || a.matchup.localeCompare(b.matchup),
+  ),
+  teams: [...canonicalTeams].sort().map((team) => {
+    const report = reportByTeam.get(team);
+    const covered = Boolean(report && report.records > 0);
+    return {
+      team,
+      covered,
+      reportRecords: report?.records ?? 0,
+      absencesByStatus: report?.byStatus ?? {},
+      pricedRecords: pricedByTeam.get(team)?.players.length ?? 0,
+      unmatchedRecords: unmatchedByTeam.get(team) ?? 0,
+      pointsLost: covered ? (pricedByTeam.get(team)?.pointsLost ?? 0) : null,
+      reason: covered
+        ? null
+        : 'not_in_published_report: no records for this team in the source report as published ' +
+          '(the published set is slate-scoped to upcoming games — no covered game, or the game ' +
+          'had already tipped). Coverage unknown; NOT a verified zero.',
+    };
+  }),
+  note:
+    'covered=true means the source report named this team in this edition and every record was ' +
+    'accounted for (priced or listed unmatched), so its pointsLost — including 0 — is a computed ' +
+    'statement. covered=false means the edition makes NO statement about the team; readers must ' +
+    'treat its injury state as unknown, never as healthy.',
+};
+
 const artifact = {
   contract: 'injury-impact',
   v: 1,
@@ -265,9 +332,10 @@ const artifact = {
       'teamCorrectedFrom and counted in counts.teamNamesCorrected.',
     reversible: true,
     integrationPoint:
-      'Points-denominated replacement for the coarse 0-3 injury level (injuryToLevel in ' +
-      'model/utils/predictFlowEngine.js, 3.5 pts/level) at the model/services/board/boardEngineInputs.js ' +
-      'seam. Documented only — NOT wired.',
+      'Points-denominated replacement for the coarse 0-3 injury level at the ' +
+      'model/services/board/boardEngineInputs.js seam, wired by the 1.2.14 coordinated ' +
+      'model upgrade: republished in the feed modelInputs section by modelInputs.mjs ' +
+      '(validated, edition-checked) and consumed as priced points-lost at full precision.',
   },
   counts: {
     recordsProcessed: records.length,
@@ -276,6 +344,7 @@ const artifact = {
     unmatched: unmatched.length,
     teamNamesCorrected,
   },
+  coverage,
   teams,
   unmatched,
 };

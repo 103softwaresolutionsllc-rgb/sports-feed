@@ -167,7 +167,13 @@ export function teamCardToEngineInputs(card, sport) {
     oppPpg,
     form: formFromStreak(card?.streak),
     rest,
-    injury: injuryToLevel(card?.injuryImpact || 'None'),
+    // Typed-card boundary conversion (input schema v2): the card still
+    // carries a severity LABEL; the engine's `injury` is now priced
+    // points-lost. Converting level × 3.5 HERE — at the card adapter's
+    // own boundary, the only place label math survives — keeps typed-card
+    // reads bit-identical to the v1 engine while the board path feeds
+    // priced points directly with no level anywhere in it.
+    injury: injuryToLevel(card?.injuryImpact || 'None') * 3.5,
     logo: card?.logo,
     logoFallback: card?.logoFallback,
     color: card?.color,
@@ -180,7 +186,10 @@ export function computePreGameModel(t1, t2, homeAway, sport = 'Basketball') {
   const ppgEdge = t1.ppg - t1.oppPpg - (t2.ppg - t2.oppPpg);
   const formEdge = (t1.form - t2.form) * 0.12;
   const restEdge = (t1.rest - t2.rest) * 0.4;
-  const injEdge = (t2.injury - t1.injury) * 3.5;
+  // Input schema v2: `injury` IS points-lost (a float at full precision,
+  // positive or negative — no clamping, no level conversion). The more-
+  // injured team loses margin point-for-point.
+  const injEdge = t2.injury - t1.injury;
   const homeEdgePts = clock.homeEdge ?? 2.8;
   const homeEdge = homeAway === 'home' ? homeEdgePts : homeAway === 'away' ? -homeEdgePts : 0;
   const mu = ppgEdge + formEdge + restEdge + injEdge + homeEdge;

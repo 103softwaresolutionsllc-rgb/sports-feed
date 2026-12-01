@@ -99,6 +99,7 @@ import {
 } from './normalize.mjs';
 import { collectNews } from './news.mjs';
 import { collectAggregates } from './aggregates.mjs';
+import { collectModelInputs } from './modelInputs.mjs';
 import { collectBetstackSlate, BETSTACK_SPORTS } from './betstack.mjs';
 import {
   ODDS_API_SPORT_KEYS,
@@ -604,6 +605,24 @@ export async function collectFeed() {
     aggregatesErrors = { Aggregates: String(err?.message || err) };
     console.error(`aggregates layer failed: ${aggregatesErrors.Aggregates}`);
   }
+  // Model-inputs layer (1.2.14) runs in the same pass, on the same
+  // pattern: collectModelInputs() validates each priced artifact
+  // (ratings + injury impact), checks the pair belongs to one edition
+  // (Safeguard B), and never throws; this catch is a last resort so a
+  // model-inputs surprise can never block publishing the feed — the
+  // section degrades to {} and every model read takes its defined,
+  // provenance-visible fallback state.
+  let modelInputs = {};
+  let modelInputsErrors = {};
+  try {
+    ({ modelInputs, errors: modelInputsErrors } = await collectModelInputs());
+    for (const [sport, message] of Object.entries(modelInputsErrors)) {
+      console.error(`modelInputs ${sport}: FAILED — ${message}`);
+    }
+  } catch (err) {
+    modelInputsErrors = { ModelInputs: String(err?.message || err) };
+    console.error(`model inputs layer failed: ${modelInputsErrors.ModelInputs}`);
+  }
   // BetStack layer (audit 2026-11-17, docs/extra-sources-audit-2026-11-17.md)
   // — GATED OFF by default via betstackFillEnabled() (see its note: the
   // live payload does not match betstack.mjs yet). When enabled, it fills
@@ -648,6 +667,8 @@ export async function collectFeed() {
     boardMeta: oddsLayer.meta,
     aggregates,
     aggregatesErrors,
+    modelInputs,
+    modelInputsErrors,
     betstackErrors,
     apiSportsErrors,
     news,

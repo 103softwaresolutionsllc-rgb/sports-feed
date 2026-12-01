@@ -20,14 +20,19 @@ the two is a test failure, not a silent divergence.
 
 ## Source
 
-Copied from the BetTracker app repo (`bettracker-app`, HEAD `6550be3`)
-on 2026-11-18:
+Originally copied from the BetTracker app repo (`bettracker-app`, HEAD
+`6550be3`) on 2026-11-18. Re-cut for the 1.2.14 coordinated model
+upgrade from HEAD `236f4ba` (branch `feat/full-features-1-4-0`) on
+2026-12-01 — the upgrade was made in the app first (model definition
+2.0, input schema v2: ratings-expected points + priced injury points),
+then this port was re-cut from the new originals under the same rule:
 
 | Ported file | App original |
 |---|---|
 | `utils/leagueConfig.js` | `src/utils/leagueConfig.js` (byte-identical) |
 | `utils/predictFlowEngine.js` | `src/utils/predictFlowEngine.js` |
 | `utils/monteCarloSim.js` | `src/utils/monteCarloSim.js` (byte-identical) |
+| `utils/modelVersion.js` | `src/utils/modelVersion.js` (added 1.2.14: MODEL_VERSION / INPUT_SCHEMA_VERSION) |
 | `services/board/boardEngineInputs.js` | `src/services/board/boardEngineInputs.js` |
 | `services/board/boardModel.js` | `src/services/board/boardModel.js` |
 
@@ -48,17 +53,20 @@ unchanged. No logic was edited.
   archive carries the exact doc the app consumed;
 - `restDays` extras — the app derives them from the board's own game
   list (`restDaysFromSchedule`), also archived;
-- `injuryImpact` extras — the app derives these from a live ESPN injury
-  report fetched on-device (`injuryImpactFor` in
-  SportsbookPredictScreen). **That report is not archived anywhere.**
-  Reconstruction passes no injury extra, which is exactly the app's own
-  behavior when its injury payload has no entry for a team
-  (`injuryToLevel('None') = 0`). App-model grades therefore grade the
-  model's deterministic core; on-device reads taken while a team
-  carried a Medium/High injury impact will differ from the
-  reconstructed probability by the injury edge ((inj₂ − inj₁) × 3.5
-  points of μ). This gap is recorded here and in
-  `grading/README.md`, not papered over.
+- `modelInputs` extras (input schema v2, 1.2.14) — the feed edition's
+  own `modelInputs` section ({ ratings, injuryImpact } artifacts),
+  which `predictions.mjs` passes from the same edition the archive
+  snapshots. The app consumes the identical section on-device, so
+  reconstruction and the app price from the same priced inputs.
+  Pre-upgrade (v1) editions carry no such section: reconstruction of
+  those editions passes no modelInputs, which reproduces the v1
+  no-priced-input state (raw aggregates, injury 0) those editions were
+  actually produced under, and their grades stay in the scorecard's
+  legacy definition. (Under v1 the app additionally derived an injury
+  LABEL from a live ESPN report fetched on-device — never archived —
+  so v1 on-device reads could differ from reconstruction by the label
+  edge; that gap is inherent to the v1 record and is why the version
+  boundary exists.)
 
 Calibration note: the app's `calibrationEngine` adjustment is **not**
 in the board path — it is applied only by the legacy

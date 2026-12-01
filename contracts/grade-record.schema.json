@@ -42,6 +42,11 @@
         "null"
       ]
     },
+    "inputSchemaVersion": {
+      "description": "Optional (1.2.14): the input-schema version stamped from the prediction archive's model block, present only on app-model records graded from a v2+ archive. Absence marks the legacy (pre-1.2.14) model definition.",
+      "minLength": 1,
+      "type": "string"
+    },
     "modelProb": {
       "maximum": 1,
       "minimum": 0,
@@ -49,6 +54,11 @@
         "number",
         "null"
       ]
+    },
+    "modelVersion": {
+      "description": "Optional (1.2.14): the model-definition version stamped from the prediction archive's model block, present only on app-model records graded from a v2+ archive. Absence marks the legacy (pre-1.2.14) model definition.",
+      "minLength": 1,
+      "type": "string"
     },
     "prediction": {
       "description": "Plain-language label of what was picked, e.g. 'Minnesota Timberwolves \u2014 Moneyline'.",

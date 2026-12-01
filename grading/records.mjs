@@ -104,6 +104,8 @@ export function makePickGrade({
   result,
   settledAt,
   now,
+  modelVersion = null,
+  inputSchemaVersion = null,
 }) {
   const id = `${stream}:${key}:${selectionPart}`;
   return {
@@ -123,5 +125,16 @@ export function makePickGrade({
     league,
     prediction,
     brierContribution: brierContribution(modelProb ?? null, result),
+    // Model-definition stamps (1.2.14, additive + optional): present
+    // only when the archived snapshot carried them, so a record from
+    // a pre-upgrade (v1) archive is indistinguishable in kind from
+    // every historical record — the scorecard reads absence as the
+    // legacy definition. Only the app-model stream is ever stamped;
+    // the market streams are not the model. The grade-record contract
+    // stays v: 1 — the two fields are declared as optional properties
+    // in contracts/grade-record.schema.json (the store validates
+    // strictly, additionalProperties: false).
+    ...(modelVersion != null ? { modelVersion } : {}),
+    ...(inputSchemaVersion != null ? { inputSchemaVersion } : {}),
   };
 }

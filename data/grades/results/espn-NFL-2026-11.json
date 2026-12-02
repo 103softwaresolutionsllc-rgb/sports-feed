@@ -2,7 +2,7 @@
   "source": "espn-fallback",
   "sport": "NFL",
   "month": "2026-11",
-  "fetchedAt": "2026-12-01T02:03:18.602Z",
+  "fetchedAt": "2026-12-02T11:30:28.427Z",
   "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=202611&limit=1000",
   "games": [
     {
@@ -564,6 +564,14 @@
       "away": "Las Vegas Raiders",
       "homeScore": 13,
       "awayScore": 16
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-12-01T01:15Z",
+      "home": "Tampa Bay Buccaneers",
+      "away": "Carolina Panthers",
+      "homeScore": 20,
+      "awayScore": 38
     }
   ]
 }

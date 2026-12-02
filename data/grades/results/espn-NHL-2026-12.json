@@ -1,0 +1,81 @@
+{
+  "source": "espn-fallback",
+  "sport": "NHL",
+  "month": "2026-12",
+  "fetchedAt": "2026-12-02T11:30:29.339Z",
+  "url": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard?dates=202612&limit=1000",
+  "games": [
+    {
+      "sport": "NHL",
+      "date": "2026-12-02T00:00Z",
+      "home": "Detroit Red Wings",
+      "away": "Calgary Flames",
+      "homeScore": 1,
+      "awayScore": 3
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-12-02T00:00Z",
+      "home": "New York Islanders",
+      "away": "Florida Panthers",
+      "homeScore": 3,
+      "awayScore": 6
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-12-02T00:00Z",
+      "home": "Washington Capitals",
+      "away": "Vancouver Canucks",
+      "homeScore": 3,
+      "awayScore": 0
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-12-02T00:30Z",
+      "home": "New Jersey Devils",
+      "away": "San Jose Sharks",
+      "homeScore": 5,
+      "awayScore": 2
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-12-02T01:00Z",
+      "home": "Boston Bruins",
+      "away": "Colorado Avalanche",
+      "homeScore": 3,
+      "awayScore": 6
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-12-02T01:00Z",
+      "home": "Edmonton Oilers",
+      "away": "Buffalo Sabres",
+      "homeScore": 3,
+      "awayScore": 2
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-12-02T02:40Z",
+      "home": "Seattle Kraken",
+      "away": "Dallas Stars",
+      "homeScore": 2,
+      "awayScore": 4
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-12-02T03:00Z",
+      "home": "Anaheim Ducks",
+      "away": "Minnesota Wild",
+      "homeScore": 4,
+      "awayScore": 5
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-12-02T03:00Z",
+      "home": "Los Angeles Kings",
+      "away": "Vegas Golden Knights",
+      "homeScore": 4,
+      "awayScore": 3
+    }
+  ]
+}

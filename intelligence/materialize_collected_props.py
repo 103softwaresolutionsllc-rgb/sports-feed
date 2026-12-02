@@ -32,9 +32,14 @@ player_game_logs.GameLogStore and the NBA/NFL stores):
     the collected layer keys them (identity was settled by provider
     ID when the layer was collected — never re-keyed here);
   * a game entry is {game_id, date, season, team, stats} — the
-    collected layer's per-game provenance and opponent fields are
-    layer metadata and stay behind in the layer; the store's own
-    provenance block (below) is where this store's origin lives;
+    collected layer's per-game provenance stays behind in the
+    layer; the store's own provenance block (below) is where this
+    store's origin lives. Fixture identity is the one exception
+    (Wave 1 U1, Dec 1, 2026): the layer's opponent — and home,
+    where the layer carries it (MLB isHome; NHL home_road,
+    translated through the layer's own abbreviation map) — are
+    carried into the entry, because the store is where fixture
+    identity was authorized to live. Unresolved stays unstamped;
   * derived statistics are applied with the harvest's own
     _add_derived (baseball branch: hits_runs_rbi; hockey branch:
     saves, wins), exactly as a direct harvest would compute them;
@@ -207,11 +212,28 @@ def materialize(data_root: Path, league: str = "MLB",
     games_in = 0
     games_added = 0
     games_corrected = 0
+    games_stamped = 0
     games_already_present = 0
 
     prepare = globals()[cfg["prepare"]] if cfg.get("prepare") \
         else None
     string_keys = set(cfg.get("string_keys") or ())
+
+    # NHL fixture identity (Wave 1 U1, Dec 1, 2026): the collected
+    # layer stamps each game with the opponent's ABBREVIATION and a
+    # home_road flag, while the props store names teams in full. The
+    # abbreviation -> full-name map is built from the layer's own
+    # records (every game record carries its own team's name and
+    # abbreviation), so an opponent resolves only when the layer
+    # itself attests the pairing — unmapped stays unstamped.
+    abbrev_to_name: dict[str, str] = {}
+    if league == "NHL":
+        for rec in players_in.values():
+            for game in rec.get("games") or []:
+                ab = game.get("team_abbrev")
+                nm = game.get("team")
+                if ab and nm:
+                    abbrev_to_name[ab] = nm
 
     # Append semantics: an existing store is the durable multi-season
     # record and is loaded, never rebuilt from the layer snapshot.
@@ -279,15 +301,38 @@ def materialize(data_root: Path, league: str = "MLB",
                 problems.append(problem)
                 continue
             seen_this_run.add(str(game["game_id"]))
+            # Fixture identity (Wave 1 U1, Dec 1, 2026): carry the
+            # layer's opponent/home into the store. MLB's layer
+            # names the opponent in full and (since the Dec 1
+            # collector change) carries home from the split's own
+            # isHome flag; NHL's layer carries an opponent
+            # abbreviation + home_road, translated here through the
+            # layer's own abbreviation map. Anything unresolved
+            # stays unstamped — never guessed.
+            opponent = game.get("opponent")
+            home = game.get("home")
+            if league == "NHL":
+                opponent = abbrev_to_name.get(opponent) \
+                    if opponent else None
+                home = {"H": True, "R": False}.get(
+                    game.get("home_road"))
             result = store.append_game(player_id, {
                 "game_id": game["game_id"],
                 "date": game["date"],
                 "season": game["season"],
                 "team": game.get("team"),
                 "stats": mapped,
+                "opponent": opponent,
+                "home": home,
             })
             if result["added"]:
                 games_added += 1
+            elif result.get("stamped"):
+                # Already in the store; this run amended the entry
+                # with fixture fields only. Counts as already
+                # present for conservation, and as stamped here.
+                games_stamped += 1
+                games_already_present += 1
             elif result["corrected"]:
                 # The store held this game with different stats:
                 # append_game replaced the entry and says so. A
@@ -311,14 +356,39 @@ def materialize(data_root: Path, league: str = "MLB",
         g.get("team")
         for rec in store.document["players"].values()
         for g in rec.get("games") or [] if g.get("team")})
+    # Freshness guard (Dec 1, 2026): as_of names when the UNDERLYING
+    # DATA was fetched — the collected layer's generated_at — never
+    # the materialization date. The old stamp (run date, unconditional)
+    # let a frozen layer republish nightly behind a fresh as_of while
+    # its newest game aged: the store masqueraded as current. The
+    # layer's own expiry discipline (36h cap, gapfill spec 4.5) makes
+    # an old layer a stale source; that condition is also surfaced in
+    # the run report (stale_source_warning) instead of passing quietly.
+    layer_generated_at = doc.get("generated_at")
+    layer_date = None
+    if layer_generated_at:
+        try:
+            layer_date = datetime.fromisoformat(
+                str(layer_generated_at).replace("Z", "+00:00")
+            ).strftime("%Y-%m-%d")
+        except ValueError:
+            layer_date = None
+    store_dates = [g.get("date")
+                   for rec in store.document["players"].values()
+                   for g in rec.get("games") or [] if g.get("date")]
     store.set_coverage({
-        "as_of": run_at.strftime("%Y-%m-%d"),
+        "as_of": layer_date or run_at.strftime("%Y-%m-%d"),
         "season": store_seasons[-1] if store_seasons
         else doc.get("season"),
         "seasons": store_seasons or [doc.get("season")],
         "source": cfg["coverage_source"],
         "sport": cfg["sport"],
         "teams_covered": store_teams,
+        "newest_game_date": max(store_dates) if store_dates else None,
+        "games_added_last_run": games_added,
+        "games_corrected_last_run": games_corrected,
+        "last_materialized_at": run_at.astimezone(
+            timezone.utc).isoformat(),
     })
     store.document["provenance"] = {
         "origin": "materialized_from_collected_layer",
@@ -336,17 +406,49 @@ def materialize(data_root: Path, league: str = "MLB",
         "unmapped_records": len(problems),
     }
 
+    # Stale-source check for the run report: the collected layer is
+    # built for a 36h refresh cadence (gapfill spec 4.5); a layer
+    # older than that at materialize time means the collector stopped
+    # advancing and this run is republishing old data. Say so.
+    stale_source_warning = None
+    if layer_generated_at:
+        try:
+            layer_dt = datetime.fromisoformat(
+                str(layer_generated_at).replace("Z", "+00:00"))
+            if layer_dt.tzinfo is None:
+                layer_dt = layer_dt.replace(tzinfo=timezone.utc)
+            layer_age_hours = (run_at - layer_dt).total_seconds() / 3600
+            if layer_age_hours > 36:
+                stale_source_warning = (
+                    f"collected layer is {layer_age_hours:.0f}h old "
+                    f"(generated {layer_generated_at}); the collector "
+                    "has not advanced it — this run republishes the "
+                    "layer's existing data and the store's as_of stays "
+                    "at the layer's date")
+        except ValueError:
+            stale_source_warning = (
+                "collected layer generated_at is unparseable: "
+                f"{layer_generated_at!r}")
+
     out_path.parent.mkdir(parents=True, exist_ok=True)
     store.save(out_path)
     return {
         "status": "ok",
         "league": league,
+        "data_freshness": {
+            "layer_generated_at": layer_generated_at,
+            "newest_game_date": max(store_dates) if store_dates
+            else None,
+            "games_added": games_added,
+        },
+        "stale_source_warning": stale_source_warning,
         "players_in": len(players_in),
         "players_out": players_out,
         "games_in": games_in,
         "games_out": games_out,
         "games_added": games_added,
         "games_corrected": games_corrected,
+        "games_stamped": games_stamped,
         "games_already_present": games_already_present,
         "counts_conserved": layer_players_present
         and games_in == games_out + len(problems),

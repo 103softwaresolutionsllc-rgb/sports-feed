@@ -273,6 +273,8 @@ def run(data_root: Path, season: int = DEFAULT_SEASON,
                 "season": game["season"],
                 "team": game.get("team"),
                 "stats": stats,
+                "opponent": game.get("opponent"),
+                "home": game.get("home"),
             })
             total_games_seen += 1
             if outcome["added"]:

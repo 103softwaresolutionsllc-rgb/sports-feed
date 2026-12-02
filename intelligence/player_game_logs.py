@@ -17,6 +17,11 @@ Document format (single JSON document, consistent with the registry):
              "season": str or None, "team": str or None,
              "stats": {statistic_key: float}}
 
+    An entry may additionally carry "opponent" (str) and "home"
+    (bool) when the harvesting source verifies them (Wave 1 U1,
+    Dec 1, 2026) — fixture identity only; nothing in this store
+    consumes them yet.
+
 Rules:
   * Games are deduplicated by game_id (compared as strings, so the
     same game harvested under an int and a str id is one game).
@@ -101,14 +106,25 @@ class GameLogStore:
     def append_game(self, player_id: str, entry: dict) -> dict:
         """Add one game entry for a player (see module docstring).
 
-        Returns {"added": bool, "corrected": bool}: a brand-new game_id
-        adds; an existing game_id with identical stats AND identical
-        team/date/season is a no-op; an existing game_id that differs
-        in stats or in its team stamp replaces the stored entry as a
-        correction. (The team clause is what lets a re-harvest repair
-        mis-stamped teams — see intelligence_espn_players, Nov 20,
-        2026: ESPN's roster endpoint scrambled team assignments, and
-        entries are now stamped from each game's own gamelog meta.)
+        Returns {"added": bool, "corrected": bool, "stamped": bool}:
+        a brand-new game_id adds; an existing game_id with identical
+        stats AND identical team/date/season is a no-op; an existing
+        game_id that differs in stats or in its team stamp replaces
+        the stored entry as a correction. (The team clause is what
+        lets a re-harvest repair mis-stamped teams — see
+        intelligence_espn_players, Nov 20, 2026: ESPN's roster
+        endpoint scrambled team assignments, and entries are now
+        stamped from each game's own gamelog meta.)
+
+        Fixture fields (Dec 1, 2026, Wave 1 U1): an entry may carry
+        "opponent" and "home" when its source verifies them. They are
+        stored alongside team/stats, never inside stats. When a
+        re-harvest agrees on stats/team/date/season and differs ONLY
+        by adding fixture fields the stored entry lacks, the entry is
+        replaced and reported as "stamped" — an amendment, not a stat
+        correction. A conflicting fixture value (the stored entry
+        already carries a different opponent/home) is a correction,
+        like any other disagreement.
         """
         slot = self.document["players"].setdefault(player_id,
                                                    {"games": []})
@@ -124,6 +140,9 @@ class GameLogStore:
             "team": entry.get("team"),
             "stats": stats,
         }
+        for field in ("opponent", "home"):
+            if entry.get(field) is not None:
+                new_entry[field] = entry[field]
         gid = str(new_entry["game_id"])
         for idx, existing in enumerate(games):
             if str(existing.get("game_id")) != gid:
@@ -132,13 +151,27 @@ class GameLogStore:
                     and existing.get("team") == new_entry["team"] \
                     and existing.get("date") == new_entry["date"] \
                     and existing.get("season") == new_entry["season"]:
-                return {"added": False, "corrected": False}
+                fixture_diff = [
+                    f for f in ("opponent", "home")
+                    if f in new_entry
+                    and existing.get(f) != new_entry[f]]
+                if not fixture_diff:
+                    return {"added": False, "corrected": False,
+                            "stamped": False}
+                games[idx] = new_entry
+                games.sort(key=_sort_key)
+                if all(existing.get(f) is None for f in fixture_diff):
+                    return {"added": False, "corrected": False,
+                            "stamped": True}
+                return {"added": False, "corrected": True,
+                        "stamped": False}
             games[idx] = new_entry
             games.sort(key=_sort_key)
-            return {"added": False, "corrected": True}
+            return {"added": False, "corrected": True,
+                    "stamped": False}
         games.append(new_entry)
         games.sort(key=_sort_key)
-        return {"added": True, "corrected": False}
+        return {"added": True, "corrected": False, "stamped": False}
 
     # -- reads ------------------------------------------------------------
     def series(self, player_id: str, statistic_key: str) -> list[dict]:

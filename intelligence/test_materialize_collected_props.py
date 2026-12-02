@@ -67,9 +67,17 @@ class MaterializeRealLayerTests(unittest.TestCase):
         for rec in self.store["players"].values():
             self.assertEqual(set(rec.keys()), {"games"})
             for game in rec["games"]:
-                self.assertEqual(
-                    set(game.keys()),
-                    {"game_id", "date", "season", "team", "stats"})
+                # Wave 1 U1 (Dec 1, 2026): fixture identity rides
+                # along when the layer verifies it — this fixture
+                # layer names the opponent, so it is always carried;
+                # home appears only where a split reported isHome.
+                self.assertTrue(
+                    {"game_id", "date", "season", "team", "stats",
+                     "opponent"} <= set(game.keys()))
+                self.assertTrue(
+                    set(game.keys()) <=
+                    {"game_id", "date", "season", "team", "stats",
+                     "opponent", "home"})
 
     def test_provenance_block_is_honest(self):
         prov = self.store["provenance"]

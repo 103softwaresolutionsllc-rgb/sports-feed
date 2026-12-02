@@ -223,18 +223,53 @@ class GameLogTests(unittest.TestCase):
                 "stats": {"points": float(points),
                           "rebounds": float(rebounds)}}
 
+    def test_append_fixture_stamping(self):
+        # Wave 1 U1: re-appending an identical game with fixture
+        # fields the stored entry lacks stamps them (an amendment,
+        # not a correction); a conflicting fixture value corrects.
+        store = GameLogStore.empty("NBA")
+        store.append_game("plyr-0001",
+                          self._entry(9001, "2024-11-01", 24))
+        stamped = store.append_game(
+            "plyr-0001",
+            {**self._entry(9001, "2024-11-01", 24),
+             "opponent": "Rival Town", "home": True})
+        self.assertEqual(stamped, {"added": False,
+                                   "corrected": False,
+                                   "stamped": True})
+        game = store.document["players"]["plyr-0001"]["games"][0]
+        self.assertEqual(game["opponent"], "Rival Town")
+        self.assertEqual(game["home"], True)
+        self.assertEqual(game["stats"]["points"], 24.0)
+        dupe = store.append_game(
+            "plyr-0001",
+            {**self._entry(9001, "2024-11-01", 24),
+             "opponent": "Rival Town", "home": True})
+        self.assertEqual(dupe, {"added": False, "corrected": False,
+                                "stamped": False})
+        conflict = store.append_game(
+            "plyr-0001",
+            {**self._entry(9001, "2024-11-01", 24),
+             "opponent": "Other Town", "home": True})
+        self.assertEqual(conflict, {"added": False,
+                                    "corrected": True,
+                                    "stamped": False})
+
     def test_append_dedupe_and_correction(self):
         store = GameLogStore.empty("NBA")
         first = store.append_game("plyr-0001",
                                   self._entry(9001, "2024-11-01", 24))
-        self.assertEqual(first, {"added": True, "corrected": False})
+        self.assertEqual(first, {"added": True, "corrected": False,
+                                 "stamped": False})
         dupe = store.append_game("plyr-0001",
                                  self._entry(9001, "2024-11-01", 24))
-        self.assertEqual(dupe, {"added": False, "corrected": False})
+        self.assertEqual(dupe, {"added": False, "corrected": False,
+                                "stamped": False})
         self.assertEqual(store.games_count("plyr-0001"), 1)
         fixed = store.append_game("plyr-0001",
                                   self._entry(9001, "2024-11-01", 26))
-        self.assertEqual(fixed, {"added": False, "corrected": True})
+        self.assertEqual(fixed, {"added": False, "corrected": True,
+                                 "stamped": False})
         self.assertEqual(store.games_count("plyr-0001"), 1)
         series = store.series("plyr-0001", "points")
         self.assertEqual([s["value"] for s in series], [26.0])

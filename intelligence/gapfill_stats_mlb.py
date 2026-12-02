@@ -227,7 +227,9 @@ def parse_gamelog(payload: dict, group: str) -> tuple[list[dict], dict]:
     """One gameLog payload -> game dicts (pre-merge, pre-provenance).
 
     A game: {game_id, date, season, game_type, team, opponent,
-    stats}. Splits with no game id are dropped and counted, never
+    home, stats} — home is the split's own isHome flag, carried
+    since Dec 1, 2026 (Wave 1 U1) when the source reports it as a
+    boolean. Splits with no game id are dropped and counted, never
     repaired. Non-regular-season splits are counted separately and
     excluded — the layer is regular-season, like every other
     game-log store in the Engine.
@@ -254,7 +256,7 @@ def parse_gamelog(payload: dict, group: str) -> tuple[list[dict], dict]:
             seen.add(game_id)
             mapped, dropped = map_stats(split.get("stat") or {}, group)
             stats["dropped_non_numeric"] += dropped
-            games.append({
+            game = {
                 "game_id": game_id,
                 "date": split.get("date"),
                 "season": str(split.get("season")) if split.get(
@@ -263,7 +265,10 @@ def parse_gamelog(payload: dict, group: str) -> tuple[list[dict], dict]:
                 "team": (split.get("team") or {}).get("name"),
                 "opponent": (split.get("opponent") or {}).get("name"),
                 "stats": mapped,
-            })
+            }
+            if isinstance(split.get("isHome"), bool):
+                game["home"] = split["isHome"]
+            games.append(game)
     return games, stats
 
 
@@ -285,6 +290,8 @@ def merge_games(per_group: dict[str, list[dict]]) -> tuple[list[dict],
             if existing["team"] != game["team"] \
                     or existing["date"] != game["date"]:
                 conflicts += 1
+            if "home" not in existing and "home" in game:
+                existing["home"] = game["home"]
             existing["stats"] = {**existing["stats"], **game["stats"]}
     games = sorted(merged.values(),
                    key=lambda g: (g["date"] is None, g["date"] or "",
@@ -451,12 +458,15 @@ def run(data_root: Path, season: int = DEFAULT_SEASON,
             if len(groups) > 1:
                 provenance["source_urls"] = [
                     gamelog_url(mlb_id, season, g) for g in groups]
-            entries.append({
+            entry = {
                 "game_id": game["game_id"], "date": game["date"],
                 "season": game["season"], "team": game["team"],
                 "opponent": game["opponent"], "stats": game["stats"],
                 "collected": True, "provenance": provenance,
-            })
+            }
+            if "home" in game:
+                entry["home"] = game["home"]
+            entries.append(entry)
         published_players[player["player_id"]] = {
             "mlb_id": mlb_id, "full_name": person["fullName"],
             "games": entries,

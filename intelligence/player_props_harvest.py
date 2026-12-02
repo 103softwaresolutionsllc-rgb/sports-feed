@@ -525,6 +525,12 @@ def parse_player_stat_rows(sport: str, payload, season=None) -> list[dict]:
             "season": row_season,
             "stats": stats,
             "status": _row_status(entry, player),
+            # Fixture identity (Wave 1 U1, Dec 1, 2026): carried
+            # only when the source entry itself carries it (the ESPN
+            # fan-out stamps both from the gamelog meta); None here
+            # leaves the stored entry unstamped, never guessed.
+            "opponent": entry.get("opponent"),
+            "home": entry.get("home"),
         })
     return rows
 
@@ -888,6 +894,8 @@ def run_fanout(sport: str, season: str, team_ids, *, transport, ledger,
                 "season": row.get("season"),
                 "team": row.get("team_name"),
                 "stats": row.get("stats") or {},
+                "opponent": row.get("opponent"),
+                "home": row.get("home"),
             })
             if outcome["added"]:
                 games_added += 1

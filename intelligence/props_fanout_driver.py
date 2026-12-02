@@ -94,7 +94,8 @@ def main(argv: list[str] | None = None) -> int:
     landing = RawLanding(data_root)
 
     totals = {"players_registered": 0, "players_updated": 0,
-              "games_added": 0, "athletes_fetched": 0}
+              "games_added": 0, "games_corrected": 0,
+              "games_stamped": 0, "athletes_fetched": 0}
     attempted = 0
     for team in team_names:
         if team in skip:
@@ -136,6 +137,30 @@ def main(argv: list[str] | None = None) -> int:
     # a fresh as_of over zero coverage masked the Nov 21-22 outage from
     # the publish gate's staleness check.
     coverage_stamped = bool(covered)
+    # Freshness guard (Dec 1, 2026): the coverage stamp must describe
+    # what THIS run actually did, so a store whose data stopped
+    # advancing cannot masquerade as current behind a fresh as_of.
+    # newest_game_date is the data's real freshness; games_added /
+    # teams_attempted / coverage_basis say whether this run fetched
+    # anything at all. A forced run that adds and corrects nothing is
+    # the stale-source signature — surface it in the report, loudly.
+    season_dates = [g.get("date")
+                    for p in (log_store.document.get("players")
+                              or {}).values()
+                    for g in p.get("games", [])
+                    if g.get("season") == season and g.get("date")]
+    freshness_warning = None
+    if args.force and totals["games_added"] == 0 \
+            and totals["games_corrected"] == 0:
+        freshness_warning = (
+            "forced_run_added_no_games: a full re-fetch produced no "
+            "new or corrected games — the source may be stale or the "
+            "season is not live; the store's data did not advance")
+    elif attempted == 0 and not args.force:
+        freshness_warning = (
+            "no_teams_attempted_all_covered: every team was skipped "
+            "as already covered, so coverage is carried forward "
+            "without a fetch; the store's data did not advance")
     if coverage_stamped:
         log_store.set_coverage({
             "sport": sport,
@@ -145,6 +170,14 @@ def main(argv: list[str] | None = None) -> int:
             "teams_total": len(team_names),
             "as_of": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
             "source": "espn-fallback",
+            "teams_attempted": attempted,
+            "games_added": totals["games_added"],
+            "games_corrected": totals["games_corrected"],
+            "newest_game_date": max(season_dates) if season_dates
+            else None,
+            "coverage_basis": "fetched_this_run" if attempted > 0
+            else "carried_forward",
+            "checked_at": datetime.now(timezone.utc).isoformat(),
         })
         log_store.save(log_path)
     registry.save(registry_path)
@@ -152,7 +185,10 @@ def main(argv: list[str] | None = None) -> int:
                       "season": season,
                       "teams_covered": len(covered),
                       "teams_total": len(team_names),
-                      "coverage_stamped": coverage_stamped, **totals},
+                      "teams_attempted": attempted,
+                      "coverage_stamped": coverage_stamped,
+                      "freshness_warning": freshness_warning,
+                      **totals},
                      indent=2), flush=True)
     return 0
 

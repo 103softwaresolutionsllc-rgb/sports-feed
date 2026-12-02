@@ -86,9 +86,14 @@ class MaterializeNhlRealLayerTests(unittest.TestCase):
         for rec in self.store["players"].values():
             self.assertEqual(set(rec.keys()), {"games"})
             for game in rec["games"]:
+                # Wave 1 U1 (Dec 1, 2026): the NHL layer's opponent
+                # abbreviation resolves through its own map and
+                # home_road translates to home — both always carried
+                # for this fixture layer.
                 self.assertEqual(
                     set(game.keys()),
-                    {"game_id", "date", "season", "team", "stats"})
+                    {"game_id", "date", "season", "team", "stats",
+                     "opponent", "home"})
 
     def test_provenance_block_records_nhl_ruling(self):
         prov = self.store["provenance"]

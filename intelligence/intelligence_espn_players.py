@@ -268,6 +268,32 @@ def espn_player_entries(sport: str, season_label: str, athlete: dict,
                              "name": entry_team_name},
                     "game": {"id": game_id, "date": meta.get("gameDate")},
                 }
+                # Fixture identity (Wave 1 U1, Dec 1, 2026): the
+                # gamelog meta names the opponent and the home team
+                # for every event. Stamp both when they resolve —
+                # the opponent through the same id->name map as the
+                # entry's own team (ESPN's raw displayName is only a
+                # fallback), home by comparing the meta's home team
+                # id to the entry's team id. Unresolvable stays
+                # unstamped, never guessed.
+                opponent_meta = meta.get("opponent") or {}
+                opponent_id = opponent_meta.get("id")
+                try:
+                    opponent_id = int(opponent_id)
+                except (TypeError, ValueError):
+                    opponent_id = None
+                opponent_name = (id_to_name or {}).get(
+                    opponent_id) or opponent_meta.get("displayName")
+                if opponent_name:
+                    entry["opponent"] = opponent_name
+                home_team_id = meta.get("homeTeamId")
+                try:
+                    home_team_id = int(home_team_id)
+                except (TypeError, ValueError):
+                    home_team_id = None
+                if home_team_id is not None \
+                        and entry_team_id is not None:
+                    entry["home"] = home_team_id == entry_team_id
                 entry.update(stats)
                 entries.append(entry)
     return entries
@@ -303,6 +329,7 @@ def run_espn_fanout(sport: str, season: str, team_names, *, transport,
         "players_updated": 0,
         "games_added": 0,
         "games_corrected": 0,
+        "games_stamped": 0,
         "files": [],
     }
 
@@ -385,11 +412,15 @@ def run_espn_fanout(sport: str, season: str, team_names, *, transport,
                 "season": row.get("season"),
                 "team": row.get("team_name"),
                 "stats": row.get("stats") or {},
+                "opponent": row.get("opponent"),
+                "home": row.get("home"),
             })
             if outcome["added"]:
                 report["games_added"] += 1
             if outcome["corrected"]:
                 report["games_corrected"] += 1
+            if outcome.get("stamped"):
+                report["games_stamped"] += 1
 
     log_store.set_coverage({
         "sport": sport,

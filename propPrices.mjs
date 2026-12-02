@@ -36,11 +36,12 @@
  *     the reserve, not by the cap.
  *   - Between sweeps the prior published edition carries over VERBATIM
  *     (its capturedAt ages honestly in the app, which degrades props
- *     to pick-only past its 12h freshness bound — never to a stale
- *     wager). Sweep timing sets the daily rhythm: a morning sweep's
- *     prices are fresh for that evening's games; an evening sweep's
- *     prices for tomorrow's games age past 12h before tip and degrade
- *     to pick-only — honest degradation, never a stale wager.
+ *     to pick-only past its 30h freshness bound, PROP_PRICE_MAX_AGE_MS
+ *     in the app — one 24h sweep cycle plus publish-cadence grace —
+ *     never to a stale wager). A sweep's prices stay quotable for the
+ *     games they cover until the next sweep can replace them; an
+ *     edition the collector fails to refresh ages out to pick-only —
+ *     honest degradation, never a stale wager.
  *   - The sweep reads its game list from THIS run's merged board, and
  *     only Odds API entries (id prefix `apisp-board-Basketball-`,
  *     whose gameId IS the Odds API event id) are eligible — an
@@ -417,7 +418,7 @@ export async function collectPropPrices({
   const fetchedAt = new Date(nowMs).toISOString();
 
   // propPricesMeta.fetchedAt is the last SUCCESSFUL SWEEP time — the
-  // 12h gate reads it back next run. A run that carries, skips, or
+  // 24h sweep-interval gate reads it back next run. A run that carries, skips, or
   // fails must keep the prior sweep time, never this run's time:
   // stamping `now` on a carry would push the gate forward on every
   // 90-minute collector run and the props would never sweep again

@@ -100,6 +100,7 @@ import {
 import { collectNews } from './news.mjs';
 import { collectAggregates } from './aggregates.mjs';
 import { collectModelInputs } from './modelInputs.mjs';
+import { collectPropPrices } from './propPrices.mjs';
 import { collectBetstackSlate, BETSTACK_SPORTS } from './betstack.mjs';
 import {
   ODDS_API_SPORT_KEYS,
@@ -515,9 +516,10 @@ export async function collectFeed() {
   // layer never throws; this catch is a last resort so an Odds API
   // surprise degrades the board to the API-Sports fallback alone.
   let oddsLayer;
+  let priorFeed = null;
   try {
-    const prior = await readPriorFeed();
-    oddsLayer = await buildOddsLayer(prior, Date.now());
+    priorFeed = await readPriorFeed();
+    oddsLayer = await buildOddsLayer(priorFeed, Date.now());
   } catch (err) {
     oddsLayer = {
       entries: [],
@@ -623,6 +625,27 @@ export async function collectFeed() {
     modelInputsErrors = { ModelInputs: String(err?.message || err) };
     console.error(`model inputs layer failed: ${modelInputsErrors.ModelInputs}`);
   }
+  // Player-prop prices layer (wagered-prop activation, 2026-12-01)
+  // runs in the same pass, on the same pattern: collectPropPrices()
+  // sweeps the bulk Odds API props endpoint at most once per 12h
+  // (5 credits per sweep, shared free-tier pool, floor-gated) and
+  // publishes the priced props as the feed's propPrices section; this
+  // catch is a last resort so a prop-prices surprise can never block
+  // publishing the feed — the section degrades to the prior edition
+  // (or {}) and every prop read takes its defined picks-only state.
+  let propPrices = {};
+  let propPricesErrors = {};
+  let propPricesMeta = null;
+  try {
+    ({ propPrices, errors: propPricesErrors, meta: propPricesMeta } =
+      await collectPropPrices({ prior: priorFeed, board, nowMs: Date.now() }));
+    for (const [sport, message] of Object.entries(propPricesErrors)) {
+      console.error(`propPrices ${sport}: ${message}`);
+    }
+  } catch (err) {
+    propPricesErrors = { PropPrices: String(err?.message || err) };
+    console.error(`prop prices layer failed: ${propPricesErrors.PropPrices}`);
+  }
   // BetStack layer (audit 2026-11-17, docs/extra-sources-audit-2026-11-17.md)
   // — GATED OFF by default via betstackFillEnabled() (see its note: the
   // live payload does not match betstack.mjs yet). When enabled, it fills
@@ -669,6 +692,9 @@ export async function collectFeed() {
     aggregatesErrors,
     modelInputs,
     modelInputsErrors,
+    propPrices,
+    propPricesErrors,
+    propPricesMeta,
     betstackErrors,
     apiSportsErrors,
     news,
@@ -687,7 +713,7 @@ async function main() {
   );
   await writeFile(outPath, JSON.stringify(feed, null, 2));
   console.log(
-    `Wrote ${outPath}: ${feed.picks.length} picks (source: ${feed.picksMeta?.source}), ${feed.slate.length} slate items, ${feed.board.length} board games (Odds API: ${feed.boardMeta?.status}), ${newsCount} news articles, aggregates for ${Object.keys(feed.aggregates ?? {}).length} sports, sports: ${feed.sportsConfigured.join(', ') || 'none'}`
+    `Wrote ${outPath}: ${feed.picks.length} picks (source: ${feed.picksMeta?.source}), ${feed.slate.length} slate items, ${feed.board.length} board games (Odds API: ${feed.boardMeta?.status}), ${Object.values(feed.propPrices ?? {}).reduce((n, d) => n + (d?.events?.length ?? 0), 0)} prop-price events (${feed.propPricesMeta?.status ?? 'none'}), ${newsCount} news articles, aggregates for ${Object.keys(feed.aggregates ?? {}).length} sports, sports: ${feed.sportsConfigured.join(', ') || 'none'}`
   );
 }
 

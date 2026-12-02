@@ -88,6 +88,21 @@ LINE_MODEL_NAME = "intelligence-engine-fair-line"
 LINE_MODEL_VERSION = "1.1"
 DEFAULT_WINDOW = "L10"
 
+# Published window per league. The default is L10; a league appears
+# here only when a validation on that league's own data has beaten
+# the default. NHL: L20 adopted Dec 1, 2026 on the Wave 2 validation
+# — at n≈2,860 player-markets it beat L10 on both Brier score and
+# line error across goals, assists, shots and power-play points
+# (points fair lines unchanged; the probabilities sharpened). This
+# is a publication parameter only: the fitted distributions and the
+# projection math are the same at every window.
+PUBLISHED_WINDOWS = {"NHL": "L20"}
+
+
+def published_window(league: str | None) -> str:
+    """The window a league's published lines are made with."""
+    return PUBLISHED_WINDOWS.get(league or "", DEFAULT_WINDOW)
+
 # statistic types a posted line can attach to. "number" is admitted
 # only for minutes (a volume stat measured continuously); rate stats
 # are excluded by key below.
@@ -289,9 +304,11 @@ def store_stale_reason(players: dict, data_as_of: str | None,
     return None
 
 
-def build_lines(league: str, log_store, window: str = DEFAULT_WINDOW,
+def build_lines(league: str, log_store, window: str | None = None,
                 data_as_of: str | None = None,
                 source: str | None = None) -> dict:
+    if window is None:
+        window = published_window(league)
     markets = [m for m in MARKETS
                if m.get("league") == league and m.get("active")]
     lines: list[dict] = []
@@ -375,8 +392,10 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-root", default="data/intelligence")
     parser.add_argument("--league", default="NBA")
-    parser.add_argument("--window", default=DEFAULT_WINDOW,
-                        choices=sorted(WINDOWS))
+    parser.add_argument("--window", default=None,
+                        choices=sorted(WINDOWS),
+                        help="override the league's published window "
+                             "(default: PUBLISHED_WINDOWS)")
     args = parser.parse_args(argv)
 
     data_root = Path(args.data_root)

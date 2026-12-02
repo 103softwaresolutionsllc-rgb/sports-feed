@@ -13,9 +13,19 @@ import math
 import unittest
 
 from player_prop_lines import (
-    build_lines, evaluate_publish_gate, fair_line, store_stale_reason)
+    build_lines, evaluate_publish_gate, fair_line, published_window,
+    store_stale_reason)
 from player_props_projection import (
     distribution_p_over, fit_distribution)
+
+
+class PublishedWindow(unittest.TestCase):
+    def test_published_window_per_league(self):
+        # Adopted contract (Dec 1, 2026, Wave 2 validation): the NHL
+        # publishes L20; every other league keeps the L10 default.
+        self.assertEqual(published_window("NHL"), "L20")
+        for league in ("NBA", "NFL", "MLB", None, "UNKNOWN"):
+            self.assertEqual(published_window(league), "L10", league)
 
 
 class FairLineMath(unittest.TestCase):

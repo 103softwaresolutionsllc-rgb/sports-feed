@@ -1,10 +1,10 @@
 {
   "classification": "Historical",
   "coverage": {
-    "as_of": "2026-12-02",
-    "checked_at": "2026-12-02T10:33:07.419285+00:00",
+    "as_of": "2026-12-03",
+    "checked_at": "2026-12-03T10:27:33.526075+00:00",
     "coverage_basis": "fetched_this_run",
-    "games_added": 0,
+    "games_added": 2,
     "games_corrected": 0,
     "newest_game_date": "2026-12-01",
     "season": "2026",
@@ -73741,6 +73741,27 @@
           "team": "Detroit Lions"
         },
         {
+          "date": "2026-09-13",
+          "game_id": 401872923,
+          "home": true,
+          "opponent": "New Orleans Saints",
+          "season": "2026",
+          "stats": {
+            "anytime_touchdown": 0.0,
+            "longest_reception": 0.0,
+            "longest_rush": 0.0,
+            "receiving_touchdowns": 0.0,
+            "receiving_yards": 0.0,
+            "receptions": 0.0,
+            "rushing_attempts": 0.0,
+            "rushing_receiving_yards": 0.0,
+            "rushing_touchdowns": 0.0,
+            "rushing_yards": 0.0,
+            "targets": 0.0
+          },
+          "team": "Detroit Lions"
+        },
+        {
           "date": "2026-09-18",
           "game_id": 401872932,
           "home": false,
@@ -76777,6 +76798,27 @@
           "home": false,
           "opponent": "Chicago Bears",
           "season": "2025",
+          "stats": {
+            "anytime_touchdown": 0.0,
+            "longest_reception": 0.0,
+            "longest_rush": 0.0,
+            "receiving_touchdowns": 0.0,
+            "receiving_yards": 0.0,
+            "receptions": 0.0,
+            "rushing_attempts": 0.0,
+            "rushing_receiving_yards": 0.0,
+            "rushing_touchdowns": 0.0,
+            "rushing_yards": 0.0,
+            "targets": 0.0
+          },
+          "team": "Detroit Lions"
+        },
+        {
+          "date": "2026-09-13",
+          "game_id": 401872923,
+          "home": true,
+          "opponent": "New Orleans Saints",
+          "season": "2026",
           "stats": {
             "anytime_touchdown": 0.0,
             "longest_reception": 0.0,

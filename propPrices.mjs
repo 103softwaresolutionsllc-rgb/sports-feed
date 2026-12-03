@@ -291,12 +291,18 @@ export function propPricesMetaFromPrior(prior) {
   const meta = prior?.propPricesMeta;
   if (!isPlainObject(meta)) return { fetchedAtMs: null, creditsRemaining: null };
   const fetchedAtMs = Date.parse(typeof meta.fetchedAt === 'string' ? meta.fetchedAt : '');
-  const creditsRemaining = Number(meta.creditsRemaining);
+  // null means "no reading" — it must stay absent. Number(null) is 0,
+  // which is finite, so converting blindly latched the sweep off
+  // permanently: the Dec 1 edition published creditsRemaining null,
+  // every later run read it as 0 and skipped as low-credits, publishing
+  // 0 again (diagnosed Dec 2, 2026).
+  const creditsRemaining = meta.creditsRemaining == null ? NaN : Number(meta.creditsRemaining);
   // The credit pool is SHARED with the board layer: when this layer
   // has no reading of its own (e.g. the first props run), the board
   // meta's last reading is the pool's last known state — the same
   // fallback buildOddsLayer seeds its sweep plan from.
-  const boardCredits = Number(prior?.boardMeta?.creditsRemaining);
+  const rawBoardCredits = prior?.boardMeta?.creditsRemaining;
+  const boardCredits = rawBoardCredits == null ? NaN : Number(rawBoardCredits);
   return {
     fetchedAtMs: Number.isFinite(fetchedAtMs) ? fetchedAtMs : null,
     creditsRemaining: Number.isFinite(creditsRemaining)

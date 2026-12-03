@@ -211,6 +211,26 @@ test('propPricesMetaFromPrior: parses meta; unknown fields drop out', () => {
   });
 });
 
+test('propPricesMetaFromPrior: null credits fall back to the board reading (Dec 2 latch regression)', () => {
+  // The Dec 1 edition published creditsRemaining: null. Number(null) === 0
+  // made every subsequent run read 0 and skip as low-credits forever.
+  assert.deepEqual(
+    propPricesMetaFromPrior({
+      propPricesMeta: { fetchedAt: '2026-12-01T20:30:00Z', creditsRemaining: null },
+      boardMeta: { creditsRemaining: 461 },
+    }),
+    { fetchedAtMs: Date.parse('2026-12-01T20:30:00Z'), creditsRemaining: 461 },
+  );
+  // Both layers null → still unknown, never a fabricated 0.
+  assert.deepEqual(
+    propPricesMetaFromPrior({
+      propPricesMeta: { fetchedAt: null, creditsRemaining: null },
+      boardMeta: { creditsRemaining: null },
+    }),
+    { fetchedAtMs: null, creditsRemaining: null },
+  );
+});
+
 /**
  * Stub fetch for the PER-EVENT props endpoint: `gamesById` maps Odds
  * API event id → raw game payload (or null to fail that event with

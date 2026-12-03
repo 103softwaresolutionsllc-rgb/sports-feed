@@ -231,6 +231,30 @@ test('propPricesMetaFromPrior: null credits fall back to the board reading (Dec 
   );
 });
 
+test('propPricesMetaFromPrior: never-swept layer has no credit reading, even a numeric 0 (Dec 3 latch regression)', () => {
+  // The live Dec 3 11:30 AM PT edition: the latch had republished the
+  // poisoned value as a literal 0 with fetchedAt still null (the layer
+  // has never completed a sweep). A finite 0 must NOT win over the
+  // board's healthy reading — the layer never swept, so it cannot know
+  // the balance.
+  assert.deepEqual(
+    propPricesMetaFromPrior({
+      propPricesMeta: { fetchedAt: null, creditsRemaining: 0 },
+      boardMeta: { creditsRemaining: 450 },
+    }),
+    { fetchedAtMs: null, creditsRemaining: 450 },
+  );
+  // A genuine post-sweep 0 IS a real reading: fetchedAt is stamped by
+  // the completed sweep, so the 0 stands and no fallback applies.
+  assert.deepEqual(
+    propPricesMetaFromPrior({
+      propPricesMeta: { fetchedAt: '2026-12-02T20:30:00Z', creditsRemaining: 0 },
+      boardMeta: { creditsRemaining: 450 },
+    }),
+    { fetchedAtMs: Date.parse('2026-12-02T20:30:00Z'), creditsRemaining: 0 },
+  );
+});
+
 /**
  * Stub fetch for the PER-EVENT props endpoint: `gamesById` maps Odds
  * API event id → raw game payload (or null to fail that event with

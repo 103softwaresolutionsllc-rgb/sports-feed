@@ -291,12 +291,24 @@ export function propPricesMetaFromPrior(prior) {
   const meta = prior?.propPricesMeta;
   if (!isPlainObject(meta)) return { fetchedAtMs: null, creditsRemaining: null };
   const fetchedAtMs = Date.parse(typeof meta.fetchedAt === 'string' ? meta.fetchedAt : '');
-  // null means "no reading" — it must stay absent. Number(null) is 0,
-  // which is finite, so converting blindly latched the sweep off
-  // permanently: the Dec 1 edition published creditsRemaining null,
-  // every later run read it as 0 and skipped as low-credits, publishing
-  // 0 again (diagnosed Dec 2, 2026).
-  const creditsRemaining = meta.creditsRemaining == null ? NaN : Number(meta.creditsRemaining);
+  const hasSwept = Number.isFinite(fetchedAtMs);
+  // A props-layer credit reading is only real if this layer has
+  // completed a sweep: the sweep's API responses are the sole source of
+  // a props-layer balance, and a completed sweep stamps fetchedAt. A
+  // meta with no fetchedAt has never swept, so its creditsRemaining —
+  // null OR a number — is not a reading and must stay absent.
+  // The original latch: the Dec 1 edition published creditsRemaining
+  // null; Number(null) is 0, which is finite, so every later run read
+  // it as 0, skipped as low-credits, and published 0 again (diagnosed
+  // Dec 2, 2026). The first fix (Dec 3) treated only the null case,
+  // but by then the poisoned value had been republished as a literal
+  // 0, which stayed finite and kept the board fallback from ever
+  // applying — verified live in the Dec 3 11:30 AM PT edition (props
+  // meta 0 vs board meta 450 in the same edition). Gating the reading
+  // on hasSwept covers both forms; a genuine post-sweep 0 (fetchedAt
+  // stamped) is still respected.
+  const creditsRemaining =
+    !hasSwept || meta.creditsRemaining == null ? NaN : Number(meta.creditsRemaining);
   // The credit pool is SHARED with the board layer: when this layer
   // has no reading of its own (e.g. the first props run), the board
   // meta's last reading is the pool's last known state — the same

@@ -11887,6 +11887,7 @@
       "full_name": "Maxime Raynaud",
       "league": "NBA",
       "player_id": "plyr-0497",
+      "position": "C",
       "provider_ids": {
         "espn": 4898371
       },
@@ -90856,6 +90857,54 @@
         {
           "from": "2026-12-02",
           "team": "Seattle Kraken",
+          "to": null
+        }
+      ]
+    },
+    {
+      "full_name": "Kevin Porter Jr.",
+      "league": "NBA",
+      "player_id": "plyr-3744",
+      "position": "G",
+      "provider_ids": {
+        "espn": 4397140
+      },
+      "status_history": [
+        {
+          "from": "2026-12-03",
+          "note": "Registered from harvested game data.",
+          "status": "active",
+          "to": null
+        }
+      ],
+      "team_history": [
+        {
+          "from": "2026-12-03",
+          "team": "Orlando Magic",
+          "to": null
+        }
+      ]
+    },
+    {
+      "full_name": "Nate Bittle",
+      "league": "NBA",
+      "player_id": "plyr-3745",
+      "position": "C",
+      "provider_ids": {
+        "espn": 4432586
+      },
+      "status_history": [
+        {
+          "from": "2026-12-03",
+          "note": "Registered from harvested game data.",
+          "status": "active",
+          "to": null
+        }
+      ],
+      "team_history": [
+        {
+          "from": "2026-12-03",
+          "team": "Toronto Raptors",
           "to": null
         }
       ]

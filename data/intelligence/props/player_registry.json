@@ -91083,6 +91083,54 @@
           "to": null
         }
       ]
+    },
+    {
+      "full_name": "Ivan Ivan",
+      "league": "NHL",
+      "player_id": "plyr-3753",
+      "position": "C",
+      "provider_ids": {
+        "nhl": 8483930
+      },
+      "status_history": [
+        {
+          "from": "2026-12-04",
+          "note": "Registered from harvested game data.",
+          "status": "active",
+          "to": null
+        }
+      ],
+      "team_history": [
+        {
+          "from": "2026-12-04",
+          "team": "Boston Bruins",
+          "to": null
+        }
+      ]
+    },
+    {
+      "full_name": "Anton Blidh",
+      "league": "NHL",
+      "player_id": "plyr-3754",
+      "position": "L",
+      "provider_ids": {
+        "nhl": 8477320
+      },
+      "status_history": [
+        {
+          "from": "2026-12-04",
+          "note": "Registered from harvested game data.",
+          "status": "active",
+          "to": null
+        }
+      ],
+      "team_history": [
+        {
+          "from": "2026-12-04",
+          "team": "New York Rangers",
+          "to": null
+        }
+      ]
     }
   ],
   "registry_version": 1

@@ -46,6 +46,28 @@ Split/merge rules:
     discipline), and a single-season harvest rewrites one file, not
     the whole store.
 
+Provenance hoisting (Dec 5, 2026): a collected-layer game entry
+carries a per-game "provenance" block (the section 4.2 collection
+metadata). Measured on the collected MLB 2026 store, the block is
+~430 serialized bytes per game and almost entirely repetition: every
+field except the per-player source URL is identical across all
+72,237 games, and no player's block varies across their own games.
+On disk, a document whose games carry provenance is therefore
+written HOISTED: a top-level "game_provenance" block holds
+{"shared": the fields identical in every block, "by_player": each
+hoisted player's remaining fields, stored once}, and a hoisted
+player's games carry no "provenance" key at all. Hoisting is
+conservative — a player is hoisted only when EVERY game carries a
+dict provenance block and the non-shared remainder is the same for
+all of them; any disagreement (or a game with no block) leaves that
+player's games carrying their full blocks verbatim. Loading expands
+the hoist back, so the in-memory document ALWAYS has the plain
+per-game shape: consumers never see "game_provenance", and the
+transform is exactly reversible (hoist -> expand is the identity on
+documents). A document with no per-game provenance is written
+unchanged — the props stores carry none, so their byte-identical
+discipline is untouched.
+
     entry = {"game_id": ..., "date": "YYYY-MM-DD" or None,
              "season": str or None, "team": str or None,
              "stats": {statistic_key: float}}
@@ -71,11 +93,17 @@ Rules:
 
 from __future__ import annotations
 
+import copy
 import json
 from pathlib import Path
 
 DOCUMENT_VERSION = 1
 CLASSIFICATION = "Historical"
+
+# Top-level key of the hoisted provenance block in an ON-DISK
+# document (see the module docstring). In-memory documents never
+# carry it: load paths expand it away, save paths recompute it.
+GAME_PROVENANCE_KEY = "game_provenance"
 
 
 def _sort_key(entry: dict):
@@ -181,7 +209,7 @@ def split_document(document: dict) -> dict[str, dict]:
         # season so the stamp survives the split.
         buckets[home] = {}
     base = {k: v for k, v in document.items()
-            if k not in ("players", "coverage")}
+            if k not in ("players", "coverage", GAME_PROVENANCE_KEY)}
     coverage = document.get("coverage") or {}
     out: dict[str, dict] = {}
     for season, season_players in buckets.items():
@@ -217,7 +245,7 @@ def merge_documents(documents: list[dict]) -> dict:
                  key=lambda d: (doc_season(d) is not None,
                                 doc_season(d) or ""))
     merged = {k: v for k, v in latest.items()
-              if k not in ("players", "coverage")}
+              if k not in ("players", "coverage", GAME_PROVENANCE_KEY)}
     players: dict[str, dict] = {}
     for doc in documents:
         for player_id, rec in (doc.get("players") or {}).items():
@@ -250,6 +278,114 @@ def merge_documents(documents: list[dict]) -> dict:
     return merged
 
 
+# -- provenance hoisting ---------------------------------------------------
+# The on-disk transform described in the module docstring. Both
+# functions are pure: they never mutate their input, and
+# expand_game_provenance(hoist_game_provenance(doc)) == doc for
+# every document (dict equality — key order inside a provenance
+# block is not preserved, and is not content).
+
+def hoist_game_provenance(document: dict) -> dict:
+    """Return `document` in its hoisted on-disk form.
+
+    Fields identical across every per-game provenance block move to
+    "shared"; each hoisted player's remaining fields are stored once
+    under "by_player" and their games lose the "provenance" key.
+    A player is hoisted only when every one of their games carries a
+    dict provenance block and the non-shared remainder is identical
+    for all of them — anything else keeps its full per-game blocks.
+    When nothing can be hoisted (including the common case of a
+    document with no per-game provenance at all), the document is
+    returned unchanged."""
+    if GAME_PROVENANCE_KEY in document:
+        # Already hoisted (a raw on-disk document fed to a save
+        # path): normalize to the in-memory shape first so the
+        # hoist below is computed from plain per-game blocks.
+        document = expand_game_provenance(document)
+    players = document.get("players") or {}
+    blocks = [game["provenance"]
+              for rec in players.values()
+              for game in rec.get("games") or []
+              if isinstance(game.get("provenance"), dict)]
+    if not blocks:
+        return document
+    shared: dict = {}
+    for key, value in blocks[0].items():
+        if all(key in block and block[key] == value
+               for block in blocks):
+            shared[key] = copy.deepcopy(value)
+    by_player: dict[str, dict] = {}
+    hoisted_players: dict[str, dict] = {}
+    for player_id, rec in players.items():
+        games = rec.get("games") or []
+        if not games:
+            continue
+        if any(not isinstance(game.get("provenance"), dict)
+               for game in games):
+            # A game with no block (or a non-dict one) would be
+            # indistinguishable from a hoisted game on expansion.
+            continue
+        remainders = [
+            {k: v for k, v in game["provenance"].items()
+             if k not in shared}
+            for game in games]
+        if any(r != remainders[0] for r in remainders):
+            continue
+        by_player[player_id] = copy.deepcopy(remainders[0])
+        slot = dict(rec)
+        slot["games"] = [
+            {k: v for k, v in game.items() if k != "provenance"}
+            for game in games]
+        hoisted_players[player_id] = slot
+    if not hoisted_players:
+        return document
+    out = dict(document)
+    out["players"] = {
+        player_id: hoisted_players.get(player_id, rec)
+        for player_id, rec in players.items()}
+    out[GAME_PROVENANCE_KEY] = {"shared": shared,
+                                "by_player": by_player}
+    return out
+
+
+def expand_game_provenance(document: dict) -> dict:
+    """Inverse of hoist_game_provenance: restore the plain per-game
+    provenance blocks of a hoisted on-disk document. A document with
+    no hoisted block is returned unchanged. Under a hoisted player,
+    a game that still carries its own "provenance" keeps it verbatim
+    (a per-game override); the hoist never produces one, but the
+    rule keeps expansion total on hand-built documents."""
+    hoisted = document.get(GAME_PROVENANCE_KEY)
+    if not isinstance(hoisted, dict):
+        return document
+    shared = hoisted.get("shared") or {}
+    by_player = hoisted.get("by_player") or {}
+    out = {k: v for k, v in document.items()
+           if k != GAME_PROVENANCE_KEY}
+    players = document.get("players") or {}
+    new_players: dict[str, dict] = {}
+    for player_id, rec in players.items():
+        if player_id not in by_player:
+            new_players[player_id] = rec
+            continue
+        remainder = by_player[player_id] or {}
+        games = []
+        for game in rec.get("games") or []:
+            if "provenance" in game:
+                games.append(game)
+                continue
+            block = copy.deepcopy(shared)
+            block.update(copy.deepcopy(remainder))
+            restored = dict(game)
+            restored["provenance"] = block
+            games.append(restored)
+        slot = dict(rec)
+        slot["games"] = games
+        new_players[player_id] = slot
+    out["players"] = new_players
+    return out
+
+
 def _stats_equal(a: dict, b: dict) -> bool:
     """Stats-dict equality with numeric coercion (24 == 24.0)."""
     if set(a) != set(b):
@@ -279,7 +415,7 @@ class GameLogStore:
     @classmethod
     def load(cls, path: str | Path) -> "GameLogStore":
         with open(path, encoding="utf-8") as fh:
-            return cls(json.load(fh))
+            return cls(expand_game_provenance(json.load(fh)))
 
     @classmethod
     def empty(cls, league: str) -> "GameLogStore":
@@ -289,8 +425,8 @@ class GameLogStore:
 
     def save(self, path: str | Path) -> None:
         with open(path, "w", encoding="utf-8") as fh:
-            json.dump(self.document, fh, ensure_ascii=False, indent=2,
-                      sort_keys=True)
+            json.dump(hoist_game_provenance(self.document), fh,
+                      ensure_ascii=False, indent=2, sort_keys=True)
             fh.write("\n")
 
     # -- split-by-season persistence --------------------------------------
@@ -310,7 +446,8 @@ class GameLogStore:
         for season in seasons:
             with open(game_log_path(directory, league, season),
                       encoding="utf-8") as fh:
-                documents.append(json.load(fh))
+                documents.append(
+                    expand_game_provenance(json.load(fh)))
         return cls(merge_documents(documents))
 
     @classmethod
@@ -335,6 +472,7 @@ class GameLogStore:
         league = league or self.document.get("league")
         written = []
         for season, doc in split_document(self.document).items():
+            doc = hoist_game_provenance(doc)
             path = game_log_path(directory, league, season)
             text = json.dumps(doc, ensure_ascii=False, indent=2,
                               sort_keys=True) + "\n"

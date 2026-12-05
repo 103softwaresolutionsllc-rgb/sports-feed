@@ -88,11 +88,13 @@ from pathlib import Path
 
 try:
     from player_game_logs import (
-        GameLogStore, discover_game_log_seasons, game_log_path)
+        GameLogStore, discover_game_log_seasons,
+        expand_game_provenance, game_log_path)
     from player_props_harvest import _add_derived
 except ImportError:  # package-style import (sports-feed repo layout)
     from intelligence.player_game_logs import (  # type: ignore
-        GameLogStore, discover_game_log_seasons, game_log_path)
+        GameLogStore, discover_game_log_seasons,
+        expand_game_provenance, game_log_path)
     from intelligence.player_props_harvest import _add_derived  # type: ignore
 
 # League -> config. Fields:
@@ -209,8 +211,11 @@ def materialize(data_root: Path, league: str = "MLB",
                           f"<season>.json"}
     layer_docs = []
     for season in layer_seasons:
-        layer_doc = json.loads(
-            game_log_path(collected_dir, league, season).read_text())
+        # The collected layer is stored with its per-game provenance
+        # hoisted to document level (player_game_logs); expand on the
+        # way in so this module sees the plain per-game shape.
+        layer_doc = expand_game_provenance(json.loads(
+            game_log_path(collected_dir, league, season).read_text()))
         if layer_doc.get("league") != league \
                 or not layer_doc.get("collected"):
             return {"status": "failed",

@@ -78,7 +78,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from player_game_logs import game_log_file_name
+from player_game_logs import game_log_file_name, hoist_game_provenance
 from player_props_harvest import upsert_harvested_player
 from player_registry import PlayerRegistry
 
@@ -515,7 +515,12 @@ def run(data_root: Path, season: int = DEFAULT_SEASON,
     registry_path.parent.mkdir(parents=True, exist_ok=True)
     registry.save(registry_path)
     out_path = collected_dir / game_log_file_name(LEAGUE, str(season))
-    out_path.write_text(json.dumps(doc, indent=1))
+    # The shared store layer's hoisted on-disk form (player_game_logs):
+    # the per-game provenance blocks are ~40% of this document and
+    # almost entirely repetition, so they are stored once at document
+    # level; readers expand them back on load.
+    out_path.write_text(json.dumps(hoist_game_provenance(doc),
+                                   indent=1))
     (collected_dir / "game_logs_MLB_staging.json").write_text(
         json.dumps({
             "kind": "collected-game-logs-staging",

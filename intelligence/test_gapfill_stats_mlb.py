@@ -19,6 +19,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import gapfill_stats_mlb as gf
+from player_game_logs import expand_game_provenance
 
 FIXTURES = Path(__file__).parent / "test_fixtures"
 NOW = datetime(2026, 11, 21, 8, 0, tzinfo=timezone.utc)
@@ -169,9 +170,25 @@ class RunTests(unittest.TestCase):
                       fetch=fixture_fetch(**fetch_kwargs))
 
     def _published_doc(self):
-        return json.loads(
+        # The published file stores per-game provenance hoisted to
+        # document level (player_game_logs); expand on read, exactly
+        # as the production readers do.
+        return expand_game_provenance(json.loads(
+            (self.root / "collected" / "game_logs_MLB_2026.json")
+            .read_text()))
+
+    def test_published_file_is_hoisted_on_disk(self):
+        self._run()
+        raw = json.loads(
             (self.root / "collected" / "game_logs_MLB_2026.json")
             .read_text())
+        self.assertIn("game_provenance", raw)
+        self.assertEqual(
+            raw["game_provenance"]["shared"]["collector"],
+            "gapfill_stats_mlb")
+        for slot in raw["players"].values():
+            for entry in slot["games"]:
+                self.assertNotIn("provenance", entry)
 
     def test_full_run_publishes_keyed_provenanced_games(self):
         result = self._run()

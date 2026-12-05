@@ -20,8 +20,10 @@ Binding rules inherited from that spec:
     collected layer is built for that refresh cadence; consumers
     treat an expired record as absent, never as fresh.
   * Empty slots only. This collector publishes to its own layer
-    (collected/game_logs_MLB.json); it writes nothing into provider
-    aggregates or provider game-log stores.
+    (collected/game_logs_MLB_<season>.json — the collected layer is
+    split by season since Dec 5, 2026; see player_game_logs); it
+    writes nothing into provider aggregates or provider game-log
+    stores.
   * Identity: players key to the permanent player registry by
     PROVIDER ID ONLY (provider_ids.mlb), via the registry machinery
     (player_registry.PlayerRegistry + the harvest's
@@ -59,8 +61,8 @@ game's entry, never zero-filled.
 
 CLI:
   python3 gapfill_stats_mlb.py --data-root <path> [--season 2026]
-Writes <data-root>/collected/game_logs_MLB.json (published layer),
-<data-root>/collected/game_logs_MLB_staging.json (unkeyed/failed
+Writes <data-root>/collected/game_logs_MLB_<season>.json (published
+layer), <data-root>/collected/game_logs_MLB_staging.json (unkeyed/failed
 records), raw payloads under <data-root>/raw/collected/
 mlb_game_logs/<date>/, registers discovered players in
 <data-root>/props/player_registry.json, and prints a run report.
@@ -76,6 +78,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from player_game_logs import game_log_file_name
 from player_props_harvest import upsert_harvested_player
 from player_registry import PlayerRegistry
 
@@ -511,8 +514,8 @@ def run(data_root: Path, season: int = DEFAULT_SEASON,
     }
     registry_path.parent.mkdir(parents=True, exist_ok=True)
     registry.save(registry_path)
-    (collected_dir / "game_logs_MLB.json").write_text(
-        json.dumps(doc, indent=1))
+    out_path = collected_dir / game_log_file_name(LEAGUE, str(season))
+    out_path.write_text(json.dumps(doc, indent=1))
     (collected_dir / "game_logs_MLB_staging.json").write_text(
         json.dumps({
             "kind": "collected-game-logs-staging",
@@ -528,7 +531,7 @@ def run(data_root: Path, season: int = DEFAULT_SEASON,
             "games_published": total_games,
             "staged_unkeyed": len(staged),
             "parse_totals": totals,
-            "out": str(collected_dir / "game_logs_MLB.json")}
+            "out": str(out_path)}
 
 
 def main(argv: list[str] | None = None) -> int:

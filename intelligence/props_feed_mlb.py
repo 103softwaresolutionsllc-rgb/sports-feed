@@ -1,6 +1,7 @@
 """props_feed_mlb.py — Route 2 to the MLB props store: a DIRECT
-harvest of the MLB Stats API into props/game_logs_MLB.json, the
-store the line-maker reads.
+harvest of the MLB Stats API into the props store
+(props/game_logs_MLB_<season>.json — the split-by-season layout,
+Dec 5, 2026; see player_game_logs), the store the line-maker reads.
 
 Route 1 (materialize_collected_props.py) built the store from the
 Gap-Filler collected layer under Isaac's Nov 21, 2026 D4 promotion
@@ -46,7 +47,7 @@ only.
 
 CLI:
   python3 props_feed_mlb.py --data-root <path> [--season 2026]
-Writes/updates <data-root>/props/game_logs_MLB.json and
+Writes/updates <data-root>/props/game_logs_MLB_<season>.json and
 <data-root>/props/player_registry.json, lands raw payloads under
 <data-root>/raw/props_feed/mlb/<date>/, prints a run report.
 """
@@ -65,14 +66,15 @@ try:
     from gapfill_stats_mlb import (
         SOURCE_NAME, gamelog_url, groups_for_person, merge_games,
         parse_gamelog, players_url, teams_url)
-    from player_game_logs import GameLogStore
+    from player_game_logs import GameLogStore, discover_game_log_seasons
     from player_props_harvest import _add_derived, upsert_harvested_player
     from player_registry import PlayerRegistry
 except ImportError:  # package-style import (sports-feed repo layout)
     from intelligence.gapfill_stats_mlb import (  # type: ignore
         SOURCE_NAME, gamelog_url, groups_for_person, merge_games,
         parse_gamelog, players_url, teams_url)
-    from intelligence.player_game_logs import GameLogStore  # type: ignore
+    from intelligence.player_game_logs import (  # type: ignore
+        GameLogStore, discover_game_log_seasons)
     from intelligence.player_props_harvest import (  # type: ignore
         _add_derived, upsert_harvested_player)
     from intelligence.player_registry import PlayerRegistry  # type: ignore
@@ -188,10 +190,9 @@ def run(data_root: Path, season: int = DEFAULT_SEASON,
     registry_path = data_root / "props" / "player_registry.json"
     registry = PlayerRegistry.load(registry_path) \
         if registry_path.exists() else PlayerRegistry.empty()
-    store_path = data_root / "props" / f"game_logs_{LEAGUE}.json"
-    store = GameLogStore.load(store_path) \
-        if store_path.exists() else GameLogStore.empty(LEAGUE)
-    store_created = not store_path.exists()
+    props_dir = data_root / "props"
+    store = GameLogStore.load_split_or_empty(props_dir, LEAGUE)
+    store_created = not discover_game_log_seasons(props_dir, LEAGUE)
 
     totals = {"registered_new": 0, "position_changes": 0,
               "team_changes": 0, "games_added": 0,
@@ -316,9 +317,10 @@ def run(data_root: Path, season: int = DEFAULT_SEASON,
     if registry_dirty:
         registry_path.parent.mkdir(parents=True, exist_ok=True)
         registry.save(registry_path)
+    out_files: list[Path] = []
     if store_changed:
-        store_path.parent.mkdir(parents=True, exist_ok=True)
-        store.save(store_path)
+        props_dir.mkdir(parents=True, exist_ok=True)
+        out_files = store.save_split(props_dir)
 
     return {
         "status": "ok",
@@ -331,7 +333,7 @@ def run(data_root: Path, season: int = DEFAULT_SEASON,
         **totals,
         "store_written": store_changed,
         "registry_written": registry_dirty,
-        "out": str(store_path),
+        "out": [str(p) for p in out_files],
     }
 
 

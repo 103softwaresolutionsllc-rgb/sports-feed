@@ -20,11 +20,13 @@
  *   to be consumed as the rest input for upcoming games.
  *
  * INPUTS
- *   (a) Game logs: <logs-dir>/game_logs_<LEAGUE>.json — player-level
- *       rows ({ players: { <id>: { games: [{ date, team, season,
+ *   (a) Game logs: <logs-dir>/game_logs_<LEAGUE>_<season>.json —
+ *       the split-by-season store (Dec 5, 2026): every season file
+ *       for the league is read and merged. Player-level rows
+ *       ({ players: { <id>: { games: [{ date, team, season,
  *       ... }] } } }). A team's played-game dates are the DISTINCT
- *       dates of its players' game rows. Only rows from the file's
- *       current season count — the season the file's own coverage
+ *       dates of its players' game rows. Only rows from the current
+ *       season count — the season the latest season file's coverage
  *       block declares (coverage.season: "2026-2027" for the NBA
  *       logs, "20262027" for NHL, "2026" for NFL/MLB); prior-season
  *       rows are ignored so an off-season gap never masquerades as
@@ -215,12 +217,28 @@ function main() {
   mkdirSync(args.outDir, { recursive: true });
   const summary = [];
   for (const [league, games] of [...byLeague.entries()].sort()) {
-    const logsPath = join(args.logsDir, `game_logs_${league}.json`);
-    if (!existsSync(logsPath)) {
+    const seasonFiles = existsSync(args.logsDir)
+      ? readdirSync(args.logsDir)
+        .filter((f) => new RegExp(`^game_logs_${league}_.+\\.json$`).test(f)
+          && !f.endsWith('_staging.json'))
+        .sort()
+      : [];
+    if (seasonFiles.length === 0) {
       summary.push({ league, games: games.length, skipped: 'no game logs file' });
       continue;
     }
-    const logsDoc = JSON.parse(readFileSync(logsPath, 'utf8'));
+    // Merge the league's season files into one view; coverage comes
+    // from the latest season's file so teamGameDates selects the
+    // current season exactly as it did from the monolith.
+    const logsDoc = { players: {}, coverage: null };
+    for (const f of seasonFiles) {
+      const doc = JSON.parse(readFileSync(join(args.logsDir, f), 'utf8'));
+      for (const [pid, rec] of Object.entries(doc.players ?? {})) {
+        const slot = (logsDoc.players[pid] ??= { games: [] });
+        slot.games.push(...(rec.games ?? []));
+      }
+      logsDoc.coverage = doc.coverage ?? logsDoc.coverage;
+    }
     const datesByTeam = teamGameDates(logsDoc);
     const artifact = buildFatigue({ league, archiveFile, games, datesByTeam, generatedAt });
     const out = join(args.outDir, `fatigue_${league}.json`);

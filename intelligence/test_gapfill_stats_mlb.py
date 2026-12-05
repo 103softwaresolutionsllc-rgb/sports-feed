@@ -170,7 +170,7 @@ class RunTests(unittest.TestCase):
 
     def _published_doc(self):
         return json.loads(
-            (self.root / "collected" / "game_logs_MLB.json")
+            (self.root / "collected" / "game_logs_MLB_2026.json")
             .read_text())
 
     def test_full_run_publishes_keyed_provenanced_games(self):
@@ -271,7 +271,8 @@ class RunTests(unittest.TestCase):
         self.assertEqual(result["status"], "failed")
         self.assertEqual(result["reason_class"], "network")
         self.assertFalse(
-            (self.root / "collected" / "game_logs_MLB.json").exists())
+            (self.root / "collected" / "game_logs_MLB_2026.json")
+            .exists())
         self.assertFalse(
             (self.root / "props" / "player_registry.json").exists())
 

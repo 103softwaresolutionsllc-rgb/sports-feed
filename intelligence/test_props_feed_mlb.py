@@ -85,7 +85,7 @@ class FeedRunTests(unittest.TestCase):
 
     def _store(self) -> dict:
         return json.loads(
-            (self.root / "props" / "game_logs_MLB.json").read_text())
+            (self.root / "props" / "game_logs_MLB_2026.json").read_text())
 
     def test_run_ok_and_store_created(self):
         self.assertEqual(self.report["status"], "ok")
@@ -146,7 +146,7 @@ class FeedRunTests(unittest.TestCase):
 
     def test_rerun_is_pure_verification(self):
         before = (self.root / "props" /
-                  "game_logs_MLB.json").read_bytes()
+                  "game_logs_MLB_2026.json").read_bytes()
         again = feed.run(self.root, season=2026, now=NOW,
                          fetch=fixture_fetch())
         self.assertEqual(again["status"], "ok")
@@ -156,7 +156,7 @@ class FeedRunTests(unittest.TestCase):
                          self.report["games_added"])
         self.assertFalse(again["store_written"])
         self.assertEqual(
-            (self.root / "props" / "game_logs_MLB.json").read_bytes(),
+            (self.root / "props" / "game_logs_MLB_2026.json").read_bytes(),
             before)
 
 

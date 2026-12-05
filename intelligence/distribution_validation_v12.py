@@ -132,8 +132,9 @@ def main(argv=None) -> int:
     args = ap.parse_args(argv)
 
     data_root = Path(args.data_root)
-    store = GameLogStore.load(data_root / "props"
-                              / f"game_logs_{args.league}.json")
+    # Series windows reach back across the season boundary into the
+    # prior season's games, so the whole split store is loaded merged.
+    store = GameLogStore.load_split(data_root / "props", args.league)
     markets = [m for m in markets_for_league(args.league)
                if m.get("active") and m["statistic_type"] in
                ("integer", "number")]

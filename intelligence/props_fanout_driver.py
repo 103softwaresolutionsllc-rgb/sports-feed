@@ -54,7 +54,6 @@ def main(argv: list[str] | None = None) -> int:
     props_dir = data_root / "props"
     props_dir.mkdir(parents=True, exist_ok=True)
     registry_path = props_dir / "player_registry.json"
-    log_path = props_dir / f"game_logs_{league}.json"
 
     teams_doc = json.loads(
         (data_root / "normalized" / sport
@@ -81,8 +80,7 @@ def main(argv: list[str] | None = None) -> int:
 
     registry = (PlayerRegistry.load(registry_path)
                 if registry_path.exists() else PlayerRegistry.empty())
-    log_store = (GameLogStore.load(log_path)
-                 if log_path.exists() else GameLogStore.empty(league))
+    log_store = GameLogStore.load_split_or_empty(props_dir, league)
     # "Covered" is per-season: a team counts only if the store already
     # holds games for it in THIS season (a prior season's coverage must
     # never skip a new season's run).
@@ -113,7 +111,7 @@ def main(argv: list[str] | None = None) -> int:
         if report.get("teams_fetched"):
             covered.append(team)
         registry.save(registry_path)
-        log_store.save(log_path)
+        log_store.save_split(props_dir)
         print(f"TEAM {team}: fetched={report.get('teams_fetched')} "
               f"athletes={report.get('athletes_fetched')} "
               f"registered_total={totals['players_registered']} "
@@ -179,7 +177,7 @@ def main(argv: list[str] | None = None) -> int:
             else "carried_forward",
             "checked_at": datetime.now(timezone.utc).isoformat(),
         })
-        log_store.save(log_path)
+        log_store.save_split(props_dir)
     registry.save(registry_path)
     print(json.dumps({"status": "complete", "league": league,
                       "season": season,

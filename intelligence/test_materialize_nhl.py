@@ -2,7 +2,7 @@
 (Nov 21, 2026).
 
 Exercised against the REAL collected layer (collected/
-game_logs_NHL.json, the Gap-Filler Phase 2 output) copied into a
+game_logs_NHL_20262027.json, the Gap-Filler Phase 2 output) copied into a
 temp data root — count conservation, schema shape, provenance
 honesty, the D5 string handling (toi -> toi_seconds; decision
 consumed by the wins derivation), the hockey derivations, and the
@@ -23,7 +23,7 @@ import materialize_collected_props as mat
 
 COLLECTED_NHL = (Path.home() / "workspace" / "sports-feed-data-wt" /
                  "data" / "intelligence" / "collected" /
-                 "game_logs_NHL.json")
+                 "game_logs_NHL_20262027.json")
 
 
 def _expected_toi_seconds(toi: str) -> int:
@@ -41,11 +41,11 @@ class MaterializeNhlRealLayerTests(unittest.TestCase):
         root = Path(cls.tmp.name)
         (root / "collected").mkdir(parents=True)
         shutil.copy(COLLECTED_NHL, root / "collected" /
-                    "game_logs_NHL.json")
+                    "game_logs_NHL_20262027.json")
         cls.root = root
         cls.report = mat.materialize(root, league="NHL")
         cls.store = json.loads(
-            (root / "props" / "game_logs_NHL.json").read_text())
+            (root / "props" / "game_logs_NHL_20262027.json").read_text())
         # Layer games indexed by (player_id, game_id) for the
         # per-game comparisons below.
         cls.layer_games = {}
@@ -177,7 +177,7 @@ class MaterializeNhlRealLayerTests(unittest.TestCase):
         self.assertEqual(report2["games_out"], report2["games_in"])
         self.assertTrue(report2["counts_conserved"])
         store2 = json.loads(
-            (self.root / "props" / "game_logs_NHL.json").read_text())
+            (self.root / "props" / "game_logs_NHL_20262027.json").read_text())
         after = sum(len(r["games"])
                     for r in store2["players"].values())
         self.assertEqual(before, after)
@@ -222,7 +222,7 @@ class MaterializeNhlGuardTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             (root / "collected").mkdir(parents=True)
-            (root / "collected" / "game_logs_NHL.json").write_text(
+            (root / "collected" / "game_logs_NHL_20262027.json").write_text(
                 json.dumps(doc))
             report = mat.materialize(root, league="NHL")
         self.assertEqual(report["status"], "ok")

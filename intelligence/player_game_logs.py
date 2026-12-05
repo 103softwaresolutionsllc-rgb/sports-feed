@@ -13,6 +13,39 @@ Document format (single JSON document, consistent with the registry):
     {"version": 1, "classification": "Historical", "league": "NBA",
      "players": {player_id: {"games": [entry, ...]}}, "coverage": {}}
 
+On-disk layout (Dec 5, 2026): a league's store is SPLIT BY SEASON —
+one file per league-season, game_logs_<LEAGUE>_<season>.json, in the
+same directory the monolith game_logs_<LEAGUE>.json used to occupy.
+The split exists because GitHub rejects files over 100 MB and the
+monoliths were on their way there (collected MLB was 82 MB for a
+single season; the props stores grow by a season every year). The
+season key is the season value the entries themselves carry — no new
+taxonomy. This module is the ONE place that resolves a league+season
+to its file: producers and consumers go through game_log_path /
+discover_game_log_seasons / GameLogStore.load_split / save_split and
+never build the file name themselves.
+
+Split/merge rules:
+  * split_document partitions a store document by each game's own
+    "season" value; a player appears in a season's file with only
+    that season's games. A player with NO games (a rostered slot the
+    materializer deliberately carries) has no season signal and is
+    filed under the store's home season — its coverage "season",
+    else the latest season present. A game whose season is None is
+    likewise filed under the home season, its entry unaltered.
+  * Each season file carries the store's coverage block narrowed to
+    that season ("season" = the file's season, "seasons" = [it]);
+    merge_documents restores the union, so a load_split -> save_split
+    round trip conserves the coverage seasons list.
+  * merge_documents concatenates each player's games across the
+    season files and re-sorts them; every other top-level block
+    (provenance included) is taken from the latest season's file.
+  * save_split writes ONLY the season files whose serialized content
+    actually changed, so a verification pass that appends nothing
+    leaves every published file byte-identical (the props_feed_mlb
+    discipline), and a single-season harvest rewrites one file, not
+    the whole store.
+
     entry = {"game_id": ..., "date": "YYYY-MM-DD" or None,
              "season": str or None, "team": str or None,
              "stats": {statistic_key: float}}
@@ -59,6 +92,164 @@ def _numeric(value):
     return None
 
 
+# -- split-by-season layout ------------------------------------------------
+# The helpers below are the single resolution point for the on-disk
+# layout described in the module docstring.
+
+def game_log_file_name(league: str, season: str) -> str:
+    """The file name holding one league-season of game logs."""
+    return f"game_logs_{league}_{season}.json"
+
+
+def game_log_path(directory: str | Path, league: str,
+                  season: str) -> Path:
+    """The path of one league-season's game-log file."""
+    return Path(directory) / game_log_file_name(league, season)
+
+
+def discover_game_log_seasons(directory: str | Path,
+                              league: str) -> list[str]:
+    """Sorted season keys for which a split file exists in
+    `directory` for `league`. The staging sibling
+    (game_logs_<LEAGUE>_staging.json) is not a season and is never
+    returned. Season formats are per-league but consistent within a
+    league (NBA "2026-2027", NHL "20262027", MLB/NFL "2026"), so a
+    plain string sort orders them chronologically."""
+    directory = Path(directory)
+    prefix = f"game_logs_{league}_"
+    seasons = []
+    if directory.is_dir():
+        for path in directory.iterdir():
+            name = path.name
+            if name.startswith(prefix) and name.endswith(".json"):
+                season = name[len(prefix):-len(".json")]
+                if season and season != "staging":
+                    seasons.append(season)
+    return sorted(seasons)
+
+
+def _home_season(document: dict, seasons_present: list[str]):
+    """The season a season-less record belongs to: the store's
+    coverage season when it names one of the seasons present, else
+    the latest season present, else the coverage season itself."""
+    coverage_season = (document.get("coverage") or {}).get("season")
+    if coverage_season is not None \
+            and str(coverage_season) in seasons_present:
+        return str(coverage_season)
+    if seasons_present:
+        return seasons_present[-1]
+    return str(coverage_season) if coverage_season is not None \
+        else None
+
+
+def split_document(document: dict) -> dict[str, dict]:
+    """Partition a game-log store document into one document per
+    season (see the module docstring for the rules). Records are
+    partitioned, never altered: every game entry lands in exactly
+    one season's document, byte-for-byte the same dict."""
+    players = document.get("players") or {}
+    seasons_present = sorted({
+        str(g["season"])
+        for rec in players.values()
+        for g in rec.get("games") or []
+        if g.get("season") is not None})
+    home = _home_season(document, seasons_present)
+    buckets: dict[str, dict[str, dict]] = {}
+    for player_id, rec in players.items():
+        games = rec.get("games") or []
+        by_season: dict[str, list] = {}
+        for game in games:
+            season = game.get("season")
+            key = str(season) if season is not None else home
+            if key is None:
+                continue
+            by_season.setdefault(key, []).append(game)
+        if not games:
+            # A rostered slot with no games carries no season signal;
+            # it is filed under the home season so player counts
+            # conserve across the split.
+            if home is not None:
+                by_season = {home: []}
+        for season, season_games in by_season.items():
+            slot = dict(rec)
+            slot["games"] = season_games
+            buckets.setdefault(season, {})[player_id] = slot
+    if not buckets and home is not None:
+        # A store with no games at all still has a statement to make
+        # — its coverage stamp (the fanout driver stamps coverage on
+        # a store before any game lands). File it under the home
+        # season so the stamp survives the split.
+        buckets[home] = {}
+    base = {k: v for k, v in document.items()
+            if k not in ("players", "coverage")}
+    coverage = document.get("coverage") or {}
+    out: dict[str, dict] = {}
+    for season, season_players in buckets.items():
+        doc = dict(base)
+        doc["players"] = season_players
+        narrowed = dict(coverage)
+        narrowed["season"] = season
+        narrowed["seasons"] = [season]
+        doc["coverage"] = narrowed
+        out[season] = doc
+    return out
+
+
+def merge_documents(documents: list[dict]) -> dict:
+    """Inverse of split_document: one in-memory document holding
+    every season's games (see the module docstring for the rules)."""
+    if not documents:
+        return {}
+    if len(documents) == 1:
+        return documents[0]
+
+    def doc_season(doc: dict):
+        seasons = (doc.get("coverage") or {}).get("seasons") or []
+        if seasons:
+            return str(seasons[-1])
+        present = {str(g["season"])
+                   for rec in (doc.get("players") or {}).values()
+                   for g in rec.get("games") or []
+                   if g.get("season") is not None}
+        return max(present) if present else None
+
+    latest = max(documents,
+                 key=lambda d: (doc_season(d) is not None,
+                                doc_season(d) or ""))
+    merged = {k: v for k, v in latest.items()
+              if k not in ("players", "coverage")}
+    players: dict[str, dict] = {}
+    for doc in documents:
+        for player_id, rec in (doc.get("players") or {}).items():
+            slot = players.get(player_id)
+            if slot is None:
+                # Fresh games list: extending a shallow copy of the
+                # record would append the record's games onto
+                # themselves.
+                slot = dict(rec)
+                slot["games"] = []
+                players[player_id] = slot
+            slot["games"].extend(rec.get("games") or [])
+    for slot in players.values():
+        slot["games"] = sorted(slot.get("games") or [],
+                               key=_sort_key)
+    merged["players"] = players
+    all_seasons = sorted({
+        str(s)
+        for doc in documents
+        for s in ((doc.get("coverage") or {}).get("seasons") or [])} |
+        {str(g["season"])
+         for rec in players.values()
+         for g in rec.get("games") or []
+         if g.get("season") is not None})
+    coverage = dict(latest.get("coverage") or {})
+    if all_seasons:
+        coverage["season"] = all_seasons[-1]
+        coverage["seasons"] = all_seasons
+    merged["coverage"] = coverage
+    return merged
+
+
 def _stats_equal(a: dict, b: dict) -> bool:
     """Stats-dict equality with numeric coercion (24 == 24.0)."""
     if set(a) != set(b):
@@ -101,6 +292,59 @@ class GameLogStore:
             json.dump(self.document, fh, ensure_ascii=False, indent=2,
                       sort_keys=True)
             fh.write("\n")
+
+    # -- split-by-season persistence --------------------------------------
+    @classmethod
+    def load_split(cls, directory: str | Path,
+                   league: str) -> "GameLogStore":
+        """Load a league's whole store from its per-season files in
+        `directory`, merged into one in-memory document. Raises
+        FileNotFoundError when the league has no season files."""
+        directory = Path(directory)
+        seasons = discover_game_log_seasons(directory, league)
+        if not seasons:
+            raise FileNotFoundError(
+                f"no game_logs_{league}_<season>.json files in "
+                f"{directory}")
+        documents = []
+        for season in seasons:
+            with open(game_log_path(directory, league, season),
+                      encoding="utf-8") as fh:
+                documents.append(json.load(fh))
+        return cls(merge_documents(documents))
+
+    @classmethod
+    def load_split_or_empty(cls, directory: str | Path,
+                            league: str) -> "GameLogStore":
+        """load_split, or an empty store when no season files exist
+        yet (the first-run case for every writer)."""
+        try:
+            return cls.load_split(directory, league)
+        except FileNotFoundError:
+            return cls.empty(league)
+
+    def save_split(self, directory: str | Path,
+                   league: str | None = None) -> list[Path]:
+        """Write the store as per-season files in `directory`.
+
+        Only season files whose serialized content differs from what
+        is already on disk are written; returns the paths written.
+        Season files are never deleted here: a season whose games
+        all moved elsewhere is a migration decision, not a save."""
+        directory = Path(directory)
+        league = league or self.document.get("league")
+        written = []
+        for season, doc in split_document(self.document).items():
+            path = game_log_path(directory, league, season)
+            text = json.dumps(doc, ensure_ascii=False, indent=2,
+                              sort_keys=True) + "\n"
+            if path.exists() and path.read_text(
+                    encoding="utf-8") == text:
+                continue
+            directory.mkdir(parents=True, exist_ok=True)
+            path.write_text(text, encoding="utf-8")
+            written.append(path)
+        return written
 
     # -- mutation ---------------------------------------------------------
     def append_game(self, player_id: str, entry: dict) -> dict:

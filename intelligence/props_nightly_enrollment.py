@@ -97,6 +97,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from player_game_logs import (  # noqa: E402
+    discover_game_log_seasons, game_log_file_name)
+
 HERE = Path(__file__).resolve().parent
 DEFAULT_CONFIG = HERE / "props_nightly_seasons.json"
 
@@ -188,6 +191,46 @@ def store_stats(path: Path, season) -> dict:
             "games_season": season_games, "newest_game_date": newest,
             "newest_season_date": season_newest,
             "coverage": doc.get("coverage") or {}}
+
+
+def store_stats_merged(data_root: Path, league: str,
+                       season) -> dict:
+    """store_stats over a league's split-by-season store: the same
+    counts computed across every season file under props/. The
+    coverage block is the requested season's own file coverage (the
+    freshest statement about that season), else the latest season
+    file's. A league with no season files reads as an empty store."""
+    props = data_root / "props"
+    seasons = discover_game_log_seasons(props, league)
+    merged_players: dict[str, dict] = {}
+    coverages: dict[str, dict] = {}
+    for file_season in seasons:
+        doc = json.loads((props / game_log_file_name(
+            league, file_season)).read_text())
+        for pid, rec in (doc.get("players") or {}).items():
+            slot = merged_players.setdefault(pid, {"games": []})
+            slot["games"].extend(rec.get("games") or [])
+        coverages[file_season] = doc.get("coverage") or {}
+    coverage = coverages.get(_season_str(season)) or (
+        coverages[seasons[-1]] if seasons else {})
+    total = 0
+    season_games = 0
+    newest = None
+    season_newest = None
+    for prec in merged_players.values():
+        for g in prec.get("games", []):
+            total += 1
+            d = g.get("date")
+            if d and (newest is None or d > newest):
+                newest = d
+            if _season_str(g.get("season")) == _season_str(season):
+                season_games += 1
+                if d and (season_newest is None or d > season_newest):
+                    season_newest = d
+    return {"players": len(merged_players), "games_total": total,
+            "games_season": season_games, "newest_game_date": newest,
+            "newest_season_date": season_newest,
+            "coverage": coverage}
 
 
 def lines_stats(path: Path) -> dict:
@@ -323,12 +366,16 @@ def zero_advance_explained(league: str, newest_season_date: str | None,
 
 def _league_files(data_root: Path, league: str) -> list[Path]:
     props = data_root / "props"
-    files = [props / f"game_logs_{league}.json",
-             props / f"model_lines_{league}.json",
-             props / "player_registry.json"]
+    files = [props / game_log_file_name(league, season)
+             for season in discover_game_log_seasons(props, league)]
+    files += [props / f"model_lines_{league}.json",
+              props / "player_registry.json"]
     if league == "MLB":
-        files += [data_root / "collected" / "game_logs_MLB.json",
-                  data_root / "collected" / "game_logs_MLB_staging.json"]
+        collected = data_root / "collected"
+        files += [collected / game_log_file_name("MLB", season)
+                  for season in discover_game_log_seasons(
+                      collected, "MLB")]
+        files += [collected / "game_logs_MLB_staging.json"]
     return files
 
 
@@ -349,17 +396,16 @@ def run_nfl(data_root: Path, league_cfg: dict, mode_info: dict,
     season = window["season"]
     result: dict = {"league": league, "mode": mode_info["mode"],
                     "season": season, "notes": [], "problems": []}
-    log_path = data_root / "props" / f"game_logs_{league}.json"
     lines_path = data_root / "props" / f"model_lines_{league}.json"
 
     if mode_info["mode"] == "off_season":
         # Read-only verification (see module docstring): confirm the
         # completed season's store is intact and honestly dated.
-        if not log_path.exists():
+        if not discover_game_log_seasons(data_root / "props", league):
             result["status"] = "failed"
             result["problems"] = ["game-log store missing"]
             return result
-        stats = store_stats(log_path, season)
+        stats = store_stats_merged(data_root, league, season)
         result.update({"games_total": stats["games_total"],
                        "newest_game_date": stats["newest_season_date"]})
         if stats["games_total"] == 0 or not stats["newest_season_date"]:
@@ -400,7 +446,7 @@ def run_nfl(data_root: Path, league_cfg: dict, mode_info: dict,
                               "Nov 21 empty-teams clobber signature; "
                               "refusing to collect"], files, backup_dir)
     result["teams_in_doc"] = n_teams
-    before = store_stats(log_path, season)
+    before = store_stats_merged(data_root, league, season)
     before_lines = lines_stats(lines_path)
 
     step = run_step([sys.executable, "props_fanout_driver.py",
@@ -424,7 +470,7 @@ def run_nfl(data_root: Path, league_cfg: dict, mode_info: dict,
         return _fail(result, [f"line-maker failed (rc={step['rc']}): "
                               f"{step['tail']}"], files, backup_dir)
 
-    after = store_stats(log_path, season)
+    after = store_stats_merged(data_root, league, season)
     after_lines = lines_stats(lines_path)
     problems: list[str] = []
     validate_store_progression(before, after, problems)
@@ -471,14 +517,14 @@ def run_mlb(data_root: Path, league_cfg: dict, mode_info: dict,
     in_season = mode_info["mode"] == "in_season"
     result: dict = {"league": league, "mode": mode_info["mode"],
                     "season": season, "notes": [], "problems": []}
-    log_path = data_root / "props" / f"game_logs_{league}.json"
     lines_path = data_root / "props" / f"model_lines_{league}.json"
-    collected_path = data_root / "collected" / "game_logs_MLB.json"
+    collected_path = data_root / "collected" / game_log_file_name(
+        "MLB", str(season))
     files = _league_files(data_root, league)
     backup_dir = backup_root / league
     backup_dir.mkdir(parents=True, exist_ok=True)
 
-    before = store_stats(log_path, season)
+    before = store_stats_merged(data_root, league, season)
     before_lines = lines_stats(lines_path)
     before_collected = None
     if collected_path.exists():
@@ -516,7 +562,7 @@ def run_mlb(data_root: Path, league_cfg: dict, mode_info: dict,
                               f"{report['stale_source_warning']}"],
                      files, backup_dir)
 
-    after = store_stats(log_path, season)
+    after = store_stats_merged(data_root, league, season)
     cov = after["coverage"]
     games_added = cov.get("games_added_last_run")
     games_corrected = cov.get("games_corrected_last_run")

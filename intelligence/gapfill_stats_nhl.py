@@ -17,7 +17,9 @@ Binding rules inherited from that spec:
     as Live), and an expiry (stats class, section 4.5: next refresh,
     hard cap 36 hours).
   * Empty slots only. This collector publishes to its own layer
-    (collected/game_logs_NHL.json); it writes nothing into provider
+    (collected/game_logs_NHL_<season>.json — the collected layer is
+    split by season since Dec 5, 2026; see player_game_logs); it
+    writes nothing into provider
     aggregates or provider game-log stores. The one shared file it
     maintains is the permanent player REGISTRY — identity
     infrastructure, not provider data — because section 4.3 keys
@@ -54,8 +56,8 @@ Response shapes were verified against live responses on
 
 CLI:
   python3 gapfill_stats_nhl.py --data-root <path> [--season S]
-Writes <data-root>/collected/game_logs_NHL.json (published layer),
-<data-root>/collected/game_logs_NHL_staging.json (unkeyed and
+Writes <data-root>/collected/game_logs_NHL_<season>.json (published
+layer), <data-root>/collected/game_logs_NHL_staging.json (unkeyed and
 fetch-failed players), the raw payloads under
 <data-root>/raw/collected/nhl_game_logs/<date>/, updates
 <data-root>/props/player_registry.json in place, and prints a
@@ -72,6 +74,7 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from player_game_logs import game_log_file_name
 from player_props_harvest import upsert_harvested_player
 from player_registry import PlayerRegistry
 
@@ -461,8 +464,9 @@ def run(data_root: Path, season: str | None = None,
             "dropped_entries": dropped_entries,
         },
     }
-    (collected_dir / "game_logs_NHL.json").write_text(
-        json.dumps(doc, indent=1))
+    out_path = collected_dir / game_log_file_name(LEAGUE,
+                                                  resolved_season)
+    out_path.write_text(json.dumps(doc, indent=1))
     (collected_dir / "game_logs_NHL_staging.json").write_text(
         json.dumps({
             "kind": "collected-game-logs-staging",
@@ -477,7 +481,7 @@ def run(data_root: Path, season: str | None = None,
         registry.save(registry_path)
     return {"status": "ok", "season": resolved_season,
             "partial": partial,
-            "out": str(collected_dir / "game_logs_NHL.json"),
+            "out": str(out_path),
             **doc["counts"]}
 
 

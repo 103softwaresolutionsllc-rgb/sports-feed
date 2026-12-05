@@ -66,7 +66,9 @@
  *     recorded per player in the artifact.
  *
  * INPUTS (read-only)
- *   <data>/data/intelligence/props/game_logs_NBA.json
+ *   <data>/data/intelligence/props/game_logs_NBA_<season>.json
+ *     (the split-by-season store, Dec 5, 2026: every season file is
+ *     read and merged; the aggregates below filter to SEASON games)
  *   <data>/data/intelligence/props/player_registry.json
  * OUTPUT
  *   <data>/data/intelligence/model/player_values_NBA.json
@@ -80,7 +82,7 @@
  *   included, with value 0 and the reason recorded.
  */
 
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -121,7 +123,7 @@ const dataRoot = dataRootArg >= 0
   ? resolve(args[dataRootArg + 1])
   : resolve(scriptDir, '..', '..', 'sports-feed-data-wt'); // ~/workspace/sports-feed-data-wt
 
-const gameLogsPath = join(dataRoot, 'data/intelligence/props/game_logs_NBA.json');
+const propsDir = join(dataRoot, 'data/intelligence/props');
 const registryPath = join(dataRoot, 'data/intelligence/props/player_registry.json');
 const outPath = join(dataRoot, 'data/intelligence/model/player_values_NBA.json');
 
@@ -169,7 +171,28 @@ function modalTeam(games) {
 }
 
 // -------------------------------------------------------------------- main
-const gameLogs = JSON.parse(readFileSync(gameLogsPath, 'utf8'));
+// The game-log store is split by season (game_logs_NBA_<season>.json);
+// read every season file and merge the players' games into one view.
+function readSplitGameLogs(dir, league) {
+  const files = readdirSync(dir)
+    .filter((f) => new RegExp(`^game_logs_${league}_.+\\.json$`).test(f)
+      && !f.endsWith('_staging.json'))
+    .sort();
+  if (files.length === 0) {
+    throw new Error(`player-values: no game_logs_${league}_<season>.json files in ${dir}`);
+  }
+  const merged = { players: {} };
+  for (const f of files) {
+    const doc = JSON.parse(readFileSync(join(dir, f), 'utf8'));
+    for (const [pid, rec] of Object.entries(doc.players ?? {})) {
+      const slot = (merged.players[pid] ??= { games: [] });
+      slot.games.push(...(rec.games ?? []));
+    }
+  }
+  return merged;
+}
+
+const gameLogs = readSplitGameLogs(propsDir, LEAGUE);
 const registry = JSON.parse(readFileSync(registryPath, 'utf8'));
 
 const registryById = new Map();
@@ -352,7 +375,7 @@ const artifact = {
       'model/utils/predictFlowEngine.js, 3.5 pts/level) at the model/services/board/boardEngineInputs.js ' +
       'seam, via the injury-impact artifact derived from these values. Documented only — NOT wired.',
     inputs: {
-      gameLogs: 'data/intelligence/props/game_logs_NBA.json',
+      gameLogs: 'data/intelligence/props/game_logs_NBA_<season>.json (split store, all season files merged)',
       playerRegistry: 'data/intelligence/props/player_registry.json',
     },
   },

@@ -88,7 +88,8 @@ class DriverGuardTests(unittest.TestCase):
             rc = driver.main(self._argv(root))
             self.assertEqual(rc, 2)
             # No coverage stamp was written over the store.
-            self.assertFalse((root / "props" / "game_logs_NBA.json").exists())
+            self.assertFalse(
+                (root / "props" / "game_logs_NBA_2026-2027.json").exists())
 
     def test_zero_athletes_fetched_fails_loud(self):
         with TemporaryDirectory() as tmp:
@@ -122,7 +123,8 @@ class DriverGuardTests(unittest.TestCase):
                 driver.run_espn_fanout = original
             self.assertEqual(rc, 0)
             store = json.loads(
-                (root / "props" / "game_logs_NBA.json").read_text())
+                (root / "props" / "game_logs_NBA_2026-2027.json")
+                .read_text())
             self.assertEqual(store["coverage"]["teams_total"], 1)
             self.assertEqual(store["coverage"]["teams_covered"],
                              ["Atlanta Hawks"])

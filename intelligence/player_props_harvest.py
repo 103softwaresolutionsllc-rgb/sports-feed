@@ -984,7 +984,7 @@ def main(argv: list[str] | None = None) -> int:
     data_root = Path(args.data_root)
     registry_path = (Path(args.registry) if args.registry
                      else data_root / "props" / "player_registry.json")
-    log_path = data_root / "props" / f"game_logs_{league}.json"
+    props_dir = data_root / "props"
 
     teams_path = (data_root / "normalized" / sport
                   / f"teams_{season}.json")
@@ -1004,8 +1004,7 @@ def main(argv: list[str] | None = None) -> int:
 
     registry = (PlayerRegistry.load(registry_path)
                 if registry_path.exists() else PlayerRegistry.empty())
-    log_store = (GameLogStore.load(log_path) if log_path.exists()
-                 else GameLogStore.empty(league))
+    log_store = GameLogStore.load_split_or_empty(props_dir, league)
     state = FanoutState(data_root / "props" / "fanout_state.json")
     ledger = BudgetLedger(data_root / "harvest_state.json",
                           daily_cap=args.cap)
@@ -1074,7 +1073,7 @@ def main(argv: list[str] | None = None) -> int:
 
     registry_path.parent.mkdir(parents=True, exist_ok=True)
     registry.save(registry_path)
-    log_store.save(log_path)
+    log_store.save_split(props_dir)
     state.save()
     print(json.dumps(report, indent=2))
     return 0

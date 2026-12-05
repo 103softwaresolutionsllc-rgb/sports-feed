@@ -229,7 +229,9 @@ _MLB = [
 # ACTIVATED Nov 21, 2026. The defined-but-dormant period ended when
 # both routes to an MLB props store were built and their outputs
 # verified against each other: (1) props/game_logs_MLB.json
-# materialized from the collected layer under Isaac's Gap-Filler D4
+# (split by season as props/game_logs_MLB_<season>.json since
+# Dec 5, 2026) materialized from the collected layer under Isaac's
+# Gap-Filler D4
 # promotion ruling for the MLB Stats API source
 # (materialize_collected_props.py — the store carries that provenance
 # on its face), and (2) the direct props feed (props_feed_mlb.py)
@@ -283,8 +285,10 @@ _NHL = [
 
 # ACTIVATED Nov 21, 2026. The defined-but-dormant period ended when
 # the NHL props store existed with both seasons behind the publish
-# gate: props/game_logs_NHL.json materialized from the collected
-# layer under Isaac's Gap-Filler D4 promotion ruling for the NHL
+# gate: props/game_logs_NHL.json (split by season as
+# props/game_logs_NHL_<season>.json since Dec 5, 2026) materialized
+# from the collected layer under Isaac's Gap-Filler D4 promotion
+# ruling for the NHL
 # source (materialize_collected_props.py — the store carries that
 # provenance on its face), including the prior-season (20252026)
 # harvest the gate's suspect rule needs. All 8 markets are active;

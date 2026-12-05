@@ -65,7 +65,8 @@ from intelligence_harvest import (  # noqa: E402
     ESPN_NAME_ALIASES, urllib_transport)
 from intelligence_espn_players import (  # noqa: E402
     ESPN_PLAYER_SPORTS, espn_team_ids)
-from player_game_logs import GameLogStore  # noqa: E402
+from player_game_logs import (  # noqa: E402
+    GameLogStore, discover_game_log_seasons, game_log_path)
 
 ESPN_SCHEDULE = ("https://site.api.espn.com/apis/site/v2/sports/"
                  "{path}/teams/{tid}/schedule?season={season}")
@@ -135,23 +136,27 @@ def mlb_fixtures() -> dict:
 def nhl_layer_index(data_root: Path) -> tuple[dict, dict]:
     """(player_id, game_id) -> {opponent, home} from the collected
     layer, plus the layer's abbreviation -> full-name map."""
-    layer = json.loads(
-        (data_root / "collected" / "game_logs_NHL.json").read_text())
+    collected_dir = data_root / "collected"
+    layers = [json.loads(game_log_path(
+        collected_dir, "NHL", season).read_text())
+        for season in discover_game_log_seasons(collected_dir, "NHL")]
     abbrev_to_name: dict[str, str] = {}
-    for rec in (layer.get("players") or {}).values():
-        for game in rec.get("games") or []:
-            if game.get("team_abbrev") and game.get("team"):
-                abbrev_to_name[game["team_abbrev"]] = game["team"]
+    for layer in layers:
+        for rec in (layer.get("players") or {}).values():
+            for game in rec.get("games") or []:
+                if game.get("team_abbrev") and game.get("team"):
+                    abbrev_to_name[game["team_abbrev"]] = game["team"]
     index: dict[tuple[str, str], dict] = {}
-    for rec in (layer.get("players") or {}).values():
-        for game in rec.get("games") or []:
-            pid = game.get("player_id") or rec.get("player_id")
-            opp = abbrev_to_name.get(game.get("opponent") or "")
-            home = {"H": True, "R": False}.get(game.get("home_road"))
-            if pid and game.get("game_id") is not None \
-                    and opp and home is not None:
-                index[(pid, str(game["game_id"]))] = {
-                    "opponent": opp, "home": home}
+    for layer in layers:
+        for rec in (layer.get("players") or {}).values():
+            for game in rec.get("games") or []:
+                pid = game.get("player_id") or rec.get("player_id")
+                opp = abbrev_to_name.get(game.get("opponent") or "")
+                home = {"H": True, "R": False}.get(game.get("home_road"))
+                if pid and game.get("game_id") is not None \
+                        and opp and home is not None:
+                    index[(pid, str(game["game_id"]))] = {
+                        "opponent": opp, "home": home}
     return index, abbrev_to_name
 
 
@@ -219,8 +224,8 @@ def new_counts() -> dict:
 
 
 def backfill(data_root: Path, league: str, dry_run: bool) -> dict:
-    store_path = data_root / "props" / f"game_logs_{league}.json"
-    store = GameLogStore.load(store_path)
+    props_dir = data_root / "props"
+    store = GameLogStore.load_split(props_dir, league)
     counts = new_counts()
     if league in ESPN_LEAGUES:
         sport, seasons = ESPN_LEAGUES[league]
@@ -255,7 +260,7 @@ def backfill(data_root: Path, league: str, dry_run: bool) -> dict:
     else:  # pragma: no cover — argparse constrains the choices
         raise ValueError(league)
     if not dry_run:
-        store.save(store_path)
+        store.save_split(props_dir)
     return {"league": league, "dry_run": dry_run, **counts}
 
 

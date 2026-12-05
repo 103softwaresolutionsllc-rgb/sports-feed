@@ -8,7 +8,7 @@ grounded in the MLB Stats API game logs. These tests pin:
     day once both routes to an MLB props store existed and agreed
     (materialized collected layer + direct props feed);
   * every non-derived market key against the REAL collected layer
-    (collected/game_logs_MLB.json) — keys must exist in actual records,
+    (collected/game_logs_MLB_<season>.json) — keys must exist in actual records,
     sampled across batting and pitching, never against invented data;
   * the hits_runs_rbi derivation, computed by the harvest's own
     _add_derived on a real record's components;
@@ -32,11 +32,16 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import player_props_taxonomy as taxonomy
 import player_props_validation as val
 from player_props_harvest import _add_derived
+from player_game_logs import discover_game_log_seasons, game_log_path
 from player_registry import PlayerRegistry
 
-COLLECTED_MLB = (Path.home() / "workspace" / "sports-feed-data-wt" /
-                 "data" / "intelligence" / "collected" /
-                 "game_logs_MLB.json")
+_COLLECTED_DIR = (Path.home() / "workspace" / "sports-feed-data-wt" /
+                  "data" / "intelligence" / "collected")
+_collected_seasons = discover_game_log_seasons(_COLLECTED_DIR, "MLB")
+COLLECTED_MLB = (game_log_path(_COLLECTED_DIR, "MLB",
+                               _collected_seasons[-1])
+                 if _collected_seasons
+                 else _COLLECTED_DIR / "game_logs_MLB.json")
 
 BATTING_KEYS = ("hits", "total_bases", "runs", "rbi", "home_runs",
                 "stolen_bases", "walks", "strikeouts")

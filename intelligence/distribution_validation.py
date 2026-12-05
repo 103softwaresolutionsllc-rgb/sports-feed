@@ -38,7 +38,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from player_game_logs import GameLogStore  # noqa: E402
+from player_game_logs import GameLogStore, game_log_path  # noqa: E402
 from player_props_taxonomy import markets_for_league  # noqa: E402
 
 WINDOW = 10
@@ -126,8 +126,13 @@ def main(argv=None) -> int:
     args = ap.parse_args(argv)
 
     data_root = Path(args.data_root)
-    store = GameLogStore.load(data_root / "props"
-                              / f"game_logs_{args.league}.json")
+    # The evaluation filters to --season anyway; load just that
+    # season's file of the split store (falling back to the merged
+    # store when the season has no file of its own).
+    season_path = game_log_path(data_root / "props", args.league,
+                                args.season)
+    store = GameLogStore.load(season_path) if season_path.exists() \
+        else GameLogStore.load_split(data_root / "props", args.league)
     markets = [m for m in markets_for_league(args.league)
                if m.get("active") and m["statistic_type"] in
                ("integer", "number")]

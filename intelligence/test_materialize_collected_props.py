@@ -2,7 +2,7 @@
 store (Nov 21, 2026).
 
 The materializer is exercised against the REAL collected layer
-(collected/game_logs_MLB.json, the Gap-Filler Phase 2 output) copied
+(collected/game_logs_MLB_2026.json, the Gap-Filler Phase 2 output) copied
 into a temp data root — count conservation, schema shape, provenance
 honesty, and derivation are all checked against actual records,
 never invented data. Skipped when the collected layer is absent
@@ -19,7 +19,7 @@ import materialize_collected_props as mat
 
 COLLECTED_MLB = (Path.home() / "workspace" / "sports-feed-data-wt" /
                  "data" / "intelligence" / "collected" /
-                 "game_logs_MLB.json")
+                 "game_logs_MLB_2026.json")
 
 
 @unittest.skipUnless(COLLECTED_MLB.exists(),
@@ -32,10 +32,10 @@ class MaterializeRealLayerTests(unittest.TestCase):
         root = Path(cls.tmp.name)
         (root / "collected").mkdir(parents=True)
         shutil.copy(COLLECTED_MLB, root / "collected" /
-                    "game_logs_MLB.json")
+                    "game_logs_MLB_2026.json")
         cls.report = mat.materialize(root, league="MLB")
         cls.store = json.loads(
-            (root / "props" / "game_logs_MLB.json").read_text())
+            (root / "props" / "game_logs_MLB_2026.json").read_text())
 
     @classmethod
     def tearDownClass(cls):

@@ -1,6 +1,7 @@
 """materialize_collected_props.py — Route 1 to a league props store:
 materialize a Gap-Filler COLLECTED layer into the props game-log
-store the line-maker reads (props/game_logs_<LEAGUE>.json).
+store the line-maker reads (props/game_logs_<LEAGUE>_<season>.json —
+the split-by-season layout, Dec 5, 2026; see player_game_logs).
 
 Why this exists, stated plainly: the collected layer is answers-only
 by design (Gap-Filler spec, decision D4 — collected data serves Sage's
@@ -71,8 +72,10 @@ player_game_logs.GameLogStore and the NBA/NFL stores):
 CLI:
   python3 materialize_collected_props.py --data-root <path>
       [--league MLB]
-Reads <data-root>/collected/game_logs_<LEAGUE>.json, writes
-<data-root>/props/game_logs_<LEAGUE>.json, prints a run report.
+Reads <data-root>/collected/game_logs_<LEAGUE>_<season>.json (every
+season file present — in practice the collector publishes the
+current season only), writes the props store's per-season files
+under <data-root>/props/, prints a run report.
 """
 
 from __future__ import annotations
@@ -84,10 +87,12 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 try:
-    from player_game_logs import GameLogStore
+    from player_game_logs import (
+        GameLogStore, discover_game_log_seasons, game_log_path)
     from player_props_harvest import _add_derived
 except ImportError:  # package-style import (sports-feed repo layout)
-    from intelligence.player_game_logs import GameLogStore  # type: ignore
+    from intelligence.player_game_logs import (  # type: ignore
+        GameLogStore, discover_game_log_seasons, game_log_path)
     from intelligence.player_props_harvest import _add_derived  # type: ignore
 
 # League -> config. Fields:
@@ -195,18 +200,36 @@ def materialize(data_root: Path, league: str = "MLB",
     """Materialize one league's collected layer into its props
     store. Returns the run report (see module docstring)."""
     cfg = LEAGUES[league]
-    collected_path = data_root / "collected" / f"game_logs_{league}.json"
-    if not collected_path.exists():
+    collected_dir = data_root / "collected"
+    layer_seasons = discover_game_log_seasons(collected_dir, league)
+    if not layer_seasons:
         return {"status": "failed", "reason_class": "missing_layer",
-                "detail": f"no collected layer at {collected_path}"}
-    doc = json.loads(collected_path.read_text())
-    if doc.get("league") != league or not doc.get("collected"):
-        return {"status": "failed", "reason_class": "not_collected",
-                "detail": "input document is not this league's "
-                          "collected layer"}
+                "detail": f"no collected layer files at "
+                          f"{collected_dir}/game_logs_{league}_"
+                          f"<season>.json"}
+    layer_docs = []
+    for season in layer_seasons:
+        layer_doc = json.loads(
+            game_log_path(collected_dir, league, season).read_text())
+        if layer_doc.get("league") != league \
+                or not layer_doc.get("collected"):
+            return {"status": "failed",
+                    "reason_class": "not_collected",
+                    "detail": "input document is not this league's "
+                              "collected layer"}
+        layer_docs.append(layer_doc)
+    # The freshest layer document stands in for "the layer" wherever
+    # a single document's metadata is needed (generated_at, season);
+    # the games of every season file are materialized.
+    doc = max(layer_docs,
+              key=lambda d: str(d.get("generated_at") or ""))
+    players_in: dict[str, dict] = {}
+    for layer_doc in layer_docs:
+        for pid, rec in (layer_doc.get("players") or {}).items():
+            slot = players_in.setdefault(pid, {"games": []})
+            slot["games"].extend(rec.get("games") or [])
 
     run_at = now or datetime.now(timezone.utc)
-    players_in = doc.get("players") or {}
     problems: list[dict] = []
     fetched_ats: list[str] = []
     games_in = 0
@@ -236,12 +259,10 @@ def materialize(data_root: Path, league: str = "MLB",
                     abbrev_to_name[ab] = nm
 
     # Append semantics: an existing store is the durable multi-season
-    # record and is loaded, never rebuilt from the layer snapshot.
-    out_path = data_root / "props" / f"game_logs_{league}.json"
-    if out_path.exists():
-        store = GameLogStore.load(out_path)
-    else:
-        store = GameLogStore.empty(league)
+    # record and is loaded (all of its season files, merged), never
+    # rebuilt from the layer snapshot.
+    props_dir = data_root / "props"
+    store = GameLogStore.load_split_or_empty(props_dir, league)
 
     for player_id, rec in players_in.items():
         # Every collected player is carried, including zero-game
@@ -393,7 +414,9 @@ def materialize(data_root: Path, league: str = "MLB",
     store.document["provenance"] = {
         "origin": "materialized_from_collected_layer",
         "source_name": cfg["source_name"],
-        "collected_layer": f"collected/game_logs_{league}.json",
+        "collected_layer": ", ".join(
+            f"collected/game_logs_{league}_{season}.json"
+            for season in layer_seasons),
         "collected_generated_at": doc.get("generated_at"),
         "collected_fetched_at_min": min(fetched_ats) if fetched_ats
         else None,
@@ -430,8 +453,8 @@ def materialize(data_root: Path, league: str = "MLB",
                 "collected layer generated_at is unparseable: "
                 f"{layer_generated_at!r}")
 
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    store.save(out_path)
+    props_dir.mkdir(parents=True, exist_ok=True)
+    out_files = store.save_split(props_dir)
     return {
         "status": "ok",
         "league": league,
@@ -454,7 +477,7 @@ def materialize(data_root: Path, league: str = "MLB",
         and games_in == games_out + len(problems),
         "unmapped_records": len(problems),
         "problems": problems[:50],
-        "out": str(out_path),
+        "out": [str(p) for p in out_files],
     }
 
 

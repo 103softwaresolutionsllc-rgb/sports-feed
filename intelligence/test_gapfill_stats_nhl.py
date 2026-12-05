@@ -179,7 +179,7 @@ class RunTests(unittest.TestCase):
         self.assertFalse(result["partial"])
 
         doc = json.loads(
-            (self.root / "collected" / "game_logs_NHL.json")
+            (self.root / "collected" / "game_logs_NHL_20262027.json")
             .read_text())
         self.assertEqual(doc["kind"], "collected-game-logs")
         self.assertTrue(doc["collected"])
@@ -210,7 +210,7 @@ class RunTests(unittest.TestCase):
                         fetch=_edm_fetch(), now=NOW)
         self.assertEqual(result["status"], "ok")
         doc = json.loads(
-            (self.root / "collected" / "game_logs_NHL.json")
+            (self.root / "collected" / "game_logs_NHL_20262027.json")
             .read_text())
         required = {"origin", "source_name", "source_url",
                     "fetched_at", "collector", "classification",
@@ -288,13 +288,13 @@ class RunTests(unittest.TestCase):
         self.assertEqual(staging["staged"][0]["player_name"],
                          "Connor McDavid")
         doc = json.loads(
-            (self.root / "collected" / "game_logs_NHL.json")
+            (self.root / "collected" / "game_logs_NHL_20262027.json")
             .read_text())
         names = {p["full_name"] for p in doc["players"].values()}
         self.assertNotIn("Connor McDavid", names)
 
     def test_total_failure_leaves_previous_layer_untouched(self):
-        layer = self.root / "collected" / "game_logs_NHL.json"
+        layer = self.root / "collected" / "game_logs_NHL_20262027.json"
         layer.parent.mkdir(parents=True)
         layer.write_text('{"sentinel": true}')
 

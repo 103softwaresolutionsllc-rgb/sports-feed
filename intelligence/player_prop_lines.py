@@ -72,13 +72,14 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 try:
-    from player_game_logs import GameLogStore
+    from player_game_logs import GameLogStore, discover_game_log_seasons
     from player_props_projection import (
         MIN_GAMES, WINDOWS, distribution_median, distribution_p_over,
         fit_distribution, normal_cdf)
     from player_props_taxonomy import MARKETS
 except ImportError:  # package-style import (sports-feed repo layout)
-    from intelligence.player_game_logs import GameLogStore  # type: ignore
+    from intelligence.player_game_logs import (  # type: ignore
+        GameLogStore, discover_game_log_seasons)
     from intelligence.player_props_projection import (  # type: ignore
         MIN_GAMES, WINDOWS, distribution_median, distribution_p_over,
         fit_distribution, normal_cdf)
@@ -399,11 +400,15 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     data_root = Path(args.data_root)
-    log_path = data_root / "props" / f"game_logs_{args.league}.json"
-    if not log_path.exists():
-        print(json.dumps({"status": "no_log_store", "path": str(log_path)}))
+    props_dir = data_root / "props"
+    if not discover_game_log_seasons(props_dir, args.league):
+        print(json.dumps({"status": "no_log_store",
+                          "path": str(props_dir
+                                      / f"game_logs_{args.league}"
+                                        "_<season>.json")}))
         return 0
-    raw = json.loads(log_path.read_text())
+    store = GameLogStore.load_split(props_dir, args.league)
+    raw = store.document
     coverage = raw.get("coverage") or {}
     data_as_of = coverage.get("as_of")
     source = coverage.get("source")
@@ -411,8 +416,6 @@ def main(argv: list[str] | None = None) -> int:
         dates = [g.get("date") for p in (raw.get("players") or {}).values()
                  for g in p.get("games", []) if g.get("date")]
         data_as_of = max(dates) if dates else None
-
-    store = GameLogStore.load(log_path)
     doc = build_lines(args.league, store, window=args.window,
                       data_as_of=data_as_of, source=source)
     out_path = data_root / "props" / f"model_lines_{args.league}.json"

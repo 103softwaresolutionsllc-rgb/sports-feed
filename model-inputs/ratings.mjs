@@ -142,15 +142,18 @@
  * USAGE
  *   node model-inputs/ratings.mjs [--logs <path>] [--out <path>]
  *                                 [--season <YYYY-YYYY>]
- *   Defaults: logs = data worktree game_logs_NBA.json, out = data worktree
- *   data/intelligence/model/ratings_NBA.json, season = "2026-2027".
+ *   Defaults: logs = the data worktree props directory, out = data
+ *   worktree data/intelligence/model/ratings_NBA.json, season =
+ *   "2026-2027". --logs may name a single game-log file or the props
+ *   directory; a directory resolves to that season's file of the
+ *   split-by-season store (game_logs_NBA_<season>.json, Dec 5, 2026).
  *
  * This script writes ONLY the --out artifact. It does not modify the model
  * in model/ and is not wired into the board: see ratings-notes.md.
  */
 
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { dirname } from 'node:path';
+import { mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 
 // ---------------------------------------------------------------- constants
 const FTA_COEF = 0.44;
@@ -161,7 +164,7 @@ const ENGINE_HOME_EDGE_PTS = 2.8;
 const ROUND = 3;
 
 const DEFAULT_LOGS =
-  '/home/hatch/workspace/sports-feed-data-wt/data/intelligence/props/game_logs_NBA.json';
+  '/home/hatch/workspace/sports-feed-data-wt/data/intelligence/props';
 const DEFAULT_OUT =
   '/home/hatch/workspace/sports-feed-data-wt/data/intelligence/model/ratings_NBA.json';
 const DEFAULT_SEASON = '2026-2027';
@@ -312,7 +315,10 @@ function fit(games, teamNames) {
 // -------------------------------------------------------------------- main
 function main() {
   const args = parseArgs(process.argv.slice(2));
-  const logsDoc = JSON.parse(readFileSync(args.logs, 'utf8'));
+  const logsPath = statSync(args.logs).isDirectory()
+    ? join(args.logs, `game_logs_NBA_${args.season}.json`)
+    : args.logs;
+  const logsDoc = JSON.parse(readFileSync(logsPath, 'utf8'));
   const { games, dropped, distinctGameIds } = reconstruct(logsDoc, args.season);
 
   if (!games.length) {

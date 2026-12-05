@@ -26,6 +26,13 @@
  *   - Brier is math.mjs summarizeGroup's mean of brierContribution
  *     over probability-carrying records: win (p-1)^2, loss (p-0)^2,
  *     push (p-0.5)^2.
+ *   - favoriteHitRateCI95 is the 95% confidence interval around
+ *     favoriteHitRate — normal approximation p ± 1.96·sqrt(p(1-p)/n)
+ *     over the decisive games, clamped to [0, 1] — emitted with the
+ *     n it rests on. Pure reporting: it states how much settled
+ *     evidence backs the rate and never feeds grading. A league
+ *     with no decisive games gets null bounds, like the rate
+ *     itself — never zeros, which would fake precision.
  *   - Records with modelProb: null are counted in
  *     probMissingExcluded and excluded from every rate — never
  *     backfilled, never estimated. (The current run.mjs only writes
@@ -92,6 +99,20 @@ export function favoriteRecord(records) {
   return { favoriteWins, favoriteLosses };
 }
 
+/**
+ * 95% confidence interval for a favorite hit rate, from its win/loss
+ * counts: p ± 1.96·sqrt(p(1-p)/n), clamped to [0, 1]. Reporting
+ * only. n = 0 (no decisive games) yields null bounds, matching the
+ * rate's own null — never zeros.
+ */
+export function favoriteHitRateCI95(wins, losses) {
+  const n = wins + losses;
+  if (!n) return { n: 0, low: null, high: null };
+  const p = wins / n;
+  const margin = 1.96 * Math.sqrt((p * (1 - p)) / n);
+  return { n, low: Math.max(0, p - margin), high: Math.min(1, p + margin) };
+}
+
 function windowOf(records) {
   let first = null;
   let last = null;
@@ -122,6 +143,7 @@ function rowFor(records) {
     favoriteWins,
     favoriteLosses,
     favoriteHitRate: decisive ? favoriteWins / decisive : null,
+    favoriteHitRateCI95: favoriteHitRateCI95(favoriteWins, favoriteLosses),
     meanBrier: summary.brier,
     probMissingExcluded: summary.probMissing,
     ...windowOf(graded),

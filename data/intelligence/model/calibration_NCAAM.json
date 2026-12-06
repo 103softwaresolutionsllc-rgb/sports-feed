@@ -1,0 +1,20 @@
+{
+  "league": "NCAAM",
+  "season": "2026-2027",
+  "source": "ESPN scoreboard game logs (collect-game-logs.mjs)",
+  "fitted_at": "2026-12-06T17:51:04.912Z",
+  "games": 1604,
+  "teams": 370,
+  "window": {
+    "from": "2026-11-02T08:00Z",
+    "to": "2026-12-06T04:30Z"
+  },
+  "raw_margin_sd": 18.21,
+  "method": "Iterative least-squares (simple rating system) on final margins; sigma = SD of residuals around the ratings fit; homeEdge fit jointly, neutral-site games excluded from the home term.",
+  "calibration": {
+    "sigma": 9.89,
+    "homeEdge": 2.49,
+    "expectedCombinedScore": 149.76
+  },
+  "reason": null
+}

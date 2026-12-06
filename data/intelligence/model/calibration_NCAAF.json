@@ -1,0 +1,20 @@
+{
+  "league": "NCAAF",
+  "season": "2026",
+  "source": "ESPN scoreboard game logs (collect-game-logs.mjs)",
+  "fitted_at": "2026-12-06T17:51:05.032Z",
+  "games": 357,
+  "teams": 104,
+  "window": {
+    "from": "2026-08-29T16:00Z",
+    "to": "2026-12-06T01:00Z"
+  },
+  "raw_margin_sd": 19.84,
+  "method": "Iterative least-squares (simple rating system) on final margins; sigma = SD of residuals around the ratings fit; homeEdge fit jointly, neutral-site games excluded from the home term.",
+  "calibration": {
+    "sigma": 11.67,
+    "homeEdge": 3.72,
+    "expectedCombinedScore": 51.34
+  },
+  "reason": null
+}

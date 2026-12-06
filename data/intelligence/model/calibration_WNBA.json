@@ -1,0 +1,20 @@
+{
+  "league": "WNBA",
+  "season": "2026",
+  "source": "ESPN scoreboard game logs (collect-game-logs.mjs)",
+  "fitted_at": "2026-12-06T17:51:05.038Z",
+  "games": 347,
+  "teams": 15,
+  "window": {
+    "from": "2026-05-08T23:30Z",
+    "to": "2026-10-10T01:30Z"
+  },
+  "raw_margin_sd": 14.51,
+  "method": "Iterative least-squares (simple rating system) on final margins; sigma = SD of residuals around the ratings fit; homeEdge fit jointly, neutral-site games excluded from the home term.",
+  "calibration": {
+    "sigma": 12.19,
+    "homeEdge": 1.93,
+    "expectedCombinedScore": 174.03
+  },
+  "reason": null
+}

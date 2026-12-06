@@ -1,0 +1,50 @@
+{
+  "league": "NCAAWSOC",
+  "season": "2026",
+  "source": "ESPN scoreboard game logs (collect-game-logs.mjs)",
+  "fitted_at": "2026-12-06T18:17:43.598Z",
+  "games": 3205,
+  "teams": 414,
+  "window": {
+    "from": "2026-08-15T16:00Z",
+    "to": "2026-12-06T00:00Z"
+  },
+  "method": "Chronological backtest: ratio strengths + league average + home advantage fit on the first 70% of games by date; three-way metrics on the held-out 30%. Baseline: league-average Poisson (all strengths 1, same fitted average and home advantage). Gate: model log loss AND Brier both below baseline.",
+  "calibration": {
+    "type": "goals",
+    "avgGoalsPerTeamGame": 1.4137,
+    "homeAdvantage": 1.1124,
+    "rho": 0.04,
+    "variant": "dixon-coles",
+    "maxGoals": 10
+  },
+  "validation": {
+    "method": "Chronological backtest: ratio strengths + league average + home advantage fit on the first 70% of games by date; three-way metrics on the held-out 30%. Baseline: league-average Poisson (all strengths 1, same fitted average and home advantage). Gate: model log loss AND Brier both below baseline.",
+    "trainGames": 2243,
+    "testGames": 962,
+    "teams": 411,
+    "fittedRho": 0.04,
+    "unknownTeamTestGames": 3,
+    "plain": {
+      "games": 962,
+      "accuracy": 0.5146,
+      "logLoss": 1.0067,
+      "brier": 0.5931
+    },
+    "dixonColes": {
+      "games": 962,
+      "accuracy": 0.5135,
+      "logLoss": 1.0046,
+      "brier": 0.5924
+    },
+    "baseline": {
+      "games": 962,
+      "accuracy": 0.4709,
+      "logLoss": 1.0536,
+      "brier": 0.6374
+    },
+    "winner": "dixon-coles"
+  },
+  "verdict": "validated",
+  "reason": null
+}

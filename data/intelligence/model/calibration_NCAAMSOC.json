@@ -1,0 +1,43 @@
+{
+  "league": "NCAAMSOC",
+  "season": "2026",
+  "source": "ESPN scoreboard game logs (collect-game-logs.mjs)",
+  "fitted_at": "2026-12-06T18:16:35.356Z",
+  "games": 1932,
+  "teams": 269,
+  "window": {
+    "from": "2026-08-20T16:00Z",
+    "to": "2026-12-06T01:00Z"
+  },
+  "method": "Chronological backtest: ratio strengths + league average + home advantage fit on the first 70% of games by date; three-way metrics on the held-out 30%. Baseline: league-average Poisson (all strengths 1, same fitted average and home advantage). Gate: model log loss AND Brier both below baseline.",
+  "calibration": null,
+  "validation": {
+    "method": "Chronological backtest: ratio strengths + league average + home advantage fit on the first 70% of games by date; three-way metrics on the held-out 30%. Baseline: league-average Poisson (all strengths 1, same fitted average and home advantage). Gate: model log loss AND Brier both below baseline.",
+    "trainGames": 1352,
+    "testGames": 580,
+    "teams": 261,
+    "fittedRho": -0.12,
+    "unknownTeamTestGames": 8,
+    "plain": {
+      "games": 580,
+      "accuracy": 0.4793,
+      "logLoss": 1.0752,
+      "brier": 0.6396
+    },
+    "dixonColes": {
+      "games": 580,
+      "accuracy": 0.4724,
+      "logLoss": 1.0867,
+      "brier": 0.6436
+    },
+    "baseline": {
+      "games": 580,
+      "accuracy": 0.4828,
+      "logLoss": 1.0476,
+      "brier": 0.6341
+    },
+    "winner": "poisson"
+  },
+  "verdict": "failed",
+  "reason": "held-out log loss 1.0752 / Brier 0.6396 did not both beat the league-average baseline (1.0476 / 0.6341)"
+}

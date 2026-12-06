@@ -1,0 +1,50 @@
+{
+  "league": "MLS",
+  "season": "2026",
+  "source": "ESPN scoreboard game logs (collect-game-logs.mjs)",
+  "fitted_at": "2026-12-06T18:12:07.751Z",
+  "games": 533,
+  "teams": 32,
+  "window": {
+    "from": "2026-02-21T19:30Z",
+    "to": "2026-12-06T00:30Z"
+  },
+  "method": "Chronological backtest: ratio strengths + league average + home advantage fit on the first 70% of games by date; three-way metrics on the held-out 30%. Baseline: league-average Poisson (all strengths 1, same fitted average and home advantage). Gate: model log loss AND Brier both below baseline.",
+  "calibration": {
+    "type": "goals",
+    "avgGoalsPerTeamGame": 1.6173,
+    "homeAdvantage": 1.1305,
+    "rho": 0,
+    "variant": "poisson",
+    "maxGoals": 10
+  },
+  "validation": {
+    "method": "Chronological backtest: ratio strengths + league average + home advantage fit on the first 70% of games by date; three-way metrics on the held-out 30%. Baseline: league-average Poisson (all strengths 1, same fitted average and home advantage). Gate: model log loss AND Brier both below baseline.",
+    "trainGames": 373,
+    "testGames": 160,
+    "teams": 32,
+    "fittedRho": -0.16,
+    "unknownTeamTestGames": 0,
+    "plain": {
+      "games": 160,
+      "accuracy": 0.4688,
+      "logLoss": 1.0389,
+      "brier": 0.625
+    },
+    "dixonColes": {
+      "games": 160,
+      "accuracy": 0.4688,
+      "logLoss": 1.04,
+      "brier": 0.6245
+    },
+    "baseline": {
+      "games": 160,
+      "accuracy": 0.4813,
+      "logLoss": 1.0572,
+      "brier": 0.6384
+    },
+    "winner": "poisson"
+  },
+  "verdict": "validated",
+  "reason": null
+}

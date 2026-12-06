@@ -33,8 +33,26 @@ then this port was re-cut from the new originals under the same rule:
 | `utils/predictFlowEngine.js` | `src/utils/predictFlowEngine.js` |
 | `utils/monteCarloSim.js` | `src/utils/monteCarloSim.js` (byte-identical) |
 | `utils/modelVersion.js` | `src/utils/modelVersion.js` (added 1.2.14: MODEL_VERSION / INPUT_SCHEMA_VERSION) |
+| `utils/leagueRegistry.js` | `src/utils/leagueRegistry.js` (added in the Wave 2/3 re-cut below) |
+| `utils/goalsModel.js` | `src/utils/goalsModel.js` (added in the Wave 3 re-cut below) |
 | `services/board/boardEngineInputs.js` | `src/services/board/boardEngineInputs.js` |
 | `services/board/boardModel.js` | `src/services/board/boardModel.js` |
+
+Re-cut for League Expansion Waves 2–3 from the app branch
+`feat/league-expansion-wave3` on 2026-12-06, under the same rule:
+Wave 2 made the board model league-aware in the app (per-league
+clocks, the registry gate) and Wave 3 added the soccer goals model
+(`buildGameModel` now routes goals leagues to a three-way Poisson
+read), but the port was not re-cut at Wave 2 — it had drifted to a
+pre-Wave-2 boardModel, and the equivalence harness could no longer
+even load the app originals (boardModel imports the registry,
+which the harness never copied; verified failing against the
+Wave 2 tip). This re-cut restores parity: all eight files above
+are the current app originals with only the specifier rewrite, and
+the harness copies the two new modules too. The Gaussian path's
+outputs on the recorded fixture are unchanged (the equivalence
+test proves it); what the re-cut adds server-side is the same
+league gating and goals-model reads the app produces.
 
 The ONLY changes from the originals are mechanical: relative import
 specifiers gain the `.js` extension Node ESM requires (the app's Metro

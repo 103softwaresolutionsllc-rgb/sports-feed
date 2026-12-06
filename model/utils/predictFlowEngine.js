@@ -109,6 +109,84 @@ export const SPORT_CLOCK = {
     sigma: 4.5,
     jumpDefaults: { period: 1, minLeft: 4, secLeft: 30 },
   },
+  // -------------------------------------------------------------------
+  // League clocks (League Expansion Wave 2, 2026-12-06). The
+  // calibration constants (sigma / homeEdge / expectedCombinedScore)
+  // are DERIVED per league from real game logs — never borrowed from
+  // the parent sport: an SRS fit (iterative least squares on final
+  // margins) over ESPN scoreboard logs, fit only on games between
+  // teams with 5+ logged games. The fit artifacts live on the feed's
+  // data branch (data/intelligence/model/calibration_<LEAGUE>.json)
+  // and the method in the feed repo's gameLogModel.mjs. Structure
+  // (gameMin / periods) is the league's real format; scoreEvents
+  // mirror the parent sport's scoring shape.
+  // -------------------------------------------------------------------
+  NCAAM: {
+    // NCAA men's basketball: two 20-minute halves, 40-minute games.
+    gameMin: 40,
+    periodMin: 20,
+    periods: 2,
+    periodLabel: 'H',
+    scoreEvents: [
+      { pts: 2, weight: 0.72 },
+      { pts: 3, weight: 0.28 },
+    ],
+    // Fit 2026-12-06: 1,604 games, 370 teams (2026-27 through Dec 6).
+    expectedCombinedScore: 149.76,
+    homeEdge: 2.49,
+    sigma: 9.89,
+    jumpDefaults: { period: 1, minLeft: 19, secLeft: 30 },
+  },
+  NCAAW: {
+    // NCAA women's basketball: four 10-minute quarters.
+    gameMin: 40,
+    periodMin: 10,
+    periods: 4,
+    periodLabel: 'Q',
+    scoreEvents: [
+      { pts: 2, weight: 0.72 },
+      { pts: 3, weight: 0.28 },
+    ],
+    // Fit 2026-12-06: 1,542 games, 363 teams (2026-27 through Dec 6).
+    expectedCombinedScore: 131.3,
+    homeEdge: 3.22,
+    sigma: 10.16,
+    jumpDefaults: { period: 1, minLeft: 9, secLeft: 30 },
+  },
+  WNBA: {
+    // WNBA: four 10-minute quarters.
+    gameMin: 40,
+    periodMin: 10,
+    periods: 4,
+    periodLabel: 'Q',
+    scoreEvents: [
+      { pts: 2, weight: 0.72 },
+      { pts: 3, weight: 0.28 },
+    ],
+    // Fit 2026-12-06: 347 games, 15 teams (full 2026 season).
+    expectedCombinedScore: 174.03,
+    homeEdge: 1.93,
+    sigma: 12.19,
+    jumpDefaults: { period: 1, minLeft: 9, secLeft: 30 },
+  },
+  NCAAF: {
+    // NCAA football (FBS): four 15-minute quarters, like the NFL's
+    // structure — with the college game's own calibration.
+    gameMin: 60,
+    periodMin: 15,
+    periods: 4,
+    periodLabel: 'Q',
+    scoreEvents: [
+      { pts: 3, weight: 0.45 },
+      { pts: 6, weight: 0.2 },
+      { pts: 7, weight: 0.35 },
+    ],
+    // Fit 2026-12-06: 357 games, 104 teams (2026 season).
+    expectedCombinedScore: 51.34,
+    homeEdge: 3.72,
+    sigma: 11.67,
+    jumpDefaults: { period: 1, minLeft: 14, secLeft: 30 },
+  },
 };
 
 export function getSportClock(sport) {

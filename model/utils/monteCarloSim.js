@@ -136,6 +136,7 @@ export function simulateGameMonteCarlo({
   const sortedMargins = [...margins].sort((a, b) => a - b);
   const sortedHome = [...homeFinals].sort((a, b) => a - b);
   const sortedAway = [...awayFinals].sort((a, b) => a - b);
+  const sortedTotals = homeFinals.map((h, i) => h + awayFinals[i]).sort((a, b) => a - b);
 
   // Final-margin distribution buckets for the chart (13 buckets across the range).
   const lo = percentile(sortedMargins, 0.005);
@@ -159,6 +160,9 @@ export function simulateGameMonteCarlo({
     coverPct: line != null && Number.isFinite(line) ? (covers / n) * 100 : null,
     overPct: oU != null && Number.isFinite(oU) ? (overs / n) * 100 : null,
     medianMargin: percentile(sortedMargins, 0.5),
+    medianHome: percentile(sortedHome, 0.5),
+    medianAway: percentile(sortedAway, 0.5),
+    medianTotal: percentile(sortedTotals, 0.5),
     marginP10: percentile(sortedMargins, 0.1),
     marginP90: percentile(sortedMargins, 0.9),
     homeRange: [percentile(sortedHome, 0.1), percentile(sortedHome, 0.9)],

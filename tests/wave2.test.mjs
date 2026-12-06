@@ -61,7 +61,11 @@ test('scoreboardUrl: D1 basketball carries groups=50, FBS carries groups=80, WNB
   assert.match(scoreboardUrl('NCAAW', '20261205'), /womens-college-basketball\/scoreboard\?dates=20261205&groups=50/);
   assert.match(scoreboardUrl('NCAAF', '20261128'), /college-football\/scoreboard\?dates=20261128&groups=80/);
   assert.doesNotMatch(scoreboardUrl('WNBA', '20260715'), /groups=/);
-  assert.throws(() => scoreboardUrl('NWSL', '20261205'));
+  // Wave 3 update (2026-12-06, dated disclosure): this pin originally
+  // asserted scoreboardUrl('NWSL', …) throws — NWSL was not a
+  // game-log league in Wave 2. Wave 3 enrolls NWSL (and the other
+  // soccer leagues) as goals-model leagues; the unknown-league throw
+  // is now pinned in tests/wave3.test.mjs against 'EPL'.
 });
 
 test('gamesFromScoreboard: completed games only, scores as numbers, neutral flag kept', () => {
@@ -329,7 +333,17 @@ test('boardEntryToSlateItem: MLS (Soccer) and carried NCAAM entries rebuild thei
 // ---------------------------------------------------------------------
 
 test('AGGREGATES_LEAGUE_MAP: the four calibrated leagues; MLS absent by design', () => {
-  assert.deepEqual(AGGREGATES_LEAGUE_MAP, { NCAAM: 'ncaam', NCAAW: 'ncaaw', NCAAF: 'ncaaf', WNBA: 'wnba' });
+  // Wave 3 update (2026-12-06, dated disclosure): Wave 3 enrolls the
+  // soccer leagues in the map — MLS publishes its GOALS-model inputs
+  // (not margin-model inputs; the Wave 2 absence was about the
+  // margin model) and the bring-your-own-line leagues publish under
+  // their registry ids. The full map is pinned in wave3.test.mjs;
+  // this pin keeps the Wave 2 four intact within it.
+  assert.equal(AGGREGATES_LEAGUE_MAP.NCAAM, 'ncaam');
+  assert.equal(AGGREGATES_LEAGUE_MAP.NCAAW, 'ncaaw');
+  assert.equal(AGGREGATES_LEAGUE_MAP.NCAAF, 'ncaaf');
+  assert.equal(AGGREGATES_LEAGUE_MAP.WNBA, 'wnba');
+  assert.equal(AGGREGATES_LEAGUE_MAP.MLS, 'mls');
 });
 
 test('collectAggregates: league documents publish keyed by league code', async () => {

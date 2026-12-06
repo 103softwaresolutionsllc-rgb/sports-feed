@@ -22,6 +22,17 @@
  *   NCAAW — basketball/womens-college-basketball, groups=50
  *   NCAAF — football/college-football, groups=80 (FBS)
  *   WNBA  — basketball/wnba (no group split)
+ *
+ * Soccer leagues (Wave 3, verified live 2026-12-06) carry
+ * model: 'goals' — their calibration is the goals model
+ * (soccerGoalsModel.mjs), never the SRS margin fit:
+ *   MLS      — soccer/usa.1
+ *   NWSL     — soccer/usa.nwsl
+ *   NCAAMSOC — soccer/usa.ncaa.m.1 (NCAA Division I men's soccer)
+ *   NCAAWSOC — soccer/usa.ncaa.w.1 (NCAA Division I women's soccer)
+ * Division I ONLY (Isaac's ruling, Dec 6, 2026): ESPN's NCAA soccer
+ * leagues are the Division I competitions; no DII/DIII path exists
+ * here by design.
  */
 
 export const ESPN_GAME_LOG_LEAGUES = {
@@ -29,6 +40,10 @@ export const ESPN_GAME_LOG_LEAGUES = {
   NCAAW: { path: 'basketball/womens-college-basketball', groups: 50, fileSport: 'ncaaw' },
   NCAAF: { path: 'football/college-football', groups: 80, fileSport: 'ncaaf' },
   WNBA: { path: 'basketball/wnba', groups: null, fileSport: 'wnba' },
+  MLS: { path: 'soccer/usa.1', groups: null, fileSport: 'mls', model: 'goals' },
+  NWSL: { path: 'soccer/usa.nwsl', groups: null, fileSport: 'nwsl', model: 'goals' },
+  NCAAMSOC: { path: 'soccer/usa.ncaa.m.1', groups: null, fileSport: 'ncaa-mens-soccer', model: 'goals' },
+  NCAAWSOC: { path: 'soccer/usa.ncaa.w.1', groups: null, fileSport: 'ncaa-womens-soccer', model: 'goals' },
 };
 
 const ESPN_BASE = 'https://site.api.espn.com/apis/site/v2/sports';

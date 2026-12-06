@@ -48,3 +48,20 @@ export const ODDS_TO_ESPN_TEAM_ALIASES = {
 export const ALIASED_LEAGUES = new Set(['NCAAM', 'NCAAW']);
 
 export default { ODDS_TO_ESPN_TEAM_ALIASES, ALIASED_LEAGUES };
+
+/**
+ * The Odds API ↔ ESPN table for MLS (Wave 3). ESPN names MLS clubs
+ * its own way in the game logs; the board names them The Odds API's
+ * way. Pairs are verified against the collected 2026 logs and the
+ * live board (see the Wave 3 delivery notes) — verification only,
+ * never a fuzzy transform, same rule as the college table.
+ */
+export const ODDS_TO_ESPN_MLS_TEAM_ALIASES = {
+  // Verified 2026-12-06 against the live board's MLS names and the
+  // collected 2026 ESPN logs: these two clubs are spelled
+  // differently by the two providers. Every other club on the live
+  // board (Charlotte FC, FC Cincinnati, FC Dallas, San Jose
+  // Earthquakes) matches ESPN exactly.
+  'Vancouver Whitecaps FC': 'Vancouver Whitecaps',
+  'St. Louis City SC': 'St. Louis CITY SC',
+};

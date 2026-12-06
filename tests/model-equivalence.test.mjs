@@ -28,6 +28,14 @@ const FILES = [
   'utils/predictFlowEngine.js',
   'utils/monteCarloSim.js',
   'utils/modelVersion.js',
+  // Wave 3 repair (2026-12-06): boardModel has imported the league
+  // registry since Wave 2 and the goals model since Wave 3 — the
+  // harness never copied either, so the originals could not load at
+  // all (the test was failing on the missing registry module before
+  // Wave 3 began; verified against the Wave 2 tip). Both modules
+  // are part of the port now and are copied with the rest.
+  'utils/leagueRegistry.js',
+  'utils/goalsModel.js',
   'services/board/boardEngineInputs.js',
   'services/board/boardModel.js',
 ];

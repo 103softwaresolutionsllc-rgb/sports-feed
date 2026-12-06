@@ -145,7 +145,9 @@ test('collect: remote source maps display sports to Engine file sports and keys 
   assert.deepEqual(errors, {});
   // Wave 2: the four league documents (AGGREGATES_LEAGUE_MAP) publish
   // alongside the display-sport documents, keyed by league code.
-  assert.deepEqual(Object.keys(aggregates).sort(), ['Baseball', 'Basketball', 'Football', 'Hockey', 'NCAAF', 'NCAAM', 'NCAAW', 'WNBA']);
+  // Wave 3: the four soccer documents join them (MLS by board code,
+  // the bring-your-own-line leagues by registry id).
+  assert.deepEqual(Object.keys(aggregates).sort(), ['Baseball', 'Basketball', 'Football', 'Hockey', 'MLS', 'NCAAF', 'NCAAM', 'NCAAW', 'WNBA', 'ncaa-mens-soccer', 'ncaa-womens-soccer', 'nwsl']);
   // Football reads american-football.json (the Engine's file sport), etc.
   assert.ok(requested.includes(`${DEFAULT_AGGREGATES_BASE_URL}/american-football.json`));
   assert.ok(requested.includes(`${DEFAULT_AGGREGATES_BASE_URL}/basketball.json`));
@@ -179,7 +181,8 @@ test('collect: a failed sport is omitted and named in errors; other sports still
   };
   const { aggregates, errors } = await collectAggregates({ env: {}, fetchFn });
   // Wave 2: league documents ride the same fake fetch and publish too.
-  assert.deepEqual(Object.keys(aggregates).sort(), ['Basketball', 'Football', 'NCAAF', 'NCAAM', 'NCAAW', 'WNBA']);
+  // Wave 3: the soccer documents ride it as well.
+  assert.deepEqual(Object.keys(aggregates).sort(), ['Basketball', 'Football', 'MLS', 'NCAAF', 'NCAAM', 'NCAAW', 'WNBA', 'ncaa-mens-soccer', 'ncaa-womens-soccer', 'nwsl']);
   assert.match(errors.Baseball, /404/);
   assert.match(errors.Hockey, /network down/);
 });

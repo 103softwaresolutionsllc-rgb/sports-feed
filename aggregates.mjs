@@ -80,14 +80,25 @@ export const AGGREGATES_SPORT_MAP = {
  * API-Sports source does not cover these leagues) in the Engine's
  * exact shape, and publish into the same `aggregates` section keyed
  * by league code; the app looks a game up by league first, then by
- * sport. MLS has NO entry here by design: its predictions are
- * goals-model-gated, so no margin-model inputs are published for it.
+ * sport.
+ *
+ * Wave 3 adds the soccer leagues. Their documents carry goals
+ * for/against per game in the same Engine fields — the goals model's
+ * strength inputs (soccerGoalsModel.mjs), NOT margin-model inputs.
+ * Keys are the app's lookup keys: the board code where a board
+ * publishes one (MLS), the registry id where none does (nwsl,
+ * ncaa-mens-soccer, ncaa-womens-soccer — those leagues have no board
+ * games; their games reach the model under their registry id).
  */
 export const AGGREGATES_LEAGUE_MAP = {
   NCAAM: 'ncaam',
   NCAAW: 'ncaaw',
   NCAAF: 'ncaaf',
   WNBA: 'wnba',
+  MLS: 'mls',
+  nwsl: 'nwsl',
+  'ncaa-mens-soccer': 'ncaa-mens-soccer',
+  'ncaa-womens-soccer': 'ncaa-womens-soccer',
 };
 
 export const AGGREGATES_BASE_URL_ENV = 'INTELLIGENCE_AGGREGATES_BASE_URL';

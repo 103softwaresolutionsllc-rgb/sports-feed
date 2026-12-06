@@ -18,6 +18,13 @@
  *     too thin to fit, the calibration file records calibration:
  *     null with the reason — the league stays predictions-disabled.
  *
+ * Soccer leagues (model: 'goals' in espnScoreboard.mjs — Wave 3)
+ * calibrate through soccerGoalsModel.mjs instead: the calibration
+ * document carries the backtest validation block verbatim and the
+ * goals parameters only when the backtest VALIDATED against the
+ * league-average baseline; a failed or untestable league records
+ * calibration: null with the verdict's reason.
+ *
  * Source: ESPN's public scoreboard JSON (no key). One request per
  * league-day; completed games only; deduped by ESPN event id (a
  * game can straddle two UTC days in the listing).
@@ -27,7 +34,8 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { ESPN_GAME_LOG_LEAGUES, gamesFromScoreboard, scoreboardUrl } from './espnScoreboard.mjs';
 import { buildAggregatesDoc, fitCalibration } from './gameLogModel.mjs';
-import { ALIASED_LEAGUES, ODDS_TO_ESPN_TEAM_ALIASES } from './teamAliases.mjs';
+import { backtestGoalsModel } from './soccerGoalsModel.mjs';
+import { ALIASED_LEAGUES, ODDS_TO_ESPN_TEAM_ALIASES, ODDS_TO_ESPN_MLS_TEAM_ALIASES } from './teamAliases.mjs';
 
 function arg(name, fallback = null) {
   const i = process.argv.indexOf(`--${name}`);
@@ -53,7 +61,7 @@ async function main() {
   const outDir = arg('out');
   const delayMs = Number(arg('delay-ms', '120'));
   if (!league || !ESPN_GAME_LOG_LEAGUES[league] || !from || !to || !season || !outDir) {
-    console.error('usage: node collect-game-logs.mjs --league NCAAM|NCAAW|NCAAF|WNBA --from YYYY-MM-DD --to YYYY-MM-DD --season <label> --out <data/intelligence dir>');
+    console.error('usage: node collect-game-logs.mjs --league NCAAM|NCAAW|NCAAF|WNBA|MLS|NWSL|NCAAMSOC|NCAAWSOC --from YYYY-MM-DD --to YYYY-MM-DD --season <label> --out <data/intelligence dir>');
     process.exit(2);
   }
   const cfg = ESPN_GAME_LOG_LEAGUES[league];
@@ -73,25 +81,55 @@ async function main() {
   }
   const games = [...byId.values()].sort((a, b) => String(a.date).localeCompare(String(b.date)));
 
+  const aliases = league === 'MLS'
+    ? ODDS_TO_ESPN_MLS_TEAM_ALIASES
+    : ALIASED_LEAGUES.has(league) ? ODDS_TO_ESPN_TEAM_ALIASES : null;
   const aggregates = buildAggregatesDoc(games, {
     fileSport: cfg.fileSport,
     seasonLabel: season,
-    aliases: ALIASED_LEAGUES.has(league) ? ODDS_TO_ESPN_TEAM_ALIASES : null,
+    aliases,
   });
-  const fit = fitCalibration(games);
-  const calibrationDoc = {
-    league,
-    season,
-    source: 'ESPN scoreboard game logs (collect-game-logs.mjs)',
-    fitted_at: new Date().toISOString(),
-    games: fit.games,
-    teams: fit.teams ?? Object.keys(aggregates.weighted_averages).length,
-    window: fit.window ?? null,
-    raw_margin_sd: fit.rawMarginSd ?? null,
-    method: fit.calibration ? fit.method : null,
-    calibration: fit.calibration,
-    reason: fit.reason ?? null,
-  };
+
+  let calibrationDoc;
+  if (cfg.model === 'goals') {
+    // Soccer (Wave 3): the goals model + its backtest gate decide.
+    // The parameters publish only on a VALIDATED verdict; the
+    // validation block is carried verbatim either way, so a failed
+    // league's record shows exactly what was tested and why it
+    // stays disabled.
+    const bt = backtestGoalsModel(games);
+    const dates = games.map((g) => g.date).filter(Boolean).sort();
+    calibrationDoc = {
+      league,
+      season,
+      source: 'ESPN scoreboard game logs (collect-game-logs.mjs)',
+      fitted_at: new Date().toISOString(),
+      games: games.length,
+      teams: aggregates.summary.teams,
+      window: dates.length ? { from: dates[0], to: dates[dates.length - 1] } : null,
+      method: bt.validation?.method ?? null,
+      calibration: bt.verdict === 'validated' ? { type: 'goals', ...bt.params } : null,
+      validation: bt.validation ?? null,
+      verdict: bt.verdict,
+      reason: bt.reason ?? null,
+    };
+  } else {
+    const fit = fitCalibration(games);
+    calibrationDoc = {
+      league,
+      season,
+      source: 'ESPN scoreboard game logs (collect-game-logs.mjs)',
+      fitted_at: new Date().toISOString(),
+      games: fit.games,
+      teams: fit.teams ?? Object.keys(aggregates.weighted_averages).length,
+      window: fit.window ?? null,
+      raw_margin_sd: fit.rawMarginSd ?? null,
+      method: fit.calibration ? fit.method : null,
+      calibration: fit.calibration,
+      reason: fit.reason ?? null,
+    };
+  }
+  const fit = calibrationDoc;
 
   const collectedDir = join(outDir, 'collected');
   const aggregatesDir = join(outDir, 'aggregates');
@@ -110,9 +148,11 @@ async function main() {
   console.log(
     `${league}: ${requests} requests, ${games.length} completed games, ` +
       `${calibrationDoc.teams} teams; calibration: ${
-        fit.calibration
-          ? `sigma ${fit.calibration.sigma}, homeEdge ${fit.calibration.homeEdge}, ECS ${fit.calibration.expectedCombinedScore}`
-          : `NONE — ${fit.reason}`
+        fit.calibration?.type === 'goals'
+          ? `goals model (${fit.calibration.variant}) — avgGoals ${fit.calibration.avgGoalsPerTeamGame}, homeAdv ${fit.calibration.homeAdvantage}, rho ${fit.calibration.rho}; backtest ${fit.verdict}`
+          : fit.calibration
+            ? `sigma ${fit.calibration.sigma}, homeEdge ${fit.calibration.homeEdge}, ECS ${fit.calibration.expectedCombinedScore}`
+            : `NONE — ${fit.reason}`
       }`
   );
   console.log(`  wrote ${logsPath}`);

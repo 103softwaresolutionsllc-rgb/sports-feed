@@ -22,10 +22,20 @@
 import {
   computePreGameModel,
   computeBetSlipMetrics,
+  computeBetEV,
+  formatMarketContext,
   getSportClock,
 } from '../../utils/predictFlowEngine.js';
 import { simulateGameMonteCarlo } from '../../utils/monteCarloSim.js';
+import {
+  scoreDistribution,
+  strengthsFromAggregate,
+  expectedGoals as goalsExpectedGoals,
+  goalsMarketProb,
+  simulateSoccerMatch,
+} from '../../utils/goalsModel.js';
 import { MODEL_VERSION, INPUT_SCHEMA_VERSION } from '../../utils/modelVersion.js';
+import { getLeague, getLeagueByBoardCode } from '../../utils/leagueRegistry.js';
 import { buildMatchupModelInputs, teamAggregateFromDoc } from './boardEngineInputs.js';
 
 /**
@@ -71,8 +81,92 @@ export function restDaysFromSchedule(games, teamName, gameStartIso) {
  *   inside `inputs`; modelVersion / inputSchemaVersion stamp the exact
  *   definition that produced this read (utils/modelVersion).
  */
+/**
+ * The goals-model read for a soccer game (Wave 3, BE-04), or null
+ * when the gate withholds it. The gate is the same honesty rule as
+ * every other league, in registry form: predictions enabled (which
+ * the registry only allows with validated goals parameters) AND a
+ * usable aggregates record for BOTH teams. The read is a three-way
+ * read — homeWinProb / drawProb / awayWinProb from the scoreline
+ * distribution — with preGame null: there is no Gaussian margin
+ * state for a goals model, and consumers branch on modelType.
+ * projectedMargin is the expected goal difference and modelTotal
+ * the expected combined goals, so the shared display math keeps its
+ * meaning; sigma is null (no margin sigma exists — never borrowed).
+ */
+export function buildGoalsGameModel(game, aggregatesDoc, league) {
+  if (!league.model.predictionEnabled || !league.model.goals) return null;
+  const params = league.model.goals;
+  const homeAgg = teamAggregateFromDoc(aggregatesDoc, game.homeTeam);
+  const awayAgg = teamAggregateFromDoc(aggregatesDoc, game.awayTeam);
+  if (!homeAgg || !awayAgg) return null; // THE GATE — no stats, no read.
+  const homeStrength = strengthsFromAggregate(homeAgg, params.avgGoalsPerTeamGame);
+  const awayStrength = strengthsFromAggregate(awayAgg, params.avgGoalsPerTeamGame);
+  if (!homeStrength || !awayStrength) return null;
+  const eg = goalsExpectedGoals({ homeStrength, awayStrength, params, neutralSite: game.neutralSite === true });
+  if (!eg) return null;
+  const dist = scoreDistribution(eg.lambdaHome, eg.lambdaAway, { rho: params.rho ?? 0 });
+  const seasonsHeld = Array.isArray(aggregatesDoc?.summary?.seasons_held)
+    ? aggregatesDoc.summary.seasons_held.filter((s) => typeof s === 'string')
+    : [];
+  return {
+    modelType: 'goals',
+    leagueId: league.id,
+    preGame: null,
+    clockSport: null,
+    threeWay: { homeWin: dist.homeWin, draw: dist.draw, awayWin: dist.awayWin },
+    homeWinProb: dist.homeWin,
+    drawProb: dist.draw,
+    awayWinProb: dist.awayWin,
+    expectedHomeGoals: eg.lambdaHome,
+    expectedAwayGoals: eg.lambdaAway,
+    projectedMargin: eg.lambdaHome - eg.lambdaAway,
+    modelSpread: -(eg.lambdaHome - eg.lambdaAway),
+    modelTotal: eg.lambdaHome + eg.lambdaAway,
+    sigma: null,
+    goals: {
+      lambdaHome: eg.lambdaHome,
+      lambdaAway: eg.lambdaAway,
+      params,
+      threeWay: { homeWin: dist.homeWin, draw: dist.draw, awayWin: dist.awayWin },
+      marginProbs: dist.marginProbs,
+      totalProbs: dist.totalProbs,
+      homeStrength,
+      awayStrength,
+      neutralSite: game.neutralSite === true,
+    },
+    seasonsHeld,
+    classification: 'Estimated',
+    inputsClassification: 'Historical',
+    inputs: {
+      team1: { name: game.homeTeam, attack: homeStrength.attack, defense: homeStrength.defense, goalsForPerGame: homeStrength.goalsForPerGame, goalsAgainstPerGame: homeStrength.goalsAgainstPerGame },
+      team2: { name: game.awayTeam, attack: awayStrength.attack, defense: awayStrength.defense, goalsForPerGame: awayStrength.goalsForPerGame, goalsAgainstPerGame: awayStrength.goalsAgainstPerGame },
+    },
+    modelVersion: MODEL_VERSION,
+    inputSchemaVersion: INPUT_SCHEMA_VERSION,
+  };
+}
+
 export function buildGameModel(game, aggregatesDoc, extras = {}) {
   if (!game || typeof game !== 'object') return null;
+  // League-aware model configuration (League Expansion BE-01 +
+  // Wave 2): the registry decides whether this league's predictions
+  // may be produced at all, and which clock prices them. A
+  // registered league with predictions disabled gets NO read here
+  // even if a document were handed in — the gate is the registry's
+  // word, not an accident of missing data. A calibrated league
+  // prices from its OWN clock (its derived sigma / home edge),
+  // never its parent sport's; an unregistered league keeps the
+  // historical behavior (its display sport's clock). The league
+  // resolves by board code first, then by registry id (the
+  // bring-your-own-line soccer leagues carry no board code — their
+  // games are keyed by registry id).
+  const league = getLeagueByBoardCode(game.league) ?? getLeague(game.league);
+  if (league && !league.model.predictionEnabled) return null;
+  if (league && league.model.type === 'goals') {
+    return buildGoalsGameModel(game, aggregatesDoc, league);
+  }
+  const clockSport = league?.model.clockSport ?? game.sport;
   const inputs = buildMatchupModelInputs({
     homeTeam: game.homeTeam,
     awayTeam: game.awayTeam,
@@ -82,9 +176,10 @@ export function buildGameModel(game, aggregatesDoc, extras = {}) {
     modelInputs: extras.modelInputs ?? null,
   });
   if (!inputs) return null; // THE GATE — no stats, no model read.
-  const preGame = computePreGameModel(inputs.team1, inputs.team2, inputs.homeAway, game.sport);
+  const preGame = computePreGameModel(inputs.team1, inputs.team2, inputs.homeAway, clockSport);
   return {
     preGame,
+    clockSport,
     projectedMargin: preGame.mu,
     sigma: preGame.sigma,
     modelSpread: -preGame.mu,
@@ -133,7 +228,33 @@ export function fairAmericanPrice(probability) {
  */
 function makeCell(game, lineSet, model, { market, side, odds, line, bookLine }) {
   let metrics = null;
-  if (model) {
+  if (model && model.modelType === 'goals') {
+    // Goals-model overlay (Wave 3): the model probability comes from
+    // the scoreline distribution (three-way / margin / total), never
+    // from the Gaussian slip metrics — there is no preGame state.
+    // EV / edge / market label use the same shared definitions as
+    // every other cell (computeBetEV, formatMarketContext).
+    const modelProb = goalsMarketProb(model.goals, {
+      marketType: market === 'ml' ? 'ml' : market,
+      selection: side,
+      lineValue: line,
+    });
+    if (modelProb != null) {
+      const payout = computeBetEV({ stake: 1, odds, winProbability: modelProb });
+      metrics = {
+        modelProb,
+        edge: payout.edge,
+        evPct: payout.evPct,
+        marketLabel: formatMarketContext({
+          betType: market === 'ml' ? 'ml' : market,
+          pickName: side === 'home' ? game.homeTeam : side === 'away' ? game.awayTeam : null,
+          spreadLine: market === 'spread' ? line : undefined,
+          totalLine: market === 'total' ? line : undefined,
+          totalSide: market === 'total' ? side : 'over',
+        }),
+      };
+    }
+  } else if (model) {
     const pickSide = side === 'home' ? 't1' : side === 'away' ? 't2' : null;
     metrics = computeBetSlipMetrics({
       stake: 1,
@@ -215,6 +336,19 @@ export function buildPriceCells(game, lineSet, model) {
  */
 export function runGameMonteCarlo(game, model, lineSet) {
   if (!game || !model) return null;
+  if (model.modelType === 'goals') {
+    // Soccer (Wave 3): sample scorelines from the goals model's own
+    // distribution — a Gaussian margin sim cannot produce a draw
+    // rate, and a soccer panel without one would be a false read.
+    return simulateSoccerMatch({
+      lambdaHome: model.goals.lambdaHome,
+      lambdaAway: model.goals.lambdaAway,
+      rho: model.goals.params.rho ?? 0,
+      spreadLine: lineSet?.spread ? lineSet.spread.line : null,
+      totalLine: lineSet?.total ? lineSet.total.line : null,
+      sims: 10000,
+    });
+  }
   const clock = getSportClock(game.sport);
   const pre = model.preGame;
   return simulateGameMonteCarlo({
@@ -232,4 +366,4 @@ export function runGameMonteCarlo(game, model, lineSet) {
   });
 }
 
-export default { buildGameModel, buildPriceCells, runGameMonteCarlo, fairAmericanPrice, restDaysFromSchedule, modelReadEmptyNote };
+export default { buildGameModel, buildGoalsGameModel, buildPriceCells, runGameMonteCarlo, fairAmericanPrice, restDaysFromSchedule, modelReadEmptyNote };

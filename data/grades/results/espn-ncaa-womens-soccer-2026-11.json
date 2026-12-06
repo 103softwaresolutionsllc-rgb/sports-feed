@@ -1,0 +1,3161 @@
+{
+  "source": "espn-fallback",
+  "sport": "ncaa-womens-soccer",
+  "month": "2026-11",
+  "fetchedAt": "2026-12-06T18:50:03.553Z",
+  "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.ncaa.w.1/scoreboard?dates=202611&limit=1000",
+  "games": [
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T16:00Z",
+      "home": "Howard",
+      "away": "Chicago State",
+      "homeScore": 5,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T17:00Z",
+      "home": "Eastern Michigan",
+      "away": "Massachusetts",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T17:00Z",
+      "home": "Fairleigh Dickinson",
+      "away": "Long Island University",
+      "homeScore": 7,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T17:00Z",
+      "home": "Hampton",
+      "away": "William & Mary",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T17:00Z",
+      "home": "UMBC",
+      "away": "Maine",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T17:00Z",
+      "home": "UT Rio Grande Valley",
+      "away": "East Texas A&M",
+      "homeScore": 0,
+      "awayScore": 3
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T18:00Z",
+      "home": "App State",
+      "away": "Troy",
+      "homeScore": 3,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T18:00Z",
+      "home": "Ball State",
+      "away": "Buffalo",
+      "homeScore": 0,
+      "awayScore": 2
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T18:00Z",
+      "home": "Bowling Green",
+      "away": "Ohio",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T18:00Z",
+      "home": "Charleston",
+      "away": "Elon",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T18:00Z",
+      "home": "Charleston Southern",
+      "away": "UNC Asheville",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T18:00Z",
+      "home": "Coastal Carolina",
+      "away": "Marshall",
+      "homeScore": 1,
+      "awayScore": 4
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T18:00Z",
+      "home": "Delaware State",
+      "away": "New Haven",
+      "homeScore": 0,
+      "awayScore": 3
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T18:00Z",
+      "home": "Florida",
+      "away": "Georgia",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T18:00Z",
+      "home": "George Washington",
+      "away": "St Bonaventure",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T18:00Z",
+      "home": "Georgia Southern",
+      "away": "James Madison",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T18:00Z",
+      "home": "Hofstra",
+      "away": "Stony Brook",
+      "homeScore": 3,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T18:00Z",
+      "home": "Holy Cross",
+      "away": "American University",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T18:00Z",
+      "home": "Indiana State",
+      "away": "Belmont",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T18:00Z",
+      "home": "Kent State",
+      "away": "Central Michigan",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T18:00Z",
+      "home": "Kentucky",
+      "away": "Arkansas",
+      "homeScore": 3,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T18:00Z",
+      "home": "Liberty",
+      "away": "Missouri State",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T18:00Z",
+      "home": "Louisville",
+      "away": "Boston College",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T18:00Z",
+      "home": "Mississippi State",
+      "away": "Alabama",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T18:00Z",
+      "home": "Missouri",
+      "away": "LSU",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T18:00Z",
+      "home": "Nicholls",
+      "away": "Texas A&M-Corpus Christi",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T18:00Z",
+      "home": "Northeastern",
+      "away": "Monmouth",
+      "homeScore": 3,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T18:00Z",
+      "home": "Tennessee",
+      "away": "Oklahoma",
+      "homeScore": 3,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T18:00Z",
+      "home": "Texas",
+      "away": "Auburn",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T18:00Z",
+      "home": "Texas A&M",
+      "away": "Ole Miss",
+      "homeScore": 5,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T18:00Z",
+      "home": "Toledo",
+      "away": "Miami (OH)",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T18:00Z",
+      "home": "Towson",
+      "away": "Drexel",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T18:00Z",
+      "home": "UMass Lowell",
+      "away": "Bryant",
+      "homeScore": 0,
+      "awayScore": 5
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T18:00Z",
+      "home": "UNC Wilmington",
+      "away": "Campbell",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T18:00Z",
+      "home": "Vanderbilt",
+      "away": "South Carolina",
+      "homeScore": 3,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T18:00Z",
+      "home": "Wagner",
+      "away": "Le Moyne",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T18:00Z",
+      "home": "Western Michigan",
+      "away": "Akron",
+      "homeScore": 4,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T18:30Z",
+      "home": "Davidson",
+      "away": "George Mason",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T18:30Z",
+      "home": "Loyola Chicago",
+      "away": "Saint Joseph's",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T18:30Z",
+      "home": "Richmond",
+      "away": "Fordham",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T19:00Z",
+      "home": "Abilene Christian",
+      "away": "Little Rock",
+      "homeScore": 5,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T19:00Z",
+      "home": "Alabama A&M",
+      "away": "Southern",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T19:00Z",
+      "home": "Alabama State",
+      "away": "Jackson State",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T19:00Z",
+      "home": "Arkansas State",
+      "away": "Louisiana",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T19:00Z",
+      "home": "Austin Peay",
+      "away": "Eastern Kentucky",
+      "homeScore": 0,
+      "awayScore": 2
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T19:00Z",
+      "home": "Central Connecticut",
+      "away": "Stonehill",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T19:00Z",
+      "home": "Drake",
+      "away": "Illinois State",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T19:00Z",
+      "home": "East Tennessee State",
+      "away": "The Citadel",
+      "homeScore": 3,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T19:00Z",
+      "home": "Eastern Illinois",
+      "away": "UT Martin",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T19:00Z",
+      "home": "Evansville",
+      "away": "Murray State",
+      "homeScore": 1,
+      "awayScore": 3
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T19:00Z",
+      "home": "Florida International",
+      "away": "Kennesaw State",
+      "homeScore": 2,
+      "awayScore": 2
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T19:00Z",
+      "home": "Furman",
+      "away": "Western Carolina",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T19:00Z",
+      "home": "Kansas City",
+      "away": "Omaha",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T19:00Z",
+      "home": "Lindenwood",
+      "away": "Western Illinois",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T19:00Z",
+      "home": "Louisiana Tech",
+      "away": "South Alabama",
+      "homeScore": 2,
+      "awayScore": 3
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T19:00Z",
+      "home": "McNeese",
+      "away": "Northwestern State",
+      "homeScore": 4,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T19:00Z",
+      "home": "Mercer",
+      "away": "Chattanooga",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T19:00Z",
+      "home": "Morehead State",
+      "away": "Southern Indiana",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T19:00Z",
+      "home": "New Hampshire",
+      "away": "UAlbany",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T19:00Z",
+      "home": "North Alabama",
+      "away": "West Georgia",
+      "homeScore": 3,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T19:00Z",
+      "home": "South Dakota",
+      "away": "North Dakota",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T19:00Z",
+      "home": "South Dakota State",
+      "away": "North Dakota State",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T19:00Z",
+      "home": "Southeast Missouri State",
+      "away": "SIU Edwardsville",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T19:00Z",
+      "home": "Southern Illinois",
+      "away": "Northern Iowa",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T19:00Z",
+      "home": "St. Thomas",
+      "away": "Oral Roberts",
+      "homeScore": 1,
+      "awayScore": 4
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T19:00Z",
+      "home": "Stephen F. Austin",
+      "away": "Incarnate Word",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T19:00Z",
+      "home": "Tarleton State",
+      "away": "Central Arkansas",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T19:00Z",
+      "home": "UL Monroe",
+      "away": "Southern Miss",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T19:00Z",
+      "home": "UNC Greensboro",
+      "away": "Wofford",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T19:00Z",
+      "home": "Valparaiso",
+      "away": "UIC",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T19:00Z",
+      "home": "VMI",
+      "away": "Samford",
+      "homeScore": 0,
+      "awayScore": 6
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T20:00Z",
+      "home": "Colorado College",
+      "away": "Grand Canyon",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T20:00Z",
+      "home": "Idaho State",
+      "away": "Northern Colorado",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T20:00Z",
+      "home": "Montana",
+      "away": "Idaho",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T20:00Z",
+      "home": "San José State",
+      "away": "Nevada",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T20:00Z",
+      "home": "Weber State",
+      "away": "Northern Arizona",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T20:00Z",
+      "home": "Wyoming",
+      "away": "Air Force",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T20:30Z",
+      "home": "Vermont",
+      "away": "Binghamton",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T21:00Z",
+      "home": "California",
+      "away": "NC State",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T21:00Z",
+      "home": "Miami",
+      "away": "Florida State",
+      "homeScore": 0,
+      "awayScore": 2
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T21:00Z",
+      "home": "Portland",
+      "away": "Loyola Marymount",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T21:00Z",
+      "home": "Portland State",
+      "away": "Eastern Washington",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T21:00Z",
+      "home": "Stanford",
+      "away": "Notre Dame",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T21:00Z",
+      "home": "UC Davis",
+      "away": "UTEP",
+      "homeScore": 3,
+      "awayScore": 2
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T22:00Z",
+      "home": "Georgia State",
+      "away": "Old Dominion",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T22:00Z",
+      "home": "Houston Christian",
+      "away": "Lamar",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-01T23:00Z",
+      "home": "Middle Tennessee",
+      "away": "Western Kentucky",
+      "homeScore": 1,
+      "awayScore": 3
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-02T00:30Z",
+      "home": "Hawai'i",
+      "away": "New Mexico",
+      "homeScore": 2,
+      "awayScore": 2
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-04T00:00Z",
+      "home": "Charlotte",
+      "away": "Temple",
+      "homeScore": 3,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-04T00:00Z",
+      "home": "East Carolina",
+      "away": "South Florida",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-04T01:00Z",
+      "home": "Tulsa",
+      "away": "North Texas",
+      "homeScore": 1,
+      "awayScore": 4
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-04T01:00Z",
+      "home": "UAB",
+      "away": "Memphis",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-04T01:00Z",
+      "home": "UTSA",
+      "away": "Florida Atlantic",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-04T17:00Z",
+      "home": "Mount St. Mary's",
+      "away": "Canisius",
+      "homeScore": 7,
+      "awayScore": 2
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-04T18:00Z",
+      "home": "American University",
+      "away": "Bucknell",
+      "homeScore": 1,
+      "awayScore": 5
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-04T19:00Z",
+      "home": "Saint Peter's",
+      "away": "Quinnipiac",
+      "homeScore": 0,
+      "awayScore": 3
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-04T19:00Z",
+      "home": "Siena",
+      "away": "Marist",
+      "homeScore": 3,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-04T19:00Z",
+      "home": "Texas A&M-Corpus Christi",
+      "away": "Texas A&M-San Antonio",
+      "homeScore": 4,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-04T20:00Z",
+      "home": "Manhattan",
+      "away": "Iona",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-04T22:00Z",
+      "home": "Ohio State",
+      "away": "Michigan",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-04T23:00Z",
+      "home": "Army",
+      "away": "Holy Cross",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-04T23:00Z",
+      "home": "Colgate",
+      "away": "Boston University",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-04T23:00Z",
+      "home": "Lehigh",
+      "away": "Lafayette",
+      "homeScore": 2,
+      "awayScore": 2
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-05T00:00Z",
+      "home": "Sacred Heart",
+      "away": "Fairfield",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-05T01:00Z",
+      "home": "Navy",
+      "away": "Loyola Maryland",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-05T01:00Z",
+      "home": "UCLA",
+      "away": "Wisconsin",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-05T02:00Z",
+      "home": "Cal State Fullerton",
+      "away": "Cal State Northridge",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-05T03:00Z",
+      "home": "California Baptist",
+      "away": "Cal Poly",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-05T17:00Z",
+      "home": "Elon",
+      "away": "William & Mary",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-05T17:00Z",
+      "home": "Northwestern State",
+      "away": "UT Rio Grande Valley",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-05T19:00Z",
+      "home": "Illinois State",
+      "away": "Valparaiso",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-05T19:00Z",
+      "home": "Indiana State",
+      "away": "Southern Illinois",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-05T19:00Z",
+      "home": "Murray State",
+      "away": "Belmont",
+      "homeScore": 2,
+      "awayScore": 2
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-05T19:00Z",
+      "home": "Northern Iowa",
+      "away": "Drake",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-05T19:00Z",
+      "home": "UIC",
+      "away": "Evansville",
+      "homeScore": 1,
+      "awayScore": 3
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-05T19:30Z",
+      "home": "Hofstra",
+      "away": "Stony Brook",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-05T20:00Z",
+      "home": "Eastern Washington",
+      "away": "Idaho",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-05T20:00Z",
+      "home": "Montana",
+      "away": "Portland State",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-05T20:00Z",
+      "home": "Northern Colorado",
+      "away": "Northern Arizona",
+      "homeScore": 3,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-05T20:00Z",
+      "home": "Southern Utah",
+      "away": "Utah Tech",
+      "homeScore": 0,
+      "awayScore": 2
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-05T20:00Z",
+      "home": "Vermont",
+      "away": "UMBC",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-05T20:00Z",
+      "home": "Weber State",
+      "away": "Idaho State",
+      "homeScore": 9,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-05T21:00Z",
+      "home": "Alcorn State",
+      "away": "Alabama A&M",
+      "homeScore": 8,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-05T21:00Z",
+      "home": "Arkansas-Pine Bluff",
+      "away": "Prairie View A&M",
+      "homeScore": 0,
+      "awayScore": 6
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-05T21:00Z",
+      "home": "Jackson State",
+      "away": "Texas Southern",
+      "homeScore": 3,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-05T22:00Z",
+      "home": "Michigan State",
+      "away": "Washington",
+      "homeScore": 3,
+      "awayScore": 2
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-05T22:00Z",
+      "home": "Wake Forest",
+      "away": "Clemson",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-05T23:00Z",
+      "home": "Boston College",
+      "away": "Stanford",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-05T23:00Z",
+      "home": "Duke",
+      "away": "Virginia",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-05T23:00Z",
+      "home": "Louisville",
+      "away": "North Carolina",
+      "homeScore": 2,
+      "awayScore": 3
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-05T23:30Z",
+      "home": "Florida State",
+      "away": "Virginia Tech",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-06T00:00Z",
+      "home": "Bellarmine",
+      "away": "Lipscomb",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-06T00:00Z",
+      "home": "Cincinnati",
+      "away": "West Virginia",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-06T00:00Z",
+      "home": "High Point",
+      "away": "Longwood",
+      "homeScore": 3,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-06T00:00Z",
+      "home": "Kansas",
+      "away": "Texas Tech",
+      "homeScore": 3,
+      "awayScore": 2
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-06T00:00Z",
+      "home": "Maine",
+      "away": "UAlbany",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-06T00:00Z",
+      "home": "Notre Dame",
+      "away": "Miami",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-06T00:00Z",
+      "home": "Radford",
+      "away": "Gardner-Webb",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-06T00:00Z",
+      "home": "SMU",
+      "away": "Pittsburgh",
+      "homeScore": 2,
+      "awayScore": 2
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-06T00:00Z",
+      "home": "Syracuse",
+      "away": "California",
+      "homeScore": 0,
+      "awayScore": 2
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-06T00:00Z",
+      "home": "UCF",
+      "away": "Iowa State",
+      "homeScore": 7,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-06T00:00Z",
+      "home": "West Florida",
+      "away": "Jacksonville",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-06T01:00Z",
+      "home": "Baylor",
+      "away": "Houston",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-06T01:00Z",
+      "home": "East Texas A&M",
+      "away": "Stephen F. Austin",
+      "homeScore": 2,
+      "awayScore": 2
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-06T01:00Z",
+      "home": "Incarnate Word",
+      "away": "Houston Christian",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-06T01:00Z",
+      "home": "Lamar",
+      "away": "McNeese",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-06T01:00Z",
+      "home": "Nicholls",
+      "away": "SE Louisiana",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-06T01:00Z",
+      "home": "Purdue",
+      "away": "Penn State",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-06T01:00Z",
+      "home": "SIU Edwardsville",
+      "away": "Morehead State",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-06T01:00Z",
+      "home": "Southern",
+      "away": "Grambling",
+      "homeScore": 0,
+      "awayScore": 4
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-06T01:00Z",
+      "home": "Southern Indiana",
+      "away": "Western Illinois",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-06T01:00Z",
+      "home": "TCU",
+      "away": "Arizona",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-06T02:00Z",
+      "home": "Boise State",
+      "away": "Washington State",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-06T02:00Z",
+      "home": "BYU",
+      "away": "Arizona State",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-06T02:00Z",
+      "home": "Colorado",
+      "away": "Oklahoma State",
+      "homeScore": 5,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-06T02:00Z",
+      "home": "Gonzaga",
+      "away": "Oregon State",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-06T02:00Z",
+      "home": "Utah",
+      "away": "Kansas State",
+      "homeScore": 0,
+      "awayScore": 5
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-06T02:30Z",
+      "home": "Utah State",
+      "away": "San Diego State",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-06T03:00Z",
+      "home": "Fresno State",
+      "away": "Texas State",
+      "homeScore": 1,
+      "awayScore": 3
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-06T03:00Z",
+      "home": "UNLV",
+      "away": "Colorado College",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-06T20:30Z",
+      "home": "Omaha",
+      "away": "South Dakota",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-06T22:00Z",
+      "home": "La Salle",
+      "away": "Loyola Chicago",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-06T23:00Z",
+      "home": "UNC Greensboro",
+      "away": "VMI",
+      "homeScore": 4,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-07T00:00Z",
+      "home": "Dayton",
+      "away": "George Washington",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-07T00:00Z",
+      "home": "Mercer",
+      "away": "Wofford",
+      "homeScore": 3,
+      "awayScore": 2
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-07T00:00Z",
+      "home": "South Dakota State",
+      "away": "St. Thomas",
+      "homeScore": 2,
+      "awayScore": 3
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-07T00:00Z",
+      "home": "The Citadel",
+      "away": "Western Carolina",
+      "homeScore": 3,
+      "awayScore": 4
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-07T02:00Z",
+      "home": "UTEP",
+      "away": "Grand Canyon",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-07T18:00Z",
+      "home": "Kent State",
+      "away": "Ball State",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-07T18:00Z",
+      "home": "Northern Kentucky",
+      "away": "IU Indianapolis",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-07T18:00Z",
+      "home": "Youngstown State",
+      "away": "Wright State",
+      "homeScore": 0,
+      "awayScore": 2
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-07T19:00Z",
+      "home": "Creighton",
+      "away": "DePaul",
+      "homeScore": 3,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-07T19:00Z",
+      "home": "Wyoming",
+      "away": "Hawai'i",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-07T19:30Z",
+      "home": "Villanova",
+      "away": "UConn",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-07T21:00Z",
+      "home": "Loyola Marymount",
+      "away": "San Francisco",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-07T21:00Z",
+      "home": "Pacific",
+      "away": "San Diego",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-07T21:00Z",
+      "home": "Saint Mary's",
+      "away": "Pepperdine",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-07T21:00Z",
+      "home": "Santa Clara",
+      "away": "Portland",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-07T21:00Z",
+      "home": "Seattle U",
+      "away": "Denver",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-07T22:00Z",
+      "home": "Miami (OH)",
+      "away": "Bowling Green",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-07T22:00Z",
+      "home": "Nevada",
+      "away": "UC Davis",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-07T23:00Z",
+      "home": "Cornell",
+      "away": "Dartmouth",
+      "homeScore": 0,
+      "awayScore": 2
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-07T23:00Z",
+      "home": "Harvard",
+      "away": "Columbia",
+      "homeScore": 2,
+      "awayScore": 2
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-07T23:00Z",
+      "home": "Princeton",
+      "away": "Brown",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-07T23:00Z",
+      "home": "Saint Louis",
+      "away": "Fordham",
+      "homeScore": 5,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-07T23:00Z",
+      "home": "Yale",
+      "away": "Pennsylvania",
+      "homeScore": 2,
+      "awayScore": 2
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-08T00:00Z",
+      "home": "Butler",
+      "away": "Xavier",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-08T00:00Z",
+      "home": "George Mason",
+      "away": "Rhode Island",
+      "homeScore": 1,
+      "awayScore": 3
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-08T00:00Z",
+      "home": "Marquette",
+      "away": "Providence",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-08T00:00Z",
+      "home": "St. John's",
+      "away": "Seton Hall",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-08T01:00Z",
+      "home": "Utah Valley",
+      "away": "Cal Poly",
+      "homeScore": 3,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-08T02:30Z",
+      "home": "New Mexico",
+      "away": "Air Force",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-08T03:30Z",
+      "home": "UC San Diego",
+      "away": "Cal State Fullerton",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-08T16:00Z",
+      "home": "UAB",
+      "away": "Temple",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-08T16:00Z",
+      "home": "Western Kentucky",
+      "away": "Kennesaw State",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-08T17:00Z",
+      "home": "East Tennessee State",
+      "away": "UNC Greensboro",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-08T17:00Z",
+      "home": "Holy Cross",
+      "away": "Loyola Maryland",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-08T17:00Z",
+      "home": "Marist",
+      "away": "Fairfield",
+      "homeScore": 2,
+      "awayScore": 2
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-08T17:00Z",
+      "home": "Siena",
+      "away": "Manhattan",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-08T17:30Z",
+      "home": "Oklahoma",
+      "away": "Georgia",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-08T18:00Z",
+      "home": "Binghamton",
+      "away": "UMBC",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-08T18:00Z",
+      "home": "Boston University",
+      "away": "Bucknell",
+      "homeScore": 4,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-08T18:00Z",
+      "home": "Central Connecticut",
+      "away": "Fairleigh Dickinson",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-08T18:00Z",
+      "home": "Florida Gulf Coast",
+      "away": "Jacksonville",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-08T18:00Z",
+      "home": "Howard",
+      "away": "Mercyhurst",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-08T18:00Z",
+      "home": "Indiana State",
+      "away": "Murray State",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-08T18:00Z",
+      "home": "Le Moyne",
+      "away": "New Haven",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-08T18:00Z",
+      "home": "North Florida",
+      "away": "Lipscomb",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-08T18:00Z",
+      "home": "Stonehill",
+      "away": "Long Island University",
+      "homeScore": 5,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-08T18:00Z",
+      "home": "Towson",
+      "away": "Stony Brook",
+      "homeScore": 3,
+      "awayScore": 2
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-08T18:00Z",
+      "home": "UNC Wilmington",
+      "away": "William & Mary",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-08T18:00Z",
+      "home": "Wagner",
+      "away": "Delaware State",
+      "homeScore": 3,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-08T18:30Z",
+      "home": "Charlotte",
+      "away": "Florida Atlantic",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-08T18:30Z",
+      "home": "Delaware",
+      "away": "Middle Tennessee",
+      "homeScore": 3,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-08T19:00Z",
+      "home": "Eastern Illinois",
+      "away": "Southern Indiana",
+      "homeScore": 0,
+      "awayScore": 2
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-08T19:00Z",
+      "home": "Furman",
+      "away": "Mercer",
+      "homeScore": 1,
+      "awayScore": 4
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-08T19:00Z",
+      "home": "Illinois State",
+      "away": "Evansville",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-08T19:00Z",
+      "home": "Lindenwood",
+      "away": "SIU Edwardsville",
+      "homeScore": 2,
+      "awayScore": 3
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-08T19:00Z",
+      "home": "Michigan State",
+      "away": "Michigan",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-08T19:00Z",
+      "home": "North Alabama",
+      "away": "Central Arkansas",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-08T19:00Z",
+      "home": "Samford",
+      "away": "Western Carolina",
+      "homeScore": 5,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-08T20:00Z",
+      "home": "Auburn",
+      "away": "LSU",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-08T21:30Z",
+      "home": "Bryant",
+      "away": "Maine",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-08T21:30Z",
+      "home": "Liberty",
+      "away": "Sam Houston",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-08T22:00Z",
+      "home": "Purdue",
+      "away": "Wisconsin",
+      "homeScore": 2,
+      "awayScore": 2
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-08T22:00Z",
+      "home": "Rice",
+      "away": "UTSA",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-08T22:00Z",
+      "home": "Tarleton State",
+      "away": "Austin Peay",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-08T22:30Z",
+      "home": "Mississippi State",
+      "away": "Texas",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-08T23:00Z",
+      "home": "Wake Forest",
+      "away": "Duke",
+      "homeScore": 4,
+      "awayScore": 5
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-09T00:00Z",
+      "home": "Florida International",
+      "away": "New Mexico State",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-09T01:00Z",
+      "home": "Florida State",
+      "away": "Virginia",
+      "homeScore": 0,
+      "awayScore": 3
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-09T01:00Z",
+      "home": "Tennessee Tech",
+      "away": "Chattanooga",
+      "homeScore": 3,
+      "awayScore": 2
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-09T01:15Z",
+      "home": "Memphis",
+      "away": "North Texas",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-09T02:15Z",
+      "home": "Arkansas",
+      "away": "Florida",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-09T17:00Z",
+      "home": "App State",
+      "away": "Louisiana",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-09T17:30Z",
+      "home": "Colorado",
+      "away": "Kansas",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-09T20:15Z",
+      "home": "Old Dominion",
+      "away": "Marshall",
+      "homeScore": 5,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-09T20:20Z",
+      "home": "BYU",
+      "away": "West Virginia",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-09T22:30Z",
+      "home": "Georgia State",
+      "away": "South Alabama",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-09T23:30Z",
+      "home": "Texas Tech",
+      "away": "UCF",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-10T01:47Z",
+      "home": "James Madison",
+      "away": "Southern Miss",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-10T02:34Z",
+      "home": "Baylor",
+      "away": "Houston",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-10T17:30Z",
+      "home": "South Carolina",
+      "away": "Georgia",
+      "homeScore": 3,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-10T18:00Z",
+      "home": "Incarnate Word",
+      "away": "Nicholls",
+      "homeScore": 4,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-10T18:00Z",
+      "home": "Massachusetts",
+      "away": "Ball State",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-10T20:25Z",
+      "home": "Alabama",
+      "away": "LSU",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-10T21:00Z",
+      "home": "Western Kentucky",
+      "away": "Delaware",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-10T21:30Z",
+      "home": "Northwestern State",
+      "away": "McNeese",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-10T22:00Z",
+      "home": "Western Michigan",
+      "away": "Miami (OH)",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-10T22:30Z",
+      "home": "Vanderbilt",
+      "away": "Texas",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-10T23:00Z",
+      "home": "South Carolina Upstate",
+      "away": "Radford",
+      "homeScore": 2,
+      "awayScore": 3
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-10T23:00Z",
+      "home": "UNC Asheville",
+      "away": "High Point",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-11T00:00Z",
+      "home": "Liberty",
+      "away": "New Mexico State",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-11T01:00Z",
+      "home": "Houston Christian",
+      "away": "East Texas A&M",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-11T01:00Z",
+      "home": "Kentucky",
+      "away": "Arkansas",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-11T17:00Z",
+      "home": "Navy",
+      "away": "Loyola Maryland",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-11T17:30Z",
+      "home": "Northern Arizona",
+      "away": "Idaho State",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-11T20:30Z",
+      "home": "Idaho",
+      "away": "Utah Tech",
+      "homeScore": 2,
+      "awayScore": 2
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-11T21:00Z",
+      "home": "Charlotte",
+      "away": "UAB",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-11T22:00Z",
+      "home": "Abilene Christian",
+      "away": "North Alabama",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-11T22:00Z",
+      "home": "Green Bay",
+      "away": "IU Indianapolis",
+      "homeScore": 2,
+      "awayScore": 3
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-11T22:00Z",
+      "home": "Milwaukee",
+      "away": "Wright State",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-11T22:00Z",
+      "home": "Old Dominion",
+      "away": "App State",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-11T22:00Z",
+      "home": "Wyoming",
+      "away": "Hawai'i",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-11T22:00Z",
+      "home": "Xavier",
+      "away": "Marquette",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-11T22:30Z",
+      "home": "BYU",
+      "away": "Colorado",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-11T23:00Z",
+      "home": "Army",
+      "away": "Boston University",
+      "homeScore": 2,
+      "awayScore": 3
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-11T23:00Z",
+      "home": "Boise State",
+      "away": "San Diego State",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-11T23:00Z",
+      "home": "Loyola Marymount",
+      "away": "Santa Clara",
+      "homeScore": 0,
+      "awayScore": 4
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-12T00:00Z",
+      "home": "Dayton",
+      "away": "La Salle",
+      "homeScore": 3,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-12T00:00Z",
+      "home": "Memphis",
+      "away": "Rice",
+      "homeScore": 3,
+      "awayScore": 2
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-12T01:00Z",
+      "home": "Eastern Kentucky",
+      "away": "Tarleton State",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-12T01:00Z",
+      "home": "James Madison",
+      "away": "South Alabama",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-12T01:00Z",
+      "home": "Saint Louis",
+      "away": "Rhode Island",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-12T01:46Z",
+      "home": "Villanova",
+      "away": "Seton Hall",
+      "homeScore": 3,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-12T01:59Z",
+      "home": "Texas Tech",
+      "away": "Baylor",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-12T02:00Z",
+      "home": "Colorado College",
+      "away": "Air Force",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-12T02:00Z",
+      "home": "Pepperdine",
+      "away": "Seattle U",
+      "homeScore": 2,
+      "awayScore": 3
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-12T02:30Z",
+      "home": "Utah State",
+      "away": "Gonzaga",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-12T16:00Z",
+      "home": "Jackson State",
+      "away": "Prairie View A&M",
+      "homeScore": 3,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-12T16:00Z",
+      "home": "Notre Dame",
+      "away": "Virginia",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-12T17:00Z",
+      "home": "Fairleigh Dickinson",
+      "away": "Stonehill",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-12T18:00Z",
+      "home": "Central Connecticut",
+      "away": "Wagner",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-12T18:00Z",
+      "home": "Quinnipiac",
+      "away": "Siena",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-12T19:00Z",
+      "home": "Alabama A&M",
+      "away": "Texas Southern",
+      "homeScore": 3,
+      "awayScore": 2
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-12T19:00Z",
+      "home": "North Carolina",
+      "away": "Duke",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-12T20:00Z",
+      "home": "North Dakota State",
+      "away": "South Dakota",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-12T20:30Z",
+      "home": "Columbia",
+      "away": "Princeton",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-12T21:00Z",
+      "home": "Southern Illinois",
+      "away": "Illinois State",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-12T21:00Z",
+      "home": "UT Martin",
+      "away": "SIU Edwardsville",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-12T21:30Z",
+      "home": "Arkansas",
+      "away": "Texas",
+      "homeScore": 2,
+      "awayScore": 2
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-12T21:30Z",
+      "home": "Lamar",
+      "away": "Incarnate Word",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-12T22:00Z",
+      "home": "Grambling",
+      "away": "Southern",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-12T23:00Z",
+      "home": "Niagara",
+      "away": "Fairfield",
+      "homeScore": 2,
+      "awayScore": 6
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-13T00:00Z",
+      "home": "Dartmouth",
+      "away": "Brown",
+      "homeScore": 0,
+      "awayScore": 2
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-13T00:00Z",
+      "home": "Drake",
+      "away": "Murray State",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-13T00:00Z",
+      "home": "Oral Roberts",
+      "away": "St. Thomas",
+      "homeScore": 3,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-13T00:00Z",
+      "home": "Southeast Missouri State",
+      "away": "Southern Indiana",
+      "homeScore": 0,
+      "awayScore": 2
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-13T01:00Z",
+      "home": "Houston Christian",
+      "away": "Northwestern State",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-13T01:12Z",
+      "home": "South Carolina",
+      "away": "Alabama",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-13T02:00Z",
+      "home": "Alcorn State",
+      "away": "Alabama State",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-13T17:00Z",
+      "home": "Liberty",
+      "away": "Western Kentucky",
+      "homeScore": 3,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-13T17:30Z",
+      "home": "Northern Colorado",
+      "away": "Northern Arizona",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-13T20:30Z",
+      "home": "Weber State",
+      "away": "Idaho",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-13T21:00Z",
+      "home": "Florida Gulf Coast",
+      "away": "Lipscomb",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-13T21:00Z",
+      "home": "Jackson State",
+      "away": "Alabama A&M",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-13T22:00Z",
+      "home": "Samford",
+      "away": "Tennessee Tech",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-13T23:00Z",
+      "home": "Purdue",
+      "away": "Michigan State",
+      "homeScore": 4,
+      "awayScore": 3
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-14T00:00Z",
+      "home": "Alcorn State",
+      "away": "Southern",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-14T00:30Z",
+      "home": "Western Michigan",
+      "away": "Massachusetts",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-14T01:00Z",
+      "home": "East Tennessee State",
+      "away": "Mercer",
+      "homeScore": 2,
+      "awayScore": 2
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-14T18:00Z",
+      "home": "Binghamton",
+      "away": "Bryant",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-14T18:00Z",
+      "home": "UNC Wilmington",
+      "away": "Towson",
+      "homeScore": 3,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-14T19:00Z",
+      "home": "Milwaukee",
+      "away": "IU Indianapolis",
+      "homeScore": 5,
+      "awayScore": 2
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-14T21:00Z",
+      "home": "Wyoming",
+      "away": "Air Force",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-14T23:00Z",
+      "home": "Seattle U",
+      "away": "Santa Clara",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-15T00:00Z",
+      "home": "Memphis",
+      "away": "UAB",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-15T00:00Z",
+      "home": "Utah Valley",
+      "away": "UC San Diego",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-15T00:00Z",
+      "home": "Xavier",
+      "away": "Villanova",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-15T00:05Z",
+      "home": "Eastern Kentucky",
+      "away": "Abilene Christian",
+      "homeScore": 1,
+      "awayScore": 3
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-15T00:30Z",
+      "home": "Utah State",
+      "away": "Boise State",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-15T01:00Z",
+      "home": "BYU",
+      "away": "Baylor",
+      "homeScore": 3,
+      "awayScore": 2
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-15T01:00Z",
+      "home": "Lamar",
+      "away": "Northwestern State",
+      "homeScore": 4,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-15T01:00Z",
+      "home": "Old Dominion",
+      "away": "South Alabama",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-15T14:00Z",
+      "home": "Jackson State",
+      "away": "Alcorn State",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-15T17:00Z",
+      "home": "North Carolina",
+      "away": "Virginia",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-15T18:00Z",
+      "home": "Central Connecticut",
+      "away": "Fairleigh Dickinson",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-15T18:00Z",
+      "home": "Columbia",
+      "away": "Brown",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-15T18:00Z",
+      "home": "Navy",
+      "away": "Boston University",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-15T18:00Z",
+      "home": "Quinnipiac",
+      "away": "Fairfield",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-15T18:00Z",
+      "home": "Saint Louis",
+      "away": "Dayton",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-15T18:00Z",
+      "home": "UNC Asheville",
+      "away": "Radford",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-15T19:00Z",
+      "home": "Drake",
+      "away": "Southern Illinois",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-15T19:00Z",
+      "home": "Oral Roberts",
+      "away": "North Dakota State",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-15T19:00Z",
+      "home": "Samford",
+      "away": "Mercer",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-15T20:00Z",
+      "home": "UT Martin",
+      "away": "Southern Indiana",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-15T20:00Z",
+      "home": "Weber State",
+      "away": "Northern Colorado",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-15T21:30Z",
+      "home": "South Carolina",
+      "away": "Texas",
+      "homeScore": 4,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-20T19:00Z",
+      "home": "Purdue",
+      "away": "Southern Illinois",
+      "homeScore": 4,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-20T20:00Z",
+      "home": "Virginia",
+      "away": "Bryant",
+      "homeScore": 4,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-20T22:00Z",
+      "home": "Florida State",
+      "away": "UCF",
+      "homeScore": 4,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-20T23:00Z",
+      "home": "Louisville",
+      "away": "Wisconsin",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-20T23:00Z",
+      "home": "Michigan",
+      "away": "Western Michigan",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-20T23:00Z",
+      "home": "Notre Dame",
+      "away": "Milwaukee",
+      "homeScore": 4,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-20T23:00Z",
+      "home": "Ohio State",
+      "away": "Lipscomb",
+      "homeScore": 4,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-20T23:00Z",
+      "home": "Penn State",
+      "away": "Villanova",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-20T23:00Z",
+      "home": "South Carolina",
+      "away": "UAB",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-20T23:00Z",
+      "home": "Tennessee",
+      "away": "Liberty",
+      "homeScore": 3,
+      "awayScore": 2
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-20T23:30Z",
+      "home": "Kansas",
+      "away": "Oral Roberts",
+      "homeScore": 3,
+      "awayScore": 2
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-21T00:00Z",
+      "home": "Mississippi State",
+      "away": "Samford",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-21T00:00Z",
+      "home": "Texas",
+      "away": "Houston",
+      "homeScore": 3,
+      "awayScore": 4
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-21T00:00Z",
+      "home": "Texas Tech",
+      "away": "Abilene Christian",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-21T00:00Z",
+      "home": "Vanderbilt",
+      "away": "UT Martin",
+      "homeScore": 5,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-21T00:00Z",
+      "home": "West Virginia",
+      "away": "Old Dominion",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-21T00:30Z",
+      "home": "Auburn",
+      "away": "Washington",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-21T00:30Z",
+      "home": "Kentucky",
+      "away": "Virginia Tech",
+      "homeScore": 1,
+      "awayScore": 3
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-21T01:00Z",
+      "home": "Alabama",
+      "away": "Jackson State",
+      "homeScore": 12,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-21T01:00Z",
+      "home": "Baylor",
+      "away": "Lamar",
+      "homeScore": 3,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-21T01:00Z",
+      "home": "BYU",
+      "away": "Weber State",
+      "homeScore": 4,
+      "awayScore": 3
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-21T01:00Z",
+      "home": "Utah State",
+      "away": "Utah Valley",
+      "homeScore": 3,
+      "awayScore": 2
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-21T02:00Z",
+      "home": "Colorado",
+      "away": "Air Force",
+      "homeScore": 3,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-21T02:00Z",
+      "home": "Stanford",
+      "away": "Santa Clara",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-21T19:00Z",
+      "home": "Duke",
+      "away": "UNC Wilmington",
+      "homeScore": 3,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-21T20:30Z",
+      "home": "Michigan State",
+      "away": "Central Connecticut",
+      "homeScore": 7,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-21T22:00Z",
+      "home": "Clemson",
+      "away": "Brown",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-21T23:00Z",
+      "home": "North Carolina",
+      "away": "UNC Asheville",
+      "homeScore": 5,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-21T23:00Z",
+      "home": "Wake Forest",
+      "away": "Boston University",
+      "homeScore": 4,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-21T23:30Z",
+      "home": "Xavier",
+      "away": "Oklahoma",
+      "homeScore": 3,
+      "awayScore": 2
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-22T00:00Z",
+      "home": "Arkansas",
+      "away": "Saint Louis",
+      "homeScore": 0,
+      "awayScore": 3
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-22T03:00Z",
+      "home": "UCLA",
+      "away": "Quinnipiac",
+      "homeScore": 4,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-27T19:00Z",
+      "home": "Duke",
+      "away": "Michigan",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-27T19:00Z",
+      "home": "Texas Tech",
+      "away": "Villanova",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-27T19:30Z",
+      "home": "Alabama",
+      "away": "Stanford",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-27T20:00Z",
+      "home": "BYU",
+      "away": "Utah State",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-27T20:00Z",
+      "home": "Kansas",
+      "away": "UCLA",
+      "homeScore": 2,
+      "awayScore": 2
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-27T20:00Z",
+      "home": "Purdue",
+      "away": "Houston",
+      "homeScore": 3,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-27T20:00Z",
+      "home": "South Carolina",
+      "away": "Florida State",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-27T22:00Z",
+      "home": "Colorado",
+      "away": "Clemson",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-27T23:00Z",
+      "home": "North Carolina",
+      "away": "Washington",
+      "homeScore": 3,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-27T23:00Z",
+      "home": "Notre Dame",
+      "away": "Mississippi State",
+      "homeScore": 4,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-27T23:00Z",
+      "home": "Ohio State",
+      "away": "Tennessee",
+      "homeScore": 2,
+      "awayScore": 2
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-27T23:00Z",
+      "home": "Virginia",
+      "away": "West Virginia",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-27T23:00Z",
+      "home": "Wake Forest",
+      "away": "Saint Louis",
+      "homeScore": 3,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-27T23:50Z",
+      "home": "Michigan State",
+      "away": "Xavier",
+      "homeScore": 6,
+      "awayScore": 2
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-28T00:00Z",
+      "home": "Vanderbilt",
+      "away": "Wisconsin",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-28T01:00Z",
+      "home": "Baylor",
+      "away": "Virginia Tech",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-30T21:00Z",
+      "home": "Virginia",
+      "away": "Duke",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-30T23:00Z",
+      "home": "Michigan State",
+      "away": "Kansas",
+      "homeScore": 4,
+      "awayScore": 5
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-30T23:00Z",
+      "home": "North Carolina",
+      "away": "Stanford",
+      "homeScore": 1,
+      "awayScore": 3
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-30T23:00Z",
+      "home": "Notre Dame",
+      "away": "Utah State",
+      "homeScore": 5,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-30T23:00Z",
+      "home": "Ohio State",
+      "away": "Purdue",
+      "homeScore": 3,
+      "awayScore": 4
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-11-30T23:00Z",
+      "home": "Wake Forest",
+      "away": "Texas Tech",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-12-01T00:00Z",
+      "home": "Vanderbilt",
+      "away": "Florida State",
+      "homeScore": 3,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-12-01T01:00Z",
+      "home": "Baylor",
+      "away": "Colorado",
+      "homeScore": 3,
+      "awayScore": 1
+    }
+  ]
+}

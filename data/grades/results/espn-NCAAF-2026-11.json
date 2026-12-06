@@ -1,0 +1,209 @@
+{
+  "source": "espn-fallback",
+  "sport": "NCAAF",
+  "month": "2026-11",
+  "fetchedAt": "2026-12-06T18:49:57.977Z",
+  "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=202611&limit=1000",
+  "games": [
+    {
+      "sport": "NCAAF",
+      "date": "2026-11-04T00:00Z",
+      "home": "Akron Zips",
+      "away": "Ohio Bobcats",
+      "homeScore": 20,
+      "awayScore": 28
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-11-04T01:00Z",
+      "home": "Miami (OH) RedHawks",
+      "away": "Buffalo Bulls",
+      "homeScore": 31,
+      "awayScore": 34
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-11-05T00:00Z",
+      "home": "Massachusetts Minutemen",
+      "away": "Ball State Cardinals",
+      "homeScore": 31,
+      "awayScore": 30
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-11-05T00:00Z",
+      "home": "Sacramento State Hornets",
+      "away": "Toledo Rockets",
+      "homeScore": 17,
+      "awayScore": 20
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-11-05T00:30Z",
+      "home": "Eastern Michigan Eagles",
+      "away": "Central Michigan Chippewas",
+      "homeScore": 7,
+      "awayScore": 35
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-11-06T00:30Z",
+      "home": "Florida Atlantic Owls",
+      "away": "UTSA Roadrunners",
+      "homeScore": 60,
+      "awayScore": 29
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-11-06T01:00Z",
+      "home": "Southern Miss Golden Eagles",
+      "away": "James Madison Dukes",
+      "homeScore": 23,
+      "awayScore": 54
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-11-07T03:15Z",
+      "home": "Arizona Wildcats",
+      "away": "TCU Horned Frogs",
+      "homeScore": 29,
+      "awayScore": 28
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-11-07T00:00Z",
+      "home": "SMU Mustangs",
+      "away": "Virginia Tech Hokies",
+      "homeScore": 51,
+      "awayScore": 28
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-11-07T00:30Z",
+      "home": "East Carolina Pirates",
+      "away": "South Florida Bulls",
+      "homeScore": 20,
+      "awayScore": 17
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-11-07T01:00Z",
+      "home": "Illinois Fighting Illini",
+      "away": "Nebraska Cornhuskers",
+      "homeScore": 24,
+      "awayScore": 13
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-11-07T02:00Z",
+      "home": "Nevada Wolf Pack",
+      "away": "New Mexico Lobos",
+      "homeScore": 3,
+      "awayScore": 31
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-11-08T00:30Z",
+      "home": "Notre Dame Fighting Irish",
+      "away": "Miami Hurricanes",
+      "homeScore": 31,
+      "awayScore": 24
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-11-08T00:30Z",
+      "home": "Ole Miss Rebels",
+      "away": "Georgia Bulldogs",
+      "homeScore": 7,
+      "awayScore": 42
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-11-07T17:00Z",
+      "home": "Utah Utes",
+      "away": "BYU Cougars",
+      "homeScore": 28,
+      "awayScore": 20
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-11-07T20:30Z",
+      "home": "LSU Tigers",
+      "away": "Alabama Crimson Tide",
+      "homeScore": 13,
+      "awayScore": 31
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-11-07T23:15Z",
+      "home": "Tennessee Volunteers",
+      "away": "Kentucky Wildcats",
+      "homeScore": 34,
+      "awayScore": 6
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-11-07T17:00Z",
+      "home": "Missouri Tigers",
+      "away": "Texas Longhorns",
+      "homeScore": 20,
+      "awayScore": 34
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-11-07T17:00Z",
+      "home": "Minnesota Golden Gophers",
+      "away": "UCLA Bruins",
+      "homeScore": 20,
+      "awayScore": 34
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-11-07T20:30Z",
+      "home": "Ohio State Buckeyes",
+      "away": "Oregon Ducks",
+      "homeScore": 28,
+      "awayScore": 41
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-11-08T02:30Z",
+      "home": "Texas Tech Red Raiders",
+      "away": "West Virginia Mountaineers",
+      "homeScore": 53,
+      "awayScore": 48
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-11-07T20:30Z",
+      "home": "Wake Forest Demon Deacons",
+      "away": "Merrimack Warriors",
+      "homeScore": 77,
+      "awayScore": 0
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-11-07T20:30Z",
+      "home": "Houston Cougars",
+      "away": "Cincinnati Bearcats",
+      "homeScore": 31,
+      "awayScore": 24
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-11-08T00:30Z",
+      "home": "Northwestern Wildcats",
+      "away": "Iowa Hawkeyes",
+      "homeScore": 10,
+      "awayScore": 24
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-11-07T20:00Z",
+      "home": "South Carolina Gamecocks",
+      "away": "Texas A&M Aggies",
+      "homeScore": 17,
+      "awayScore": 9
+    }
+  ]
+}

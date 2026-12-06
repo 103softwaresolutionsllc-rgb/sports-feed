@@ -1,0 +1,89 @@
+{
+  "source": "espn-fallback",
+  "sport": "NCAAF",
+  "month": "2026-12",
+  "fetchedAt": "2026-12-06T18:49:57.479Z",
+  "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=202612&limit=1000",
+  "games": [
+    {
+      "sport": "NCAAF",
+      "date": "2026-12-05T01:00Z",
+      "home": "Utah Utes",
+      "away": "Texas Tech Red Raiders",
+      "homeScore": 34,
+      "awayScore": 33
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-12-04T23:00Z",
+      "home": "Liberty Flames",
+      "away": "Jacksonville State Gamecocks",
+      "homeScore": 17,
+      "awayScore": 20
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-12-05T00:00Z",
+      "home": "Georgia Southern Eagles",
+      "away": "Louisiana Tech Bulldogs",
+      "homeScore": 41,
+      "awayScore": 17
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-12-05T01:00Z",
+      "home": "Boise State Broncos",
+      "away": "San Diego State Aztecs",
+      "homeScore": 28,
+      "awayScore": 17
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-12-05T02:00Z",
+      "home": "New Mexico Lobos",
+      "away": "North Dakota State Bison",
+      "homeScore": 30,
+      "awayScore": 27
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-12-05T21:00Z",
+      "home": "Georgia Bulldogs",
+      "away": "Texas Longhorns",
+      "homeScore": 34,
+      "awayScore": 17
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-12-05T17:00Z",
+      "home": "Miami Hurricanes",
+      "away": "Wake Forest Demon Deacons",
+      "homeScore": 31,
+      "awayScore": 34
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-12-06T01:00Z",
+      "home": "Indiana Hoosiers",
+      "away": "UCLA Bruins",
+      "homeScore": 31,
+      "awayScore": 21
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-12-05T17:00Z",
+      "home": "Buffalo Bulls",
+      "away": "Toledo Rockets",
+      "homeScore": 16,
+      "awayScore": 17
+    },
+    {
+      "sport": "NCAAF",
+      "date": "2026-12-06T01:00Z",
+      "home": "UTSA Roadrunners",
+      "away": "North Texas Mean Green",
+      "homeScore": 39,
+      "awayScore": 38
+    }
+  ]
+}

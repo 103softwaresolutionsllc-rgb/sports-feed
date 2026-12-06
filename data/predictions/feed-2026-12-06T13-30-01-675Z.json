@@ -1,0 +1,3816 @@
+{
+  "contract": "prediction-archive",
+  "v": 2,
+  "boardSnapshotRef": "2026-12-06T13:30:01.675Z",
+  "generatedAt": "2026-12-06T13:30:01.675Z",
+  "source": "103 sports-feed collector — API-Sports (games/stats), The Odds API (board odds + notable lines), ESPN (news)",
+  "games": [
+    {
+      "id": "apisp-board-Football-c94419ba8fb818fc36a5b21b526aab75",
+      "gameId": "c94419ba8fb818fc36a5b21b526aab75",
+      "sport": "Football",
+      "league": "NFL",
+      "home": "Atlanta Falcons",
+      "away": "Detroit Lions",
+      "startAt": "2026-12-06T18:00:00.000Z",
+      "startTs": 1796580000000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-12-06T06:00:15.382Z",
+          "moneyline": {
+            "home": 254,
+            "away": -314
+          },
+          "spread": {
+            "line": 6.5,
+            "home": -107,
+            "away": -112
+          },
+          "total": {
+            "line": 53.5,
+            "over": -114,
+            "under": -106
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.7396115624374479,
+        "awayWinProb": 0.26038843756255214,
+        "projectedMargin": 8.668999999999997,
+        "sigma": 13.5,
+        "classification": "Estimated",
+        "modelVersion": "2.0",
+        "inputSchemaVersion": "2",
+        "inputs": {
+          "home": {
+            "inputSource": "aggregates",
+            "injurySource": "none",
+            "injuryPointsLost": 0,
+            "injuryPlayers": [],
+            "injuryReportTs": null
+          },
+          "away": {
+            "inputSource": "aggregates",
+            "injurySource": "none",
+            "injuryPointsLost": 0,
+            "injuryPlayers": [],
+            "injuryReportTs": null
+          }
+        }
+      }
+    },
+    {
+      "id": "apisp-board-Football-0236f9aa68d65ea03bd1ca025b749c20",
+      "gameId": "0236f9aa68d65ea03bd1ca025b749c20",
+      "sport": "Football",
+      "league": "NFL",
+      "home": "Chicago Bears",
+      "away": "Jacksonville Jaguars",
+      "startAt": "2026-12-06T18:00:00.000Z",
+      "startTs": 1796580000000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-12-06T06:00:15.382Z",
+          "moneyline": {
+            "home": -169,
+            "away": 143
+          },
+          "spread": {
+            "line": -3,
+            "home": -114,
+            "away": -105
+          },
+          "total": {
+            "line": 43.5,
+            "over": -105,
+            "under": -114
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.6395787971662291,
+        "awayWinProb": 0.3604212028337709,
+        "projectedMargin": 4.824000000000002,
+        "sigma": 13.5,
+        "classification": "Estimated",
+        "modelVersion": "2.0",
+        "inputSchemaVersion": "2",
+        "inputs": {
+          "home": {
+            "inputSource": "aggregates",
+            "injurySource": "none",
+            "injuryPointsLost": 0,
+            "injuryPlayers": [],
+            "injuryReportTs": null
+          },
+          "away": {
+            "inputSource": "aggregates",
+            "injurySource": "none",
+            "injuryPointsLost": 0,
+            "injuryPlayers": [],
+            "injuryReportTs": null
+          }
+        }
+      }
+    },
+    {
+      "id": "apisp-board-Football-b447fab53534af892f98a74eae26c1c6",
+      "gameId": "b447fab53534af892f98a74eae26c1c6",
+      "sport": "Football",
+      "league": "NFL",
+      "home": "Cleveland Browns",
+      "away": "Cincinnati Bengals",
+      "startAt": "2026-12-06T18:00:00.000Z",
+      "startTs": 1796580000000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-12-06T06:00:15.382Z",
+          "moneyline": {
+            "home": 292,
+            "away": -367
+          },
+          "spread": {
+            "line": 7,
+            "home": -103,
+            "away": -117
+          },
+          "total": {
+            "line": 40.5,
+            "over": -102,
+            "under": -118
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.732663688710936,
+        "awayWinProb": 0.267336311289064,
+        "projectedMargin": 8.382000000000001,
+        "sigma": 13.5,
+        "classification": "Estimated",
+        "modelVersion": "2.0",
+        "inputSchemaVersion": "2",
+        "inputs": {
+          "home": {
+            "inputSource": "aggregates",
+            "injurySource": "none",
+            "injuryPointsLost": 0,
+            "injuryPlayers": [],
+            "injuryReportTs": null
+          },
+          "away": {
+            "inputSource": "aggregates",
+            "injurySource": "none",
+            "injuryPointsLost": 0,
+            "injuryPlayers": [],
+            "injuryReportTs": null
+          }
+        }
+      }
+    },
+    {
+      "id": "apisp-board-Football-1ccb61b811b7aae4270df22a67e6459f",
+      "gameId": "1ccb61b811b7aae4270df22a67e6459f",
+      "sport": "Football",
+      "league": "NFL",
+      "home": "New Orleans Saints",
+      "away": "Green Bay Packers",
+      "startAt": "2026-12-06T18:00:00.000Z",
+      "startTs": 1796580000000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-12-06T06:00:15.382Z",
+          "moneyline": {
+            "home": 221,
+            "away": -269
+          },
+          "spread": {
+            "line": 5.5,
+            "home": -103,
+            "away": -116
+          },
+          "total": {
+            "line": 43.5,
+            "over": -114,
+            "under": -105
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.6699509373021895,
+        "awayWinProb": 0.33004906269781054,
+        "projectedMargin": 5.937000000000001,
+        "sigma": 13.5,
+        "classification": "Estimated",
+        "modelVersion": "2.0",
+        "inputSchemaVersion": "2",
+        "inputs": {
+          "home": {
+            "inputSource": "aggregates",
+            "injurySource": "none",
+            "injuryPointsLost": 0,
+            "injuryPlayers": [],
+            "injuryReportTs": null
+          },
+          "away": {
+            "inputSource": "aggregates",
+            "injurySource": "none",
+            "injuryPointsLost": 0,
+            "injuryPlayers": [],
+            "injuryReportTs": null
+          }
+        }
+      }
+    },
+    {
+      "id": "apisp-board-Football-f8a92363386bd337975650879086cca6",
+      "gameId": "f8a92363386bd337975650879086cca6",
+      "sport": "Football",
+      "league": "NFL",
+      "home": "Tampa Bay Buccaneers",
+      "away": "Los Angeles Chargers",
+      "startAt": "2026-12-06T18:00:00.000Z",
+      "startTs": 1796580000000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-12-06T06:00:15.382Z",
+          "moneyline": {
+            "home": -290,
+            "away": 237
+          },
+          "spread": {
+            "line": -6,
+            "home": -107,
+            "away": -112
+          },
+          "total": {
+            "line": 41.5,
+            "over": -110,
+            "under": -109
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.6370251375198708,
+        "awayWinProb": 0.3629748624801292,
+        "projectedMargin": 4.731999999999999,
+        "sigma": 13.5,
+        "classification": "Estimated",
+        "modelVersion": "2.0",
+        "inputSchemaVersion": "2",
+        "inputs": {
+          "home": {
+            "inputSource": "aggregates",
+            "injurySource": "none",
+            "injuryPointsLost": 0,
+            "injuryPlayers": [],
+            "injuryReportTs": null
+          },
+          "away": {
+            "inputSource": "aggregates",
+            "injurySource": "none",
+            "injuryPointsLost": 0,
+            "injuryPlayers": [],
+            "injuryReportTs": null
+          }
+        }
+      }
+    },
+    {
+      "id": "apisp-board-Football-a5495c3360b3bb13da76ba23a675c9ef",
+      "gameId": "a5495c3360b3bb13da76ba23a675c9ef",
+      "sport": "Football",
+      "league": "NFL",
+      "home": "New York Giants",
+      "away": "San Francisco 49ers",
+      "startAt": "2026-12-06T18:00:00.000Z",
+      "startTs": 1796580000000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-12-06T06:00:15.382Z",
+          "moneyline": {
+            "home": 295,
+            "away": -369
+          },
+          "spread": {
+            "line": 7.5,
+            "home": -115,
+            "away": -104
+          },
+          "total": {
+            "line": 47.5,
+            "over": -107,
+            "under": -112
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.5997656622566852,
+        "awayWinProb": 0.40023433774331485,
+        "projectedMargin": 3.411999999999999,
+        "sigma": 13.5,
+        "classification": "Estimated",
+        "modelVersion": "2.0",
+        "inputSchemaVersion": "2",
+        "inputs": {
+          "home": {
+            "inputSource": "aggregates",
+            "injurySource": "none",
+            "injuryPointsLost": 0,
+            "injuryPlayers": [],
+            "injuryReportTs": null
+          },
+          "away": {
+            "inputSource": "aggregates",
+            "injurySource": "none",
+            "injuryPointsLost": 0,
+            "injuryPlayers": [],
+            "injuryReportTs": null
+          }
+        }
+      }
+    },
+    {
+      "id": "apisp-board-Football-ae3429e95ee704c7fd001cade20072d0",
+      "gameId": "ae3429e95ee704c7fd001cade20072d0",
+      "sport": "Football",
+      "league": "NFL",
+      "home": "Tennessee Titans",
+      "away": "Washington Commanders",
+      "startAt": "2026-12-06T18:00:00.000Z",
+      "startTs": 1796580000000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-12-06T06:00:15.382Z",
+          "moneyline": {
+            "home": 167,
+            "away": -199
+          },
+          "spread": {
+            "line": 3.5,
+            "home": -107,
+            "away": -112
+          },
+          "total": {
+            "line": 42.5,
+            "over": -110,
+            "under": -109
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.6506355511585917,
+        "awayWinProb": 0.34936444884140827,
+        "projectedMargin": 5.225000000000001,
+        "sigma": 13.5,
+        "classification": "Estimated",
+        "modelVersion": "2.0",
+        "inputSchemaVersion": "2",
+        "inputs": {
+          "home": {
+            "inputSource": "aggregates",
+            "injurySource": "none",
+            "injuryPointsLost": 0,
+            "injuryPlayers": [],
+            "injuryReportTs": null
+          },
+          "away": {
+            "inputSource": "aggregates",
+            "injurySource": "none",
+            "injuryPointsLost": 0,
+            "injuryPlayers": [],
+            "injuryReportTs": null
+          }
+        }
+      }
+    },
+    {
+      "id": "apisp-board-Hockey-b844ec87c470bca9d95415c4a378cde7",
+      "gameId": "b844ec87c470bca9d95415c4a378cde7",
+      "sport": "Hockey",
+      "league": "NHL",
+      "home": "Pittsburgh Penguins",
+      "away": "San Jose Sharks",
+      "startAt": "2026-12-06T20:10:00.000Z",
+      "startTs": 1796587800000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-12-06T06:00:15.382Z",
+          "moneyline": {
+            "home": -135,
+            "away": 114
+          },
+          "spread": {
+            "line": -1.5,
+            "home": 170,
+            "away": -205
+          },
+          "total": {
+            "line": 6.5,
+            "over": -122,
+            "under": 102
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.732371161132366,
+        "awayWinProb": 0.267628838867634,
+        "projectedMargin": 1.7360000000000002,
+        "sigma": 2.8,
+        "classification": "Estimated",
+        "modelVersion": "2.0",
+        "inputSchemaVersion": "2",
+        "inputs": {
+          "home": {
+            "inputSource": "aggregates",
+            "injurySource": "none",
+            "injuryPointsLost": 0,
+            "injuryPlayers": [],
+            "injuryReportTs": null
+          },
+          "away": {
+            "inputSource": "aggregates",
+            "injurySource": "none",
+            "injuryPointsLost": 0,
+            "injuryPlayers": [],
+            "injuryReportTs": null
+          }
+        }
+      }
+    },
+    {
+      "id": "apisp-board-Basketball-028e5ee425462599c489905e1781f155",
+      "gameId": "028e5ee425462599c489905e1781f155",
+      "sport": "Basketball",
+      "league": "NBA",
+      "home": "Houston Rockets",
+      "away": "Phoenix Suns",
+      "startAt": "2026-12-06T20:40:00.000Z",
+      "startTs": 1796589600000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-12-06T06:00:15.382Z",
+          "moneyline": {
+            "home": -438,
+            "away": 341
+          },
+          "spread": {
+            "line": -9.5,
+            "home": -111,
+            "away": -108
+          },
+          "total": {
+            "line": 221.5,
+            "over": -107,
+            "under": -113
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.8303991703712623,
+        "awayWinProb": 0.16960082962873768,
+        "projectedMargin": 10.991054010000006,
+        "sigma": 11.5,
+        "classification": "Estimated",
+        "modelVersion": "2.0",
+        "inputSchemaVersion": "2",
+        "inputs": {
+          "home": {
+            "inputSource": "ratings",
+            "injurySource": "priced",
+            "injuryPointsLost": 0.6307,
+            "injuryPlayers": [
+              {
+                "name": "Isaiah Crawford",
+                "status": "Out",
+                "appliedPoints": 0.6307
+              },
+              {
+                "name": "Julian Phillips",
+                "status": "Out",
+                "appliedPoints": 0
+              },
+              {
+                "name": "Steven Adams",
+                "status": "Available",
+                "appliedPoints": 0
+              }
+            ],
+            "injuryReportTs": "2026-12-01T02:00:00+00:00"
+          },
+          "away": {
+            "inputSource": "ratings",
+            "injurySource": "priced",
+            "injuryPointsLost": 0,
+            "injuryPlayers": [
+              {
+                "name": "Mark Williams",
+                "status": "Out",
+                "appliedPoints": 0
+              }
+            ],
+            "injuryReportTs": "2026-12-01T02:00:00+00:00"
+          }
+        }
+      }
+    },
+    {
+      "id": "apisp-board-Football-f4897f48a5351881280f7598bd826408",
+      "gameId": "f4897f48a5351881280f7598bd826408",
+      "sport": "Football",
+      "league": "NFL",
+      "home": "Arizona Cardinals",
+      "away": "Philadelphia Eagles",
+      "startAt": "2026-12-06T21:05:00.000Z",
+      "startTs": 1796591100000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-12-06T06:00:15.382Z",
+          "moneyline": {
+            "home": 171,
+            "away": -204
+          },
+          "spread": {
+            "line": 3.5,
+            "home": -101,
+            "away": -119
+          },
+          "total": {
+            "line": 37.5,
+            "over": -116,
+            "under": -103
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.4333790511421547,
+        "awayWinProb": 0.5666209488578453,
+        "projectedMargin": -2.2650000000000006,
+        "sigma": 13.5,
+        "classification": "Estimated",
+        "modelVersion": "2.0",
+        "inputSchemaVersion": "2",
+        "inputs": {
+          "home": {
+            "inputSource": "aggregates",
+            "injurySource": "none",
+            "injuryPointsLost": 0,
+            "injuryPlayers": [],
+            "injuryReportTs": null
+          },
+          "away": {
+            "inputSource": "aggregates",
+            "injurySource": "none",
+            "injuryPointsLost": 0,
+            "injuryPlayers": [],
+            "injuryReportTs": null
+          }
+        }
+      }
+    },
+    {
+      "id": "apisp-board-Football-9a55467e1cd6310ae2af20d8154612e1",
+      "gameId": "9a55467e1cd6310ae2af20d8154612e1",
+      "sport": "Football",
+      "league": "NFL",
+      "home": "Denver Broncos",
+      "away": "Miami Dolphins",
+      "startAt": "2026-12-06T21:05:00.000Z",
+      "startTs": 1796591100000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-12-06T06:00:15.382Z",
+          "moneyline": {
+            "home": -1780,
+            "away": 970
+          },
+          "spread": {
+            "line": -16.5,
+            "home": -121,
+            "away": 101
+          },
+          "total": {
+            "line": 36.5,
+            "over": -103,
+            "under": -117
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.7473418594221108,
+        "awayWinProb": 0.25265814057788916,
+        "projectedMargin": 8.993000000000002,
+        "sigma": 13.5,
+        "classification": "Estimated",
+        "modelVersion": "2.0",
+        "inputSchemaVersion": "2",
+        "inputs": {
+          "home": {
+            "inputSource": "aggregates",
+            "injurySource": "none",
+            "injuryPointsLost": 0,
+            "injuryPlayers": [],
+            "injuryReportTs": null
+          },
+          "away": {
+            "inputSource": "aggregates",
+            "injurySource": "none",
+            "injuryPointsLost": 0,
+            "injuryPlayers": [],
+            "injuryReportTs": null
+          }
+        }
+      }
+    },
+    {
+      "id": "apisp-board-Football-4116dbff75ab7957b69c2152f204b74d",
+      "gameId": "4116dbff75ab7957b69c2152f204b74d",
+      "sport": "Football",
+      "league": "NFL",
+      "home": "New England Patriots",
+      "away": "Buffalo Bills",
+      "startAt": "2026-12-06T21:25:00.000Z",
+      "startTs": 1796592300000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-12-06T06:00:15.382Z",
+          "moneyline": {
+            "home": 351,
+            "away": -451
+          },
+          "spread": {
+            "line": 8.5,
+            "home": -110,
+            "away": -109
+          },
+          "total": {
+            "line": 44.5,
+            "over": -102,
+            "under": -117
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.5713364762487337,
+        "awayWinProb": 0.42866352375126626,
+        "projectedMargin": 2.4269999999999996,
+        "sigma": 13.5,
+        "classification": "Estimated",
+        "modelVersion": "2.0",
+        "inputSchemaVersion": "2",
+        "inputs": {
+          "home": {
+            "inputSource": "aggregates",
+            "injurySource": "none",
+            "injuryPointsLost": 0,
+            "injuryPlayers": [],
+            "injuryReportTs": null
+          },
+          "away": {
+            "inputSource": "aggregates",
+            "injurySource": "none",
+            "injuryPointsLost": 0,
+            "injuryPlayers": [],
+            "injuryReportTs": null
+          }
+        }
+      }
+    },
+    {
+      "id": "apisp-board-Football-c186c605febd6370b292469c9151cfb3",
+      "gameId": "c186c605febd6370b292469c9151cfb3",
+      "sport": "Football",
+      "league": "NFL",
+      "home": "Minnesota Vikings",
+      "away": "Carolina Panthers",
+      "startAt": "2026-12-06T21:25:00.000Z",
+      "startTs": 1796592300000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-12-06T06:00:15.382Z",
+          "moneyline": {
+            "home": -328,
+            "away": 265
+          },
+          "spread": {
+            "line": -7,
+            "home": -109,
+            "away": -110
+          },
+          "total": {
+            "line": 44.5,
+            "over": -107,
+            "under": -112
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.8520312787341653,
+        "awayWinProb": 0.1479687212658347,
+        "projectedMargin": 14.110000000000003,
+        "sigma": 13.5,
+        "classification": "Estimated",
+        "modelVersion": "2.0",
+        "inputSchemaVersion": "2",
+        "inputs": {
+          "home": {
+            "inputSource": "aggregates",
+            "injurySource": "none",
+            "injuryPointsLost": 0,
+            "injuryPlayers": [],
+            "injuryReportTs": null
+          },
+          "away": {
+            "inputSource": "aggregates",
+            "injurySource": "none",
+            "injuryPointsLost": 0,
+            "injuryPlayers": [],
+            "injuryReportTs": null
+          }
+        }
+      }
+    },
+    {
+      "id": "apisp-board-Basketball-98ce6561f79a35dda6053e2004aa78fc",
+      "gameId": "98ce6561f79a35dda6053e2004aa78fc",
+      "sport": "Basketball",
+      "league": "NBA",
+      "home": "Utah Jazz",
+      "away": "Milwaukee Bucks",
+      "startAt": "2026-12-06T22:10:00.000Z",
+      "startTs": 1796595000000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-12-06T06:00:15.382Z",
+          "moneyline": {
+            "home": -155,
+            "away": 130
+          },
+          "spread": {
+            "line": -3.5,
+            "home": -105,
+            "away": -115
+          },
+          "total": {
+            "line": 229.5,
+            "over": -106,
+            "under": -114
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.7160359904437168,
+        "awayWinProb": 0.2839640095562832,
+        "projectedMargin": 6.56771389999998,
+        "sigma": 11.5,
+        "classification": "Estimated",
+        "modelVersion": "2.0",
+        "inputSchemaVersion": "2",
+        "inputs": {
+          "home": {
+            "inputSource": "ratings",
+            "injurySource": "priced",
+            "injuryPointsLost": 3.2882,
+            "injuryPlayers": [
+              {
+                "name": "Lauri Markkanen",
+                "status": "Out",
+                "appliedPoints": 3.2882
+              },
+              {
+                "name": "Harrison Ingram",
+                "status": "Out",
+                "appliedPoints": 0
+              },
+              {
+                "name": "Jaren Jackson Jr.",
+                "status": "Out",
+                "appliedPoints": 0
+              },
+              {
+                "name": "Jonas Aidoo",
+                "status": "Out",
+                "appliedPoints": 0
+              },
+              {
+                "name": "Kobe Bufkin",
+                "status": "Out",
+                "appliedPoints": 0
+              },
+              {
+                "name": "Svi Mykhailiuk",
+                "status": "Out",
+                "appliedPoints": 0
+              }
+            ],
+            "injuryReportTs": "2026-12-01T02:00:00+00:00"
+          },
+          "away": {
+            "inputSource": "ratings",
+            "injurySource": "priced",
+            "injuryPointsLost": 2.7247,
+            "injuryPlayers": [
+              {
+                "name": "Jaime Jaquez Jr.",
+                "status": "Out",
+                "appliedPoints": 1.771
+              },
+              {
+                "name": "Kasparas Jakucionis",
+                "status": "Out",
+                "appliedPoints": 0.9537
+              },
+              {
+                "name": "Bogoljub Markovic",
+                "status": "Out",
+                "appliedPoints": 0
+              },
+              {
+                "name": "Cormac Ryan",
+                "status": "Out",
+                "appliedPoints": 0
+              },
+              {
+                "name": "Kam Jones",
+                "status": "Out",
+                "appliedPoints": 0
+              },
+              {
+                "name": "Myles Turner",
+                "status": "Out",
+                "appliedPoints": 0
+              }
+            ],
+            "injuryReportTs": "2026-12-01T02:00:00+00:00"
+          }
+        }
+      }
+    },
+    {
+      "id": "apisp-board-Hockey-255113db19ec8c1f5e1c45d16b7e2469",
+      "gameId": "255113db19ec8c1f5e1c45d16b7e2469",
+      "sport": "Hockey",
+      "league": "NHL",
+      "home": "St Louis Blues",
+      "away": "Nashville Predators",
+      "startAt": "2026-12-06T22:10:00.000Z",
+      "startTs": 1796595000000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-12-06T06:00:15.382Z",
+          "moneyline": {
+            "home": -155,
+            "away": 130
+          },
+          "spread": {
+            "line": -1.5,
+            "home": 160,
+            "away": -192
+          },
+          "total": {
+            "line": 5.5,
+            "over": -135,
+            "under": 114
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": null
+    },
+    {
+      "id": "apisp-board-Basketball-a0f9e8fe2bf16915a30b5f5033b2a519",
+      "gameId": "a0f9e8fe2bf16915a30b5f5033b2a519",
+      "sport": "Basketball",
+      "league": "NBA",
+      "home": "Cleveland Cavaliers",
+      "away": "Orlando Magic",
+      "startAt": "2026-12-06T23:10:00.000Z",
+      "startTs": 1796598600000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-12-06T06:00:15.382Z",
+          "moneyline": {
+            "home": -134,
+            "away": 113
+          },
+          "spread": {
+            "line": -1.5,
+            "home": -117,
+            "away": -103
+          },
+          "total": {
+            "line": 222.5,
+            "over": -110,
+            "under": -110
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.4187633806820439,
+        "awayWinProb": 0.5812366193179561,
+        "projectedMargin": -2.358168560000027,
+        "sigma": 11.5,
+        "classification": "Estimated",
+        "modelVersion": "2.0",
+        "inputSchemaVersion": "2",
+        "inputs": {
+          "home": {
+            "inputSource": "ratings",
+            "injurySource": "priced",
+            "injuryPointsLost": 7.2387,
+            "injuryPlayers": [
+              {
+                "name": "Evan Mobley",
+                "status": "Out",
+                "appliedPoints": 5.5104
+              },
+              {
+                "name": "Norchad Omier",
+                "status": "Out",
+                "appliedPoints": 1.7283
+              },
+              {
+                "name": "Nae'Qwan Tomlin",
+                "status": "Out",
+                "appliedPoints": 0
+              }
+            ],
+            "injuryReportTs": "2026-12-01T02:00:00+00:00"
+          },
+          "away": {
+            "inputSource": "ratings",
+            "injurySource": "unverified",
+            "injuryPointsLost": 0,
+            "injuryPlayers": [],
+            "injuryReportTs": "2026-12-01T02:00:00+00:00"
+          }
+        }
+      }
+    },
+    {
+      "id": "apisp-board-Basketball-882987ed4060bb57d0b0e2304d93d5fd",
+      "gameId": "882987ed4060bb57d0b0e2304d93d5fd",
+      "sport": "Basketball",
+      "league": "NBA",
+      "home": "New York Knicks",
+      "away": "Washington Wizards",
+      "startAt": "2026-12-06T23:10:00.000Z",
+      "startTs": 1796598600000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-12-06T06:00:15.382Z",
+          "moneyline": {
+            "home": -515,
+            "away": 392
+          },
+          "spread": {
+            "line": -10.5,
+            "home": -116,
+            "away": -105
+          },
+          "total": {
+            "line": 217.5,
+            "over": -115,
+            "under": -105
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.810993620065066,
+        "awayWinProb": 0.18900637993493397,
+        "projectedMargin": 10.137981714999988,
+        "sigma": 11.5,
+        "classification": "Estimated",
+        "modelVersion": "2.0",
+        "inputSchemaVersion": "2",
+        "inputs": {
+          "home": {
+            "inputSource": "ratings",
+            "injurySource": "priced",
+            "injuryPointsLost": 1.6341,
+            "injuryPlayers": [
+              {
+                "name": "Andre Drummond",
+                "status": "Out",
+                "appliedPoints": 1.6341
+              },
+              {
+                "name": "Jordan Clarkson",
+                "status": "Questionable",
+                "appliedPoints": 0
+              },
+              {
+                "name": "Josh Hart",
+                "status": "Questionable",
+                "appliedPoints": 0
+              }
+            ],
+            "injuryReportTs": "2026-12-01T02:00:00+00:00"
+          },
+          "away": {
+            "inputSource": "ratings",
+            "injurySource": "unverified",
+            "injuryPointsLost": 0,
+            "injuryPlayers": [],
+            "injuryReportTs": "2026-12-01T02:00:00+00:00"
+          }
+        }
+      }
+    },
+    {
+      "id": "apisp-board-Basketball-2f5dbee524f4b57f556d1f8f755f9fb5",
+      "gameId": "2f5dbee524f4b57f556d1f8f755f9fb5",
+      "sport": "Basketball",
+      "league": "NBA",
+      "home": "Minnesota Timberwolves",
+      "away": "Los Angeles Clippers",
+      "startAt": "2026-12-07T00:10:00.000Z",
+      "startTs": 1796602200000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-12-06T06:00:15.382Z",
+          "moneyline": {
+            "home": -296,
+            "away": 241
+          },
+          "spread": {
+            "line": -7.5,
+            "home": -108,
+            "away": -112
+          },
+          "total": {
+            "line": 218.5,
+            "over": -113,
+            "under": -107
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.8685526185690622,
+        "awayWinProb": 0.13144738143093782,
+        "projectedMargin": 12.875119249999994,
+        "sigma": 11.5,
+        "classification": "Estimated",
+        "modelVersion": "2.0",
+        "inputSchemaVersion": "2",
+        "inputs": {
+          "home": {
+            "inputSource": "ratings",
+            "injurySource": "priced",
+            "injuryPointsLost": 3.1167,
+            "injuryPlayers": [
+              {
+                "name": "LaMelo Ball",
+                "status": "Out",
+                "appliedPoints": 3.1167
+              },
+              {
+                "name": "Anthony Edwards",
+                "status": "Out",
+                "appliedPoints": 0
+              },
+              {
+                "name": "Donte DiVincenzo",
+                "status": "Out",
+                "appliedPoints": 0
+              },
+              {
+                "name": "Jaylen Clark",
+                "status": "Out",
+                "appliedPoints": 0
+              },
+              {
+                "name": "Joan Beringer",
+                "status": "Available",
+                "appliedPoints": 0
+              }
+            ],
+            "injuryReportTs": "2026-12-01T02:00:00+00:00"
+          },
+          "away": {
+            "inputSource": "ratings",
+            "injurySource": "priced",
+            "injuryPointsLost": 0,
+            "injuryPlayers": [
+              {
+                "name": "Bradley Beal",
+                "status": "Out",
+                "appliedPoints": 0
+              },
+              {
+                "name": "Cam Christie",
+                "status": "Out",
+                "appliedPoints": 0
+              },
+              {
+                "name": "Jordan Miller",
+                "status": "Out",
+                "appliedPoints": 0
+              },
+              {
+                "name": "Nick Martinelli",
+                "status": "Out",
+                "appliedPoints": 0
+              },
+              {
+                "name": "Yanic Konan Niederhauser",
+                "status": "Questionable",
+                "appliedPoints": 0
+              }
+            ],
+            "injuryReportTs": "2026-12-01T02:00:00+00:00"
+          }
+        }
+      }
+    },
+    {
+      "id": "apisp-board-Basketball-4e4abcf8e47129e452d8e536f709a7bb",
+      "gameId": "4e4abcf8e47129e452d8e536f709a7bb",
+      "sport": "Basketball",
+      "league": "NBA",
+      "home": "Oklahoma City Thunder",
+      "away": "Los Angeles Lakers",
+      "startAt": "2026-12-07T00:10:00.000Z",
+      "startTs": 1796602200000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-12-06T06:00:15.382Z",
+          "moneyline": {
+            "home": 114,
+            "away": -135
+          },
+          "spread": {
+            "line": 2.5,
+            "home": -110,
+            "away": -110
+          },
+          "total": {
+            "line": 224.5,
+            "over": -112,
+            "under": -108
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.3955639100814935,
+        "awayWinProb": 0.6044360899185065,
+        "projectedMargin": -3.045734975000003,
+        "sigma": 11.5,
+        "classification": "Estimated",
+        "modelVersion": "2.0",
+        "inputSchemaVersion": "2",
+        "inputs": {
+          "home": {
+            "inputSource": "ratings",
+            "injurySource": "priced",
+            "injuryPointsLost": 3.7914,
+            "injuryPlayers": [
+              {
+                "name": "Aday Mara",
+                "status": "Out",
+                "appliedPoints": 3.7914
+              },
+              {
+                "name": "Cason Wallace",
+                "status": "Out",
+                "appliedPoints": 0
+              },
+              {
+                "name": "Chet Holmgren",
+                "status": "Out",
+                "appliedPoints": 0
+              },
+              {
+                "name": "Jalen Williams",
+                "status": "Out",
+                "appliedPoints": 0
+              },
+              {
+                "name": "Jaylin Williams",
+                "status": "Out",
+                "appliedPoints": 0
+              },
+              {
+                "name": "Nikola Topic",
+                "status": "Out",
+                "appliedPoints": 0
+              }
+            ],
+            "injuryReportTs": "2026-12-01T02:00:00+00:00"
+          },
+          "away": {
+            "inputSource": "ratings",
+            "injurySource": "priced",
+            "injuryPointsLost": 0,
+            "injuryPlayers": [
+              {
+                "name": "Bronny James",
+                "status": "Out",
+                "appliedPoints": 0
+              },
+              {
+                "name": "Quentin Grimes",
+                "status": "Available",
+                "appliedPoints": 0
+              }
+            ],
+            "injuryReportTs": "2026-12-01T02:00:00+00:00"
+          }
+        }
+      }
+    },
+    {
+      "id": "apisp-board-Hockey-fc29626a06f77b9446666bdf1a483756",
+      "gameId": "fc29626a06f77b9446666bdf1a483756",
+      "sport": "Hockey",
+      "league": "NHL",
+      "home": "Chicago Blackhawks",
+      "away": "Edmonton Oilers",
+      "startAt": "2026-12-07T00:10:00.000Z",
+      "startTs": 1796602200000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-12-06T06:00:15.382Z",
+          "moneyline": {
+            "home": 170,
+            "away": -205
+          },
+          "spread": {
+            "line": 1.5,
+            "home": -148,
+            "away": 124
+          },
+          "total": {
+            "line": 6.5,
+            "over": 114,
+            "under": -135
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.4165551458120417,
+        "awayWinProb": 0.5834448541879582,
+        "projectedMargin": -0.5899999999999999,
+        "sigma": 2.8,
+        "classification": "Estimated",
+        "modelVersion": "2.0",
+        "inputSchemaVersion": "2",
+        "inputs": {
+          "home": {
+            "inputSource": "aggregates",
+            "injurySource": "none",
+            "injuryPointsLost": 0,
+            "injuryPlayers": [],
+            "injuryReportTs": null
+          },
+          "away": {
+            "inputSource": "aggregates",
+            "injurySource": "none",
+            "injuryPointsLost": 0,
+            "injuryPlayers": [],
+            "injuryReportTs": null
+          }
+        }
+      }
+    },
+    {
+      "id": "apisp-board-Hockey-e3fc5666497f17fd331bb57e617f154e",
+      "gameId": "e3fc5666497f17fd331bb57e617f154e",
+      "sport": "Hockey",
+      "league": "NHL",
+      "home": "Montréal Canadiens",
+      "away": "Ottawa Senators",
+      "startAt": "2026-12-07T00:10:00.000Z",
+      "startTs": 1796602200000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-12-06T06:00:15.382Z",
+          "moneyline": {
+            "home": -125,
+            "away": 105
+          },
+          "spread": {
+            "line": -1.5,
+            "home": 200,
+            "away": -245
+          },
+          "total": {
+            "line": 6.5,
+            "over": 110,
+            "under": -130
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": null
+    },
+    {
+      "id": "apisp-board-Hockey-58e8095f55f85cef7bb391345102317a",
+      "gameId": "58e8095f55f85cef7bb391345102317a",
+      "sport": "Hockey",
+      "league": "NHL",
+      "home": "Anaheim Ducks",
+      "away": "Winnipeg Jets",
+      "startAt": "2026-12-07T01:10:00.000Z",
+      "startTs": 1796605800000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-12-06T06:00:15.382Z",
+          "moneyline": {
+            "home": -142,
+            "away": 120
+          },
+          "spread": {
+            "line": -1.5,
+            "home": 170,
+            "away": -205
+          },
+          "total": {
+            "line": 6.5,
+            "over": -130,
+            "under": 110
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.42032138682992903,
+        "awayWinProb": 0.579678613170071,
+        "projectedMargin": -0.5629999999999997,
+        "sigma": 2.8,
+        "classification": "Estimated",
+        "modelVersion": "2.0",
+        "inputSchemaVersion": "2",
+        "inputs": {
+          "home": {
+            "inputSource": "aggregates",
+            "injurySource": "none",
+            "injuryPointsLost": 0,
+            "injuryPlayers": [],
+            "injuryReportTs": null
+          },
+          "away": {
+            "inputSource": "aggregates",
+            "injurySource": "none",
+            "injuryPointsLost": 0,
+            "injuryPlayers": [],
+            "injuryReportTs": null
+          }
+        }
+      }
+    },
+    {
+      "id": "apisp-board-Hockey-cf6055f70698c0f9d6223f6a4dc1302e",
+      "gameId": "cf6055f70698c0f9d6223f6a4dc1302e",
+      "sport": "Hockey",
+      "league": "NHL",
+      "home": "Seattle Kraken",
+      "away": "Buffalo Sabres",
+      "startAt": "2026-12-07T01:10:00.000Z",
+      "startTs": 1796605800000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-12-06T06:00:15.382Z",
+          "moneyline": {
+            "home": 130,
+            "away": -155
+          },
+          "spread": {
+            "line": 1.5,
+            "home": -185,
+            "away": 154
+          },
+          "total": {
+            "line": 6.5,
+            "over": -110,
+            "under": -110
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.5877596096765667,
+        "awayWinProb": 0.4122403903234333,
+        "projectedMargin": 0.621,
+        "sigma": 2.8,
+        "classification": "Estimated",
+        "modelVersion": "2.0",
+        "inputSchemaVersion": "2",
+        "inputs": {
+          "home": {
+            "inputSource": "aggregates",
+            "injurySource": "none",
+            "injuryPointsLost": 0,
+            "injuryPlayers": [],
+            "injuryReportTs": null
+          },
+          "away": {
+            "inputSource": "aggregates",
+            "injurySource": "none",
+            "injuryPointsLost": 0,
+            "injuryPlayers": [],
+            "injuryReportTs": null
+          }
+        }
+      }
+    },
+    {
+      "id": "apisp-board-Football-26bf8e165d2d273ed0772a355f07ab16",
+      "gameId": "26bf8e165d2d273ed0772a355f07ab16",
+      "sport": "Football",
+      "league": "NFL",
+      "home": "Pittsburgh Steelers",
+      "away": "Houston Texans",
+      "startAt": "2026-12-07T01:20:00.000Z",
+      "startTs": 1796606400000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-12-06T06:00:15.382Z",
+          "moneyline": {
+            "home": 111,
+            "away": -131
+          },
+          "spread": {
+            "line": 1.5,
+            "home": -103,
+            "away": -116
+          },
+          "total": {
+            "line": 36.5,
+            "over": -112,
+            "under": -107
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.6513481741211666,
+        "awayWinProb": 0.34865182587883337,
+        "projectedMargin": 5.251000000000001,
+        "sigma": 13.5,
+        "classification": "Estimated",
+        "modelVersion": "2.0",
+        "inputSchemaVersion": "2",
+        "inputs": {
+          "home": {
+            "inputSource": "aggregates",
+            "injurySource": "none",
+            "injuryPointsLost": 0,
+            "injuryPlayers": [],
+            "injuryReportTs": null
+          },
+          "away": {
+            "inputSource": "aggregates",
+            "injurySource": "none",
+            "injuryPointsLost": 0,
+            "injuryPlayers": [],
+            "injuryReportTs": null
+          }
+        }
+      }
+    },
+    {
+      "id": "apisp-board-Basketball-c7bd9abc529347daa96b4268f0fa8c77",
+      "gameId": "c7bd9abc529347daa96b4268f0fa8c77",
+      "sport": "Basketball",
+      "league": "NBA",
+      "home": "Denver Nuggets",
+      "away": "Sacramento Kings",
+      "startAt": "2026-12-07T02:10:00.000Z",
+      "startTs": 1796609400000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-12-06T06:00:15.382Z",
+          "moneyline": {
+            "home": -980,
+            "away": 650
+          },
+          "spread": {
+            "line": -13.5,
+            "home": -118,
+            "away": -103
+          },
+          "total": {
+            "line": 229.5,
+            "over": -110,
+            "under": -110
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.8924647754653878,
+        "awayWinProb": 0.10753522453461217,
+        "projectedMargin": 14.257049294999973,
+        "sigma": 11.5,
+        "classification": "Estimated",
+        "modelVersion": "2.0",
+        "inputSchemaVersion": "2",
+        "inputs": {
+          "home": {
+            "inputSource": "ratings",
+            "injurySource": "unverified",
+            "injuryPointsLost": 0,
+            "injuryPlayers": [],
+            "injuryReportTs": "2026-12-01T02:00:00+00:00"
+          },
+          "away": {
+            "inputSource": "ratings",
+            "injurySource": "priced",
+            "injuryPointsLost": 3.2265,
+            "injuryPlayers": [
+              {
+                "name": "Zach LaVine",
+                "status": "Out",
+                "appliedPoints": 3.2265
+              },
+              {
+                "name": "Jonathan Mogbo",
+                "status": "Out",
+                "appliedPoints": 0
+              },
+              {
+                "name": "Maxime Raynaud",
+                "status": "Out",
+                "appliedPoints": 0
+              },
+              {
+                "name": "Sean Pedulla",
+                "status": "Out",
+                "appliedPoints": 0
+              }
+            ],
+            "injuryReportTs": "2026-12-01T02:00:00+00:00"
+          }
+        }
+      }
+    },
+    {
+      "id": "apisp-board-Football-0db4646c964ecdff19957373fe707546",
+      "gameId": "0db4646c964ecdff19957373fe707546",
+      "sport": "Football",
+      "league": "NFL",
+      "home": "Seattle Seahawks",
+      "away": "Dallas Cowboys",
+      "startAt": "2026-12-08T01:15:00.000Z",
+      "startTs": 1796692500000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-12-06T06:00:15.382Z",
+          "moneyline": {
+            "home": -329,
+            "away": 266
+          },
+          "spread": {
+            "line": -7,
+            "home": -107,
+            "away": -112
+          },
+          "total": {
+            "line": 51.5,
+            "over": -120,
+            "under": 100
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.70471149689293,
+        "awayWinProb": 0.29528850310707,
+        "projectedMargin": 7.263000000000002,
+        "sigma": 13.5,
+        "classification": "Estimated",
+        "modelVersion": "2.0",
+        "inputSchemaVersion": "2",
+        "inputs": {
+          "home": {
+            "inputSource": "aggregates",
+            "injurySource": "none",
+            "injuryPointsLost": 0,
+            "injuryPlayers": [],
+            "injuryReportTs": null
+          },
+          "away": {
+            "inputSource": "aggregates",
+            "injurySource": "none",
+            "injuryPointsLost": 0,
+            "injuryPlayers": [],
+            "injuryReportTs": null
+          }
+        }
+      }
+    },
+    {
+      "id": "apisp-board-Basketball-d227a4aed470de9d15141e0e5fd3191e",
+      "gameId": "d227a4aed470de9d15141e0e5fd3191e",
+      "sport": "Basketball",
+      "league": "NBA",
+      "home": "Atlanta Hawks",
+      "away": "Boston Celtics",
+      "startAt": "2026-12-09T00:10:00.000Z",
+      "startTs": 1796775000000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-12-06T06:00:15.382Z",
+          "moneyline": {
+            "home": 135,
+            "away": -160
+          },
+          "spread": {
+            "line": 3.5,
+            "home": -106,
+            "away": -114
+          },
+          "total": {
+            "line": 208.5,
+            "over": -110,
+            "under": -110
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.5685049246810452,
+        "awayWinProb": 0.4314950753189548,
+        "projectedMargin": 1.9845445999999938,
+        "sigma": 11.5,
+        "classification": "Estimated",
+        "modelVersion": "2.0",
+        "inputSchemaVersion": "2",
+        "inputs": {
+          "home": {
+            "inputSource": "ratings",
+            "injurySource": "priced",
+            "injuryPointsLost": 3.2448,
+            "injuryPlayers": [
+              {
+                "name": "CJ McCollum",
+                "status": "Out",
+                "appliedPoints": 2.0482
+              },
+              {
+                "name": "Jock Landale",
+                "status": "Out",
+                "appliedPoints": 1.1966
+              },
+              {
+                "name": "Asa Newell",
+                "status": "Out",
+                "appliedPoints": 0
+              },
+              {
+                "name": "Jalen Wilson",
+                "status": "Doubtful",
+                "appliedPoints": 0
+              },
+              {
+                "name": "Mouhamed Gueye",
+                "status": "Out",
+                "appliedPoints": 0
+              }
+            ],
+            "injuryReportTs": "2026-12-01T02:00:00+00:00"
+          },
+          "away": {
+            "inputSource": "ratings",
+            "injurySource": "priced",
+            "injuryPointsLost": 5.0064,
+            "injuryPlayers": [
+              {
+                "name": "Paul George",
+                "status": "Out",
+                "appliedPoints": 5.0064
+              },
+              {
+                "name": "Devin Carter",
+                "status": "Out",
+                "appliedPoints": 0
+              },
+              {
+                "name": "Dillon Mitchell",
+                "status": "Out",
+                "appliedPoints": 0
+              },
+              {
+                "name": "Mitchell Robinson",
+                "status": "Available",
+                "appliedPoints": 0
+              }
+            ],
+            "injuryReportTs": "2026-12-01T02:00:00+00:00"
+          }
+        }
+      }
+    },
+    {
+      "id": "apisp-board-Basketball-c3b57d1696c9a70238a581ec77f73205",
+      "gameId": "c3b57d1696c9a70238a581ec77f73205",
+      "sport": "Basketball",
+      "league": "NBA",
+      "home": "Memphis Grizzlies",
+      "away": "San Antonio Spurs",
+      "startAt": "2026-12-09T02:40:00.000Z",
+      "startTs": 1796784000000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-12-06T06:00:15.382Z",
+          "moneyline": {
+            "home": 234,
+            "away": -287
+          },
+          "spread": {
+            "line": 7.5,
+            "home": -114,
+            "away": -106
+          },
+          "total": {
+            "line": 217.5,
+            "over": -110,
+            "under": -110
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.9237528836938842,
+        "awayWinProb": 0.0762471163061158,
+        "projectedMargin": 16.4539355,
+        "sigma": 11.5,
+        "classification": "Estimated",
+        "modelVersion": "2.0",
+        "inputSchemaVersion": "2",
+        "inputs": {
+          "home": {
+            "inputSource": "ratings",
+            "injurySource": "priced",
+            "injuryPointsLost": 8.6522,
+            "injuryPlayers": [
+              {
+                "name": "Cameron Boozer",
+                "status": "Out",
+                "appliedPoints": 5.2024
+              },
+              {
+                "name": "Zach Edey",
+                "status": "Out",
+                "appliedPoints": 3.3275
+              },
+              {
+                "name": "Jerami Grant",
+                "status": "Out",
+                "appliedPoints": 0.1223
+              },
+              {
+                "name": "GG Jackson",
+                "status": "Out",
+                "appliedPoints": 0
+              },
+              {
+                "name": "Isaiah Stewart",
+                "status": "Questionable",
+                "appliedPoints": 0
+              },
+              {
+                "name": "Karim Lopez",
+                "status": "Out",
+                "appliedPoints": 0
+              },
+              {
+                "name": "Scotty Pippen Jr.",
+                "status": "Out",
+                "appliedPoints": 0
+              }
+            ],
+            "injuryReportTs": "2026-12-01T02:00:00+00:00"
+          },
+          "away": {
+            "inputSource": "ratings",
+            "injurySource": "priced",
+            "injuryPointsLost": 26.243,
+            "injuryPlayers": [
+              {
+                "name": "Victor Wembanyama",
+                "status": "Out",
+                "appliedPoints": 21.0789
+              },
+              {
+                "name": "Dylan Harper",
+                "status": "Out",
+                "appliedPoints": 5.1641
+              },
+              {
+                "name": "Keldon Johnson",
+                "status": "Available",
+                "appliedPoints": 0
+              },
+              {
+                "name": "Tobias Harris",
+                "status": "Out",
+                "appliedPoints": 0
+              }
+            ],
+            "injuryReportTs": "2026-12-01T02:00:00+00:00"
+          }
+        }
+      }
+    },
+    {
+      "id": "apisp-board-Football-01548e41e7ba5318bb25c9bc2a32f73d",
+      "gameId": "01548e41e7ba5318bb25c9bc2a32f73d",
+      "sport": "Football",
+      "league": "NFL",
+      "home": "New England Patriots",
+      "away": "Minnesota Vikings",
+      "startAt": "2026-12-11T01:15:00.000Z",
+      "startTs": 1796951700000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-12-06T06:00:15.382Z",
+          "moneyline": {
+            "home": 222,
+            "away": -271
+          },
+          "spread": {
+            "line": 6,
+            "home": -109,
+            "away": -110
+          },
+          "total": {
+            "line": 38.5,
+            "over": -118,
+            "under": -102
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.5090124178783326,
+        "awayWinProb": 0.4909875821216674,
+        "projectedMargin": 0.3049999999999997,
+        "sigma": 13.5,
+        "classification": "Estimated",
+        "modelVersion": "2.0",
+        "inputSchemaVersion": "2",
+        "inputs": {
+          "home": {
+            "inputSource": "aggregates",
+            "injurySource": "none",
+            "injuryPointsLost": 0,
+            "injuryPlayers": [],
+            "injuryReportTs": null
+          },
+          "away": {
+            "inputSource": "aggregates",
+            "injurySource": "none",
+            "injuryPointsLost": 0,
+            "injuryPlayers": [],
+            "injuryReportTs": null
+          }
+        }
+      }
+    },
+    {
+      "id": "apisp-board-MMA-2ec97c76610330b584459c0ae2a87b1f",
+      "gameId": "2ec97c76610330b584459c0ae2a87b1f",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Roque Conceicao",
+      "away": "Nilson Rojas",
+      "startAt": "2026-12-12T22:15:00.000Z",
+      "startTs": 1797113700000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-12-06T12:00:15.506Z",
+          "moneyline": {
+            "home": -225,
+            "away": 185
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-884c7fa27932aeb8562464d5f51207e7",
+      "gameId": "884c7fa27932aeb8562464d5f51207e7",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Jacqueline Cavalcanti",
+      "away": "Michelle Montague",
+      "startAt": "2026-12-12T22:45:00.000Z",
+      "startTs": 1797115500000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-12-06T12:00:15.506Z",
+          "moneyline": {
+            "home": 130,
+            "away": -155
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-1d680e1503d77447b8ab5d8513fb0af1",
+      "gameId": "1d680e1503d77447b8ab5d8513fb0af1",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Chris Padilla",
+      "away": "Chase Hooper",
+      "startAt": "2026-12-12T23:00:00.000Z",
+      "startTs": 1797116400000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-12-06T12:00:15.506Z",
+          "moneyline": {
+            "home": -238,
+            "away": 195
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-06e286cfdb55fd3f115ba89b2a412e66",
+      "gameId": "06e286cfdb55fd3f115ba89b2a412e66",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Chris Gutierrez",
+      "away": "Cody Haddon",
+      "startAt": "2026-12-12T23:00:00.000Z",
+      "startTs": 1797116400000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-12-06T12:00:15.506Z",
+          "moneyline": {
+            "home": 260,
+            "away": -325
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-078207b68fc79de4be76268ba3a52de1",
+      "gameId": "078207b68fc79de4be76268ba3a52de1",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Quentin Pasley",
+      "away": "Junior Tafa",
+      "startAt": "2026-12-12T23:15:00.000Z",
+      "startTs": 1797117300000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-12-06T12:00:15.506Z",
+          "moneyline": {
+            "home": -355,
+            "away": 280
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-e37dd907f456562bae2aedac2ca63470",
+      "gameId": "e37dd907f456562bae2aedac2ca63470",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Angela Hill",
+      "away": "Shanelle Dyer",
+      "startAt": "2026-12-13T02:00:00.000Z",
+      "startTs": 1797127200000,
+      "lineSets": [
+        {
+          "bookmaker": "BetMGM",
+          "fetchedAt": "2026-12-06T12:00:15.506Z",
+          "moneyline": {
+            "home": 220,
+            "away": -275
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-129725e255a593caf7bbcd3ef179eb0e",
+      "gameId": "129725e255a593caf7bbcd3ef179eb0e",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "King Green",
+      "away": "Jared Gordon",
+      "startAt": "2026-12-13T02:00:00.000Z",
+      "startTs": 1797127200000,
+      "lineSets": [
+        {
+          "bookmaker": "BetOnline.ag",
+          "fetchedAt": "2026-12-06T12:00:15.506Z",
+          "moneyline": {
+            "home": -260,
+            "away": 216
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-6364e09c83206a0aba10818d109f83a0",
+      "gameId": "6364e09c83206a0aba10818d109f83a0",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Malcolm Wellmaker",
+      "away": "John Yannis",
+      "startAt": "2026-12-13T02:00:00.000Z",
+      "startTs": 1797127200000,
+      "lineSets": [
+        {
+          "bookmaker": "BetOnline.ag",
+          "fetchedAt": "2026-12-06T12:00:15.506Z",
+          "moneyline": {
+            "home": -185,
+            "away": 157
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-e4f85d189e420fb09af770f664174f50",
+      "gameId": "e4f85d189e420fb09af770f664174f50",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Kyler Phillips",
+      "away": "Ethyn Ewing",
+      "startAt": "2026-12-13T02:15:00.000Z",
+      "startTs": 1797128100000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-12-06T12:00:15.506Z",
+          "moneyline": {
+            "home": 225,
+            "away": -278
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-8b46f803bc4422591dadec99e4448a1a",
+      "gameId": "8b46f803bc4422591dadec99e4448a1a",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Brandon Moreno",
+      "away": "Charles Johnson",
+      "startAt": "2026-12-13T03:15:00.000Z",
+      "startTs": 1797131700000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-12-06T12:00:15.506Z",
+          "moneyline": {
+            "home": -205,
+            "away": 170
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-579d237070d5d36330194867176cb694",
+      "gameId": "579d237070d5d36330194867176cb694",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Sergey Pavlovich",
+      "away": "Alex Pereira",
+      "startAt": "2026-12-13T03:45:00.000Z",
+      "startTs": 1797133500000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-12-06T12:00:15.506Z",
+          "moneyline": {
+            "home": -218,
+            "away": 180
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-a76e5fe6c1ea7ed1398b624857d980fc",
+      "gameId": "a76e5fe6c1ea7ed1398b624857d980fc",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Charles Oliveira",
+      "away": "Diego Lopes",
+      "startAt": "2026-12-13T04:15:00.000Z",
+      "startTs": 1797135300000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-12-06T12:00:15.506Z",
+          "moneyline": {
+            "home": -148,
+            "away": 124
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-Football-f7fba6b1804e02292ee0ce4738484258",
+      "gameId": "f7fba6b1804e02292ee0ce4738484258",
+      "sport": "Football",
+      "league": "NFL",
+      "home": "Cleveland Browns",
+      "away": "Atlanta Falcons",
+      "startAt": "2026-12-13T18:00:00.000Z",
+      "startTs": 1797184800000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-12-06T06:00:15.382Z",
+          "moneyline": {
+            "home": -116,
+            "away": -102
+          },
+          "spread": {
+            "line": -1.5,
+            "home": -104,
+            "away": -115
+          },
+          "total": {
+            "line": 40.5,
+            "over": -110,
+            "under": -109
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.650032147368569,
+        "awayWinProb": 0.34996785263143104,
+        "projectedMargin": 5.203000000000003,
+        "sigma": 13.5,
+        "classification": "Estimated",
+        "modelVersion": "2.0",
+        "inputSchemaVersion": "2",
+        "inputs": {
+          "home": {
+            "inputSource": "aggregates",
+            "injurySource": "none",
+            "injuryPointsLost": 0,
+            "injuryPlayers": [],
+            "injuryReportTs": null
+          },
+          "away": {
+            "inputSource": "aggregates",
+            "injurySource": "none",
+            "injuryPointsLost": 0,
+            "injuryPlayers": [],
+            "injuryReportTs": null
+          }
+        }
+      }
+    },
+    {
+      "id": "apisp-board-Football-bec99e2f2b4c80e345731d69ee38d831",
+      "gameId": "bec99e2f2b4c80e345731d69ee38d831",
+      "sport": "Football",
+      "league": "NFL",
+      "home": "Baltimore Ravens",
+      "away": "Tampa Bay Buccaneers",
+      "startAt": "2026-12-13T18:00:00.000Z",
+      "startTs": 1797184800000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-12-06T06:00:15.382Z",
+          "moneyline": {
+            "home": -128,
+            "away": 109
+          },
+          "spread": {
+            "line": -1.5,
+            "home": -114,
+            "away": -105
+          },
+          "total": {
+            "line": 43.5,
+            "over": -115,
+            "under": -104
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.766284980366378,
+        "awayWinProb": 0.23371501963362196,
+        "projectedMargin": 9.810000000000002,
+        "sigma": 13.5,
+        "classification": "Estimated",
+        "modelVersion": "2.0",
+        "inputSchemaVersion": "2",
+        "inputs": {
+          "home": {
+            "inputSource": "aggregates",
+            "injurySource": "none",
+            "injuryPointsLost": 0,
+            "injuryPlayers": [],
+            "injuryReportTs": null
+          },
+          "away": {
+            "inputSource": "aggregates",
+            "injurySource": "none",
+            "injuryPointsLost": 0,
+            "injuryPlayers": [],
+            "injuryReportTs": null
+          }
+        }
+      }
+    },
+    {
+      "id": "apisp-board-Football-dcc7b377d3b3ec990304612bbef47d3d",
+      "gameId": "dcc7b377d3b3ec990304612bbef47d3d",
+      "sport": "Football",
+      "league": "NFL",
+      "home": "Carolina Panthers",
+      "away": "New Orleans Saints",
+      "startAt": "2026-12-13T18:00:00.000Z",
+      "startTs": 1797184800000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-12-06T06:00:15.382Z",
+          "moneyline": {
+            "home": -294,
+            "away": 240
+          },
+          "spread": {
+            "line": -6.5,
+            "home": -115,
+            "away": -104
+          },
+          "total": {
+            "line": 44.5,
+            "over": -104,
+            "under": -115
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.43270896855103536,
+        "awayWinProb": 0.5672910314489646,
+        "projectedMargin": -2.2880000000000003,
+        "sigma": 13.5,
+        "classification": "Estimated",
+        "modelVersion": "2.0",
+        "inputSchemaVersion": "2",
+        "inputs": {
+          "home": {
+            "inputSource": "aggregates",
+            "injurySource": "none",
+            "injuryPointsLost": 0,
+            "injuryPlayers": [],
+            "injuryReportTs": null
+          },
+          "away": {
+            "inputSource": "aggregates",
+            "injurySource": "none",
+            "injuryPointsLost": 0,
+            "injuryPlayers": [],
+            "injuryReportTs": null
+          }
+        }
+      }
+    },
+    {
+      "id": "apisp-board-Football-2c6added7199a59f1e9dae8492c29da4",
+      "gameId": "2c6added7199a59f1e9dae8492c29da4",
+      "sport": "Football",
+      "league": "NFL",
+      "home": "Miami Dolphins",
+      "away": "Chicago Bears",
+      "startAt": "2026-12-13T18:00:00.000Z",
+      "startTs": 1797184800000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-12-06T06:00:15.382Z",
+          "moneyline": {
+            "home": 790,
+            "away": -1300
+          },
+          "spread": {
+            "line": 15.5,
+            "home": -109,
+            "away": -110
+          },
+          "total": {
+            "line": 44.5,
+            "over": -110,
+            "under": -110
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.8298831859106754,
+        "awayWinProb": 0.17011681408932455,
+        "projectedMargin": 12.875,
+        "sigma": 13.5,
+        "classification": "Estimated",
+        "modelVersion": "2.0",
+        "inputSchemaVersion": "2",
+        "inputs": {
+          "home": {
+            "inputSource": "aggregates",
+            "injurySource": "none",
+            "injuryPointsLost": 0,
+            "injuryPlayers": [],
+            "injuryReportTs": null
+          },
+          "away": {
+            "inputSource": "aggregates",
+            "injurySource": "none",
+            "injuryPointsLost": 0,
+            "injuryPlayers": [],
+            "injuryReportTs": null
+          }
+        }
+      }
+    },
+    {
+      "id": "apisp-board-Football-180b5fa7ea6bd0d2d9ddb9ba5ee38cc0",
+      "gameId": "180b5fa7ea6bd0d2d9ddb9ba5ee38cc0",
+      "sport": "Football",
+      "league": "NFL",
+      "home": "Cincinnati Bengals",
+      "away": "Kansas City Chiefs",
+      "startAt": "2026-12-13T18:00:00.000Z",
+      "startTs": 1797184800000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-12-06T06:00:15.382Z",
+          "moneyline": {
+            "home": -108,
+            "away": -110
+          },
+          "spread": {
+            "line": 1.5,
+            "home": -123,
+            "away": 103
+          },
+          "total": {
+            "line": 48.5,
+            "over": -106,
+            "under": -113
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.6129579527842144,
+        "awayWinProb": 0.3870420472157856,
+        "projectedMargin": 3.874999999999999,
+        "sigma": 13.5,
+        "classification": "Estimated",
+        "modelVersion": "2.0",
+        "inputSchemaVersion": "2",
+        "inputs": {
+          "home": {
+            "inputSource": "aggregates",
+            "injurySource": "none",
+            "injuryPointsLost": 0,
+            "injuryPlayers": [],
+            "injuryReportTs": null
+          },
+          "away": {
+            "inputSource": "aggregates",
+            "injurySource": "none",
+            "injuryPointsLost": 0,
+            "injuryPlayers": [],
+            "injuryReportTs": null
+          }
+        }
+      }
+    },
+    {
+      "id": "apisp-board-Football-5185ace33aebc87d39074147940f2fa5",
+      "gameId": "5185ace33aebc87d39074147940f2fa5",
+      "sport": "Football",
+      "league": "NFL",
+      "home": "New York Jets",
+      "away": "Denver Broncos",
+      "startAt": "2026-12-13T18:00:00.000Z",
+      "startTs": 1797184800000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-12-06T06:00:15.382Z",
+          "moneyline": {
+            "home": 148,
+            "away": -176
+          },
+          "spread": {
+            "line": 3.5,
+            "home": -115,
+            "away": -104
+          },
+          "total": {
+            "line": 42.5,
+            "over": -110,
+            "under": -110
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.6689577238570612,
+        "awayWinProb": 0.3310422761429388,
+        "projectedMargin": 5.900000000000003,
+        "sigma": 13.5,
+        "classification": "Estimated",
+        "modelVersion": "2.0",
+        "inputSchemaVersion": "2",
+        "inputs": {
+          "home": {
+            "inputSource": "aggregates",
+            "injurySource": "none",
+            "injuryPointsLost": 0,
+            "injuryPlayers": [],
+            "injuryReportTs": null
+          },
+          "away": {
+            "inputSource": "aggregates",
+            "injurySource": "none",
+            "injuryPointsLost": 0,
+            "injuryPlayers": [],
+            "injuryReportTs": null
+          }
+        }
+      }
+    },
+    {
+      "id": "apisp-board-Football-a31f461ccd92e1072f23ccfae281ae9a",
+      "gameId": "a31f461ccd92e1072f23ccfae281ae9a",
+      "sport": "Football",
+      "league": "NFL",
+      "home": "Detroit Lions",
+      "away": "Tennessee Titans",
+      "startAt": "2026-12-13T18:00:00.000Z",
+      "startTs": 1797184800000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-12-06T06:00:15.382Z",
+          "moneyline": {
+            "home": -820,
+            "away": 568
+          },
+          "spread": {
+            "line": -12.5,
+            "home": -109,
+            "away": -110
+          },
+          "total": {
+            "line": 55.5,
+            "over": -109,
+            "under": -110
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.8357245907052357,
+        "awayWinProb": 0.16427540929476425,
+        "projectedMargin": 13.190000000000001,
+        "sigma": 13.5,
+        "classification": "Estimated",
+        "modelVersion": "2.0",
+        "inputSchemaVersion": "2",
+        "inputs": {
+          "home": {
+            "inputSource": "aggregates",
+            "injurySource": "none",
+            "injuryPointsLost": 0,
+            "injuryPlayers": [],
+            "injuryReportTs": null
+          },
+          "away": {
+            "inputSource": "aggregates",
+            "injurySource": "none",
+            "injuryPointsLost": 0,
+            "injuryPlayers": [],
+            "injuryReportTs": null
+          }
+        }
+      }
+    },
+    {
+      "id": "apisp-board-Football-5dc9cb8fba610d682dc670ae4e7d59f3",
+      "gameId": "5dc9cb8fba610d682dc670ae4e7d59f3",
+      "sport": "Football",
+      "league": "NFL",
+      "home": "Washington Commanders",
+      "away": "Houston Texans",
+      "startAt": "2026-12-13T18:00:00.000Z",
+      "startTs": 1797184800000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-12-06T06:00:15.382Z",
+          "moneyline": {
+            "home": 116,
+            "away": -137
+          },
+          "spread": {
+            "line": 2.5,
+            "home": -110,
+            "away": -110
+          },
+          "total": {
+            "line": 46.5,
+            "over": -110,
+            "under": -110
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.6489066116159783,
+        "awayWinProb": 0.3510933883840217,
+        "projectedMargin": 5.161999999999999,
+        "sigma": 13.5,
+        "classification": "Estimated",
+        "modelVersion": "2.0",
+        "inputSchemaVersion": "2",
+        "inputs": {
+          "home": {
+            "inputSource": "aggregates",
+            "injurySource": "none",
+            "injuryPointsLost": 0,
+            "injuryPlayers": [],
+            "injuryReportTs": null
+          },
+          "away": {
+            "inputSource": "aggregates",
+            "injurySource": "none",
+            "injuryPointsLost": 0,
+            "injuryPlayers": [],
+            "injuryReportTs": null
+          }
+        }
+      }
+    },
+    {
+      "id": "apisp-board-Football-45203f985f8d1567ad19b0617dd267f8",
+      "gameId": "45203f985f8d1567ad19b0617dd267f8",
+      "sport": "Football",
+      "league": "NFL",
+      "home": "Philadelphia Eagles",
+      "away": "Indianapolis Colts",
+      "startAt": "2026-12-13T18:00:00.000Z",
+      "startTs": 1797184800000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-12-06T06:00:15.382Z",
+          "moneyline": {
+            "home": -187,
+            "away": 157
+          },
+          "spread": {
+            "line": -3.5,
+            "home": -110,
+            "away": -109
+          },
+          "total": {
+            "line": 42.5,
+            "over": -110,
+            "under": -110
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.7743307473123786,
+        "awayWinProb": 0.2256692526876214,
+        "projectedMargin": 10.168000000000003,
+        "sigma": 13.5,
+        "classification": "Estimated",
+        "modelVersion": "2.0",
+        "inputSchemaVersion": "2",
+        "inputs": {
+          "home": {
+            "inputSource": "aggregates",
+            "injurySource": "none",
+            "injuryPointsLost": 0,
+            "injuryPlayers": [],
+            "injuryReportTs": null
+          },
+          "away": {
+            "inputSource": "aggregates",
+            "injurySource": "none",
+            "injuryPointsLost": 0,
+            "injuryPlayers": [],
+            "injuryReportTs": null
+          }
+        }
+      }
+    },
+    {
+      "id": "apisp-board-Football-484c491dc1dee090d740ba077b7d9709",
+      "gameId": "484c491dc1dee090d740ba077b7d9709",
+      "sport": "Football",
+      "league": "NFL",
+      "home": "Las Vegas Raiders",
+      "away": "Los Angeles Chargers",
+      "startAt": "2026-12-13T21:05:00.000Z",
+      "startTs": 1797195900000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-12-06T06:00:15.382Z",
+          "moneyline": {
+            "home": -166,
+            "away": 139
+          },
+          "spread": {
+            "line": -3,
+            "home": -120,
+            "away": 100
+          },
+          "total": {
+            "line": 42.5,
+            "over": -119,
+            "under": -101
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.6131564484270569,
+        "awayWinProb": 0.38684355157294315,
+        "projectedMargin": 3.8820000000000023,
+        "sigma": 13.5,
+        "classification": "Estimated",
+        "modelVersion": "2.0",
+        "inputSchemaVersion": "2",
+        "inputs": {
+          "home": {
+            "inputSource": "aggregates",
+            "injurySource": "none",
+            "injuryPointsLost": 0,
+            "injuryPlayers": [],
+            "injuryReportTs": null
+          },
+          "away": {
+            "inputSource": "aggregates",
+            "injurySource": "none",
+            "injuryPointsLost": 0,
+            "injuryPlayers": [],
+            "injuryReportTs": null
+          }
+        }
+      }
+    },
+    {
+      "id": "apisp-board-Football-f5ab9d8455daf9e2a6c4c443fe0cd19f",
+      "gameId": "f5ab9d8455daf9e2a6c4c443fe0cd19f",
+      "sport": "Football",
+      "league": "NFL",
+      "home": "Seattle Seahawks",
+      "away": "New York Giants",
+      "startAt": "2026-12-13T21:25:00.000Z",
+      "startTs": 1797197100000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-12-06T06:00:15.382Z",
+          "moneyline": {
+            "home": -330,
+            "away": 266
+          },
+          "spread": {
+            "line": -7,
+            "home": -111,
+            "away": -108
+          },
+          "total": {
+            "line": 41.5,
+            "over": -114,
+            "under": -105
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.6752987945953923,
+        "awayWinProb": 0.3247012054046077,
+        "projectedMargin": 6.1370000000000005,
+        "sigma": 13.5,
+        "classification": "Estimated",
+        "modelVersion": "2.0",
+        "inputSchemaVersion": "2",
+        "inputs": {
+          "home": {
+            "inputSource": "aggregates",
+            "injurySource": "none",
+            "injuryPointsLost": 0,
+            "injuryPlayers": [],
+            "injuryReportTs": null
+          },
+          "away": {
+            "inputSource": "aggregates",
+            "injurySource": "none",
+            "injuryPointsLost": 0,
+            "injuryPlayers": [],
+            "injuryReportTs": null
+          }
+        }
+      }
+    },
+    {
+      "id": "apisp-board-Football-c4877c048defcb80e0ab37c0688f37f6",
+      "gameId": "c4877c048defcb80e0ab37c0688f37f6",
+      "sport": "Football",
+      "league": "NFL",
+      "home": "Green Bay Packers",
+      "away": "Buffalo Bills",
+      "startAt": "2026-12-14T01:20:00.000Z",
+      "startTs": 1797211200000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-12-06T06:00:15.382Z",
+          "moneyline": {
+            "home": 128,
+            "away": -152
+          },
+          "spread": {
+            "line": 3,
+            "home": -115,
+            "away": -104
+          },
+          "total": {
+            "line": 46.5,
+            "over": -110,
+            "under": -109
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.7809943391629973,
+        "awayWinProb": 0.21900566083700268,
+        "projectedMargin": 10.469999999999999,
+        "sigma": 13.5,
+        "classification": "Estimated",
+        "modelVersion": "2.0",
+        "inputSchemaVersion": "2",
+        "inputs": {
+          "home": {
+            "inputSource": "aggregates",
+            "injurySource": "none",
+            "injuryPointsLost": 0,
+            "injuryPlayers": [],
+            "injuryReportTs": null
+          },
+          "away": {
+            "inputSource": "aggregates",
+            "injurySource": "none",
+            "injuryPointsLost": 0,
+            "injuryPlayers": [],
+            "injuryReportTs": null
+          }
+        }
+      }
+    },
+    {
+      "id": "apisp-board-Football-690e2ee2ed5f0875f7cbaecdc51373f5",
+      "gameId": "690e2ee2ed5f0875f7cbaecdc51373f5",
+      "sport": "Football",
+      "league": "NFL",
+      "home": "Jacksonville Jaguars",
+      "away": "Pittsburgh Steelers",
+      "startAt": "2026-12-15T01:15:00.000Z",
+      "startTs": 1797297300000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-12-06T06:00:15.382Z",
+          "moneyline": {
+            "home": -309,
+            "away": 251
+          },
+          "spread": {
+            "line": -7,
+            "home": -112,
+            "away": -107
+          },
+          "total": {
+            "line": 42.5,
+            "over": -110,
+            "under": -110
+          }
+        }
+      ],
+      "aggregatesPresent": true,
+      "model": {
+        "origin": "model",
+        "stream": "app-model",
+        "homeWinProb": 0.8414701697405037,
+        "awayWinProb": 0.1585298302594963,
+        "projectedMargin": 13.507000000000001,
+        "sigma": 13.5,
+        "classification": "Estimated",
+        "modelVersion": "2.0",
+        "inputSchemaVersion": "2",
+        "inputs": {
+          "home": {
+            "inputSource": "aggregates",
+            "injurySource": "none",
+            "injuryPointsLost": 0,
+            "injuryPlayers": [],
+            "injuryReportTs": null
+          },
+          "away": {
+            "inputSource": "aggregates",
+            "injurySource": "none",
+            "injuryPointsLost": 0,
+            "injuryPlayers": [],
+            "injuryReportTs": null
+          }
+        }
+      }
+    },
+    {
+      "id": "apisp-board-MMA-c0d24eeb24d69c7f938f38f857924c72",
+      "gameId": "c0d24eeb24d69c7f938f38f857924c72",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Justin Gaethje",
+      "away": "Ilia Topuria",
+      "startAt": "2026-12-31T05:00:00.000Z",
+      "startTs": 1798693200000,
+      "lineSets": [
+        {
+          "bookmaker": "BetOnline.ag",
+          "fetchedAt": "2026-12-06T12:00:15.506Z",
+          "moneyline": {
+            "home": 210,
+            "away": -250
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-944dd8a4945ba0df2c4370de73387c5d",
+      "gameId": "944dd8a4945ba0df2c4370de73387c5d",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Conor McGregor",
+      "away": "Jorge Masvidal",
+      "startAt": "2026-12-31T17:00:00.000Z",
+      "startTs": 1798736400000,
+      "lineSets": [
+        {
+          "bookmaker": "BetOnline.ag",
+          "fetchedAt": "2026-12-06T12:00:15.506Z",
+          "moneyline": {
+            "home": -145,
+            "away": 125
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-f270ef6ee2185e18fb06a519ce69ff22",
+      "gameId": "f270ef6ee2185e18fb06a519ce69ff22",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Natalia Silva",
+      "away": "Alexa Grasso",
+      "startAt": "2027-01-01T03:00:00.000Z",
+      "startTs": 1798772400000,
+      "lineSets": [
+        {
+          "bookmaker": "BetOnline.ag",
+          "fetchedAt": "2026-12-06T12:00:15.506Z",
+          "moneyline": {
+            "home": -300,
+            "away": 250
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-8488c2a34f7093513d463d4b2730572e",
+      "gameId": "8488c2a34f7093513d463d4b2730572e",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Khamzat Chimaev",
+      "away": "Paulo Henrique Costa",
+      "startAt": "2027-01-01T03:00:00.000Z",
+      "startTs": 1798772400000,
+      "lineSets": [
+        {
+          "bookmaker": "BetOnline.ag",
+          "fetchedAt": "2026-12-06T12:00:15.506Z",
+          "moneyline": {
+            "home": -500,
+            "away": 375
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-e697d4df59aa825d85fa764db999757f",
+      "gameId": "e697d4df59aa825d85fa764db999757f",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Sean Strickland",
+      "away": "Khamzat Chimaev",
+      "startAt": "2027-01-01T03:00:00.000Z",
+      "startTs": 1798772400000,
+      "lineSets": [
+        {
+          "bookmaker": "BetOnline.ag",
+          "fetchedAt": "2026-12-06T12:00:15.506Z",
+          "moneyline": {
+            "home": 175,
+            "away": -205
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-408347757571816aeae5ff71d1fd3849",
+      "gameId": "408347757571816aeae5ff71d1fd3849",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Max Holloway",
+      "away": "Paddy Pimblett",
+      "startAt": "2027-01-01T03:00:00.000Z",
+      "startTs": 1798772400000,
+      "lineSets": [
+        {
+          "bookmaker": "BetOnline.ag",
+          "fetchedAt": "2026-12-06T12:00:15.506Z",
+          "moneyline": {
+            "home": -180,
+            "away": 155
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-ead94688d843f96aba0f1486ce663b61",
+      "gameId": "ead94688d843f96aba0f1486ce663b61",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Sean Strickland",
+      "away": "Nassourdine Imavov",
+      "startAt": "2027-01-01T03:00:00.000Z",
+      "startTs": 1798772400000,
+      "lineSets": [
+        {
+          "bookmaker": "BetOnline.ag",
+          "fetchedAt": "2026-12-06T12:00:15.506Z",
+          "moneyline": {
+            "home": -125,
+            "away": 105
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-8ecba67676067ae49594bb3f9bc86673",
+      "gameId": "8ecba67676067ae49594bb3f9bc86673",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Valentina Shevchenko",
+      "away": "Natalia Silva",
+      "startAt": "2027-01-01T03:00:00.000Z",
+      "startTs": 1798772400000,
+      "lineSets": [
+        {
+          "bookmaker": "BetOnline.ag",
+          "fetchedAt": "2026-12-06T12:00:15.506Z",
+          "moneyline": {
+            "home": -190,
+            "away": 165
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-b08c09e345517992e3b0c5aa60469267",
+      "gameId": "b08c09e345517992e3b0c5aa60469267",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Gabriel Bonfim",
+      "away": "Sean Brady",
+      "startAt": "2027-01-24T01:00:00.000Z",
+      "startTs": 1800752400000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-12-06T12:00:15.506Z",
+          "moneyline": {
+            "home": -155,
+            "away": 130
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-17bcd84de1b1485471a9d682cfe279ed",
+      "gameId": "17bcd84de1b1485471a9d682cfe279ed",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Carlos Prates",
+      "away": "Michael Morales",
+      "startAt": "2027-01-31T04:30:00.000Z",
+      "startTs": 1801369800000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-12-06T12:00:15.506Z",
+          "moneyline": {
+            "home": -180,
+            "away": 150
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-ae2d8dbd5af0e0cb50bad15082c50b71",
+      "gameId": "ae2d8dbd5af0e0cb50bad15082c50b71",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Joshua Van",
+      "away": "Manel Kape",
+      "startAt": "2027-01-31T05:00:00.000Z",
+      "startTs": 1801371600000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-12-06T12:00:15.506Z",
+          "moneyline": {
+            "home": -135,
+            "away": 114
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-f9372526439f374b4044fe1882c24df9",
+      "gameId": "f9372526439f374b4044fe1882c24df9",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Bogdan Guskov",
+      "away": "Robert Whittaker",
+      "startAt": "2027-02-06T20:00:00.000Z",
+      "startTs": 1801944000000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-12-06T12:00:15.506Z",
+          "moneyline": {
+            "home": 120,
+            "away": -142
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-041f81fb9129cc14bf131d1a4474681c",
+      "gameId": "041f81fb9129cc14bf131d1a4474681c",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Quillan Salkilld",
+      "away": "Benoit Saint-Denis",
+      "startAt": "2027-02-06T22:00:00.000Z",
+      "startTs": 1801951200000,
+      "lineSets": [
+        {
+          "bookmaker": "DraftKings",
+          "fetchedAt": "2026-12-06T12:00:15.506Z",
+          "moneyline": {
+            "home": -345,
+            "away": 275
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-a07b585e39e3bdba3b3d2692e0552524",
+      "gameId": "a07b585e39e3bdba3b3d2692e0552524",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Islam Makhachev",
+      "away": "Carlos Prates",
+      "startAt": "2027-04-25T02:00:00.000Z",
+      "startTs": 1808618400000,
+      "lineSets": [
+        {
+          "bookmaker": "BetOnline.ag",
+          "fetchedAt": "2026-12-06T12:00:15.506Z",
+          "moneyline": {
+            "home": -225,
+            "away": 189
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-5f889b13fd30ec2449fda285a1343314",
+      "gameId": "5f889b13fd30ec2449fda285a1343314",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Islam Makhachev",
+      "away": "Michael Morales",
+      "startAt": "2027-04-25T02:00:00.000Z",
+      "startTs": 1808618400000,
+      "lineSets": [
+        {
+          "bookmaker": "BetOnline.ag",
+          "fetchedAt": "2026-12-06T12:00:15.506Z",
+          "moneyline": {
+            "home": -200,
+            "away": 174
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-a937ca5a3966417458788442d90d953f",
+      "gameId": "a937ca5a3966417458788442d90d953f",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Alex Volkanovski",
+      "away": "Jean Silva",
+      "startAt": "2027-06-27T02:00:00.000Z",
+      "startTs": 1814061600000,
+      "lineSets": [
+        {
+          "bookmaker": "BetOnline.ag",
+          "fetchedAt": "2026-12-06T12:00:15.506Z",
+          "moneyline": {
+            "home": -115,
+            "away": -105
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-48a262741dc76111ac60e56190fb4407",
+      "gameId": "48a262741dc76111ac60e56190fb4407",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Petr Yan",
+      "away": "Sean O'Malley",
+      "startAt": "2027-06-27T02:00:00.000Z",
+      "startTs": 1814061600000,
+      "lineSets": [
+        {
+          "bookmaker": "BetOnline.ag",
+          "fetchedAt": "2026-12-06T12:00:15.506Z",
+          "moneyline": {
+            "home": -250,
+            "away": 207
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-fcee675894f8285afc8daf0808198b74",
+      "gameId": "fcee675894f8285afc8daf0808198b74",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Islam Makhachev",
+      "away": "Kamaru Usman",
+      "startAt": "2027-07-02T02:00:00.000Z",
+      "startTs": 1814493600000,
+      "lineSets": [
+        {
+          "bookmaker": "BetOnline.ag",
+          "fetchedAt": "2026-12-06T12:00:15.506Z",
+          "moneyline": {
+            "home": -400,
+            "away": 330
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-9f2a5922ae9758c3b18ad1a31ea88959",
+      "gameId": "9f2a5922ae9758c3b18ad1a31ea88959",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Paddy Pimblett",
+      "away": "Conor McGregor",
+      "startAt": "2027-07-11T00:00:00.000Z",
+      "startTs": 1815264000000,
+      "lineSets": [
+        {
+          "bookmaker": "BetOnline.ag",
+          "fetchedAt": "2026-12-06T12:00:15.506Z",
+          "moneyline": {
+            "home": -160,
+            "away": 140
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-d6f19cd9b3e49b813cf2dfe131b480dc",
+      "gameId": "d6f19cd9b3e49b813cf2dfe131b480dc",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Petr Yan",
+      "away": "Song Yadong",
+      "startAt": "2027-07-25T02:00:00.000Z",
+      "startTs": 1816480800000,
+      "lineSets": [
+        {
+          "bookmaker": "BetOnline.ag",
+          "fetchedAt": "2026-12-06T12:00:15.506Z",
+          "moneyline": {
+            "home": -250,
+            "away": 207
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-51c1b5be2ac155f167f99a26ed20bf4d",
+      "gameId": "51c1b5be2ac155f167f99a26ed20bf4d",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Magomed Ankalaev",
+      "away": "Carlos Ulberg",
+      "startAt": "2027-08-01T02:00:00.000Z",
+      "startTs": 1817085600000,
+      "lineSets": [
+        {
+          "bookmaker": "BetOnline.ag",
+          "fetchedAt": "2026-12-06T12:00:15.506Z",
+          "moneyline": {
+            "home": -180,
+            "away": 157
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-0d48546636ab555d10e35fa641b41eb1",
+      "gameId": "0d48546636ab555d10e35fa641b41eb1",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Magomed Ankalaev",
+      "away": "Jiri Prochazka",
+      "startAt": "2027-08-01T02:00:00.000Z",
+      "startTs": 1817085600000,
+      "lineSets": [
+        {
+          "bookmaker": "BetOnline.ag",
+          "fetchedAt": "2026-12-06T12:00:15.506Z",
+          "moneyline": {
+            "home": -200,
+            "away": 174
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-829902d2c0aa457978027b0478d0f48e",
+      "gameId": "829902d2c0aa457978027b0478d0f48e",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Kayla Harrison",
+      "away": "Valentina Shevchenko",
+      "startAt": "2027-08-01T02:00:00.000Z",
+      "startTs": 1817085600000,
+      "lineSets": [
+        {
+          "bookmaker": "BetOnline.ag",
+          "fetchedAt": "2026-12-06T12:00:15.506Z",
+          "moneyline": {
+            "home": -230,
+            "away": 195
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-04ba8611730f21fa9f0d12fa539c4f01",
+      "gameId": "04ba8611730f21fa9f0d12fa539c4f01",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Justin Gaethje",
+      "away": "Alex Volkanovski",
+      "startAt": "2027-10-25T02:00:00.000Z",
+      "startTs": 1824429600000,
+      "lineSets": [
+        {
+          "bookmaker": "BetOnline.ag",
+          "fetchedAt": "2026-12-06T12:00:15.506Z",
+          "moneyline": {
+            "home": -180,
+            "away": 157
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-5967c5d718610dbcd151b3516a53a922",
+      "gameId": "5967c5d718610dbcd151b3516a53a922",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Ciryl Gane",
+      "away": "Alexander Volkov",
+      "startAt": "2027-12-02T03:00:00.000Z",
+      "startTs": 1827716400000,
+      "lineSets": [
+        {
+          "bookmaker": "BetOnline.ag",
+          "fetchedAt": "2026-12-06T12:00:15.506Z",
+          "moneyline": {
+            "home": -150,
+            "away": 130
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-c9dca1dd57693a5dbc247c7f9cced891",
+      "gameId": "c9dca1dd57693a5dbc247c7f9cced891",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Tom Aspinall",
+      "away": "Ciryl Gane",
+      "startAt": "2027-12-02T03:00:00.000Z",
+      "startTs": 1827716400000,
+      "lineSets": [
+        {
+          "bookmaker": "BetOnline.ag",
+          "fetchedAt": "2026-12-06T12:00:15.506Z",
+          "moneyline": {
+            "home": -125,
+            "away": 105
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-0943ede9ca8b47dc9a72e5d1b8dea00c",
+      "gameId": "0943ede9ca8b47dc9a72e5d1b8dea00c",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Kayla Harrison",
+      "away": "Joselyne Edwards",
+      "startAt": "2027-12-02T03:00:00.000Z",
+      "startTs": 1827716400000,
+      "lineSets": [
+        {
+          "bookmaker": "BetOnline.ag",
+          "fetchedAt": "2026-12-06T12:00:15.506Z",
+          "moneyline": {
+            "home": -600,
+            "away": 450
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    },
+    {
+      "id": "apisp-board-MMA-a161950b3a1d3cb63af59f18d045e0b5",
+      "gameId": "a161950b3a1d3cb63af59f18d045e0b5",
+      "sport": "MMA",
+      "league": "UFC",
+      "home": "Justin Gaethje",
+      "away": "Arman Tsarukyan",
+      "startAt": "2028-07-30T04:00:00.000Z",
+      "startTs": 1848542400000,
+      "lineSets": [
+        {
+          "bookmaker": "BetOnline.ag",
+          "fetchedAt": "2026-12-06T12:00:15.506Z",
+          "moneyline": {
+            "home": 350,
+            "away": -450
+          },
+          "spread": null,
+          "total": null
+        }
+      ],
+      "aggregatesPresent": false,
+      "model": null
+    }
+  ],
+  "picks": [
+    {
+      "id": "apisp-pick-Football-0236f9aa68d65ea03bd1ca025b749c20",
+      "sport": "Football",
+      "sportLabel": "NFL",
+      "teamA": "Jacksonville Jaguars",
+      "teamB": "Chicago Bears",
+      "pick": "Chicago Bears -3",
+      "footer": "DraftKings · Spread + moneyline · Today 10:00 AM",
+      "startTs": 1796580000000,
+      "winProb": 63,
+      "impliedProb": 0.63,
+      "origin": "book-implied",
+      "stream": "book-implied-pick-card"
+    },
+    {
+      "id": "apisp-pick-Football-ae3429e95ee704c7fd001cade20072d0",
+      "sport": "Football",
+      "sportLabel": "NFL",
+      "teamA": "Washington Commanders",
+      "teamB": "Tennessee Titans",
+      "pick": "Washington Commanders -3.5",
+      "footer": "DraftKings · Spread + moneyline · Today 10:00 AM",
+      "startTs": 1796580000000,
+      "winProb": 67,
+      "impliedProb": 0.67,
+      "origin": "book-implied",
+      "stream": "book-implied-pick-card"
+    },
+    {
+      "id": "apisp-pick-Hockey-b844ec87c470bca9d95415c4a378cde7",
+      "sport": "Hockey",
+      "sportLabel": "NHL",
+      "teamA": "San Jose Sharks",
+      "teamB": "Pittsburgh Penguins",
+      "pick": "Pittsburgh Penguins -1.5",
+      "footer": "DraftKings · Spread + moneyline · Today 12:10 PM",
+      "startTs": 1796587800000,
+      "winProb": 57,
+      "impliedProb": 0.57,
+      "origin": "book-implied",
+      "stream": "book-implied-pick-card"
+    },
+    {
+      "id": "apisp-pick-Basketball-98ce6561f79a35dda6053e2004aa78fc",
+      "sport": "Basketball",
+      "sportLabel": "NBA",
+      "teamA": "Milwaukee Bucks",
+      "teamB": "Utah Jazz",
+      "pick": "Utah Jazz -3.5",
+      "footer": "DraftKings · Spread + moneyline · Today 2:10 PM",
+      "startTs": 1796595000000,
+      "winProb": 61,
+      "impliedProb": 0.61,
+      "origin": "book-implied",
+      "stream": "book-implied-pick-card"
+    },
+    {
+      "id": "apisp-pick-Basketball-a0f9e8fe2bf16915a30b5f5033b2a519",
+      "sport": "Basketball",
+      "sportLabel": "NBA",
+      "teamA": "Orlando Magic",
+      "teamB": "Cleveland Cavaliers",
+      "pick": "Cleveland Cavaliers -1.5",
+      "footer": "DraftKings · Spread + moneyline · Today 3:10 PM",
+      "startTs": 1796598600000,
+      "winProb": 57,
+      "impliedProb": 0.57,
+      "origin": "book-implied",
+      "stream": "book-implied-pick-card"
+    },
+    {
+      "id": "apisp-pick-Basketball-4e4abcf8e47129e452d8e536f709a7bb",
+      "sport": "Basketball",
+      "sportLabel": "NBA",
+      "teamA": "Los Angeles Lakers",
+      "teamB": "Oklahoma City Thunder",
+      "pick": "Los Angeles Lakers -2.5",
+      "footer": "DraftKings · Spread + moneyline · Tomorrow 4:10 PM",
+      "startTs": 1796602200000,
+      "winProb": 57,
+      "impliedProb": 0.57,
+      "origin": "book-implied",
+      "stream": "book-implied-pick-card"
+    },
+    {
+      "id": "apisp-pick-Hockey-e3fc5666497f17fd331bb57e617f154e",
+      "sport": "Hockey",
+      "sportLabel": "NHL",
+      "teamA": "Ottawa Senators",
+      "teamB": "Montréal Canadiens",
+      "pick": "Montréal Canadiens -1.5",
+      "footer": "DraftKings · Spread + moneyline · Tomorrow 4:10 PM",
+      "startTs": 1796602200000,
+      "winProb": 56,
+      "impliedProb": 0.56,
+      "origin": "book-implied",
+      "stream": "book-implied-pick-card"
+    },
+    {
+      "id": "apisp-pick-Hockey-58e8095f55f85cef7bb391345102317a",
+      "sport": "Hockey",
+      "sportLabel": "NHL",
+      "teamA": "Winnipeg Jets",
+      "teamB": "Anaheim Ducks",
+      "pick": "Anaheim Ducks -1.5",
+      "footer": "DraftKings · Spread + moneyline · Tomorrow 5:10 PM",
+      "startTs": 1796605800000,
+      "winProb": 59,
+      "impliedProb": 0.59,
+      "origin": "book-implied",
+      "stream": "book-implied-pick-card"
+    },
+    {
+      "id": "apisp-pick-Football-26bf8e165d2d273ed0772a355f07ab16",
+      "sport": "Football",
+      "sportLabel": "NFL",
+      "teamA": "Houston Texans",
+      "teamB": "Pittsburgh Steelers",
+      "pick": "Houston Texans -1.5",
+      "footer": "DraftKings · Spread + moneyline · Tomorrow 5:20 PM",
+      "startTs": 1796606400000,
+      "winProb": 57,
+      "impliedProb": 0.57,
+      "origin": "book-implied",
+      "stream": "book-implied-pick-card"
+    }
+  ]
+}

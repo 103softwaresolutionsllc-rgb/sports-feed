@@ -2,7 +2,16 @@
   "source": "espn-fallback",
   "sport": "NFL",
   "month": "2026-12",
-  "fetchedAt": "2026-12-02T11:30:27.731Z",
+  "fetchedAt": "2026-12-06T18:49:53.231Z",
   "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=202612&limit=1000",
-  "games": []
+  "games": [
+    {
+      "sport": "NFL",
+      "date": "2026-12-04T01:15Z",
+      "home": "Los Angeles Rams",
+      "away": "Kansas City Chiefs",
+      "homeScore": 10,
+      "awayScore": 17
+    }
+  ]
 }

@@ -1,0 +1,41 @@
+{
+  "source": "espn-fallback",
+  "sport": "ncaa-womens-soccer",
+  "month": "2026-12",
+  "fetchedAt": "2026-12-06T18:50:02.894Z",
+  "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.ncaa.w.1/scoreboard?dates=202612&limit=1000",
+  "games": [
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-12-05T19:00Z",
+      "home": "Duke",
+      "away": "Stanford",
+      "homeScore": 4,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-12-05T22:00Z",
+      "home": "Vanderbilt",
+      "away": "Baylor",
+      "homeScore": 3,
+      "awayScore": 0
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-12-05T23:30Z",
+      "home": "Wake Forest",
+      "away": "Purdue",
+      "homeScore": 4,
+      "awayScore": 1
+    },
+    {
+      "sport": "ncaa-womens-soccer",
+      "date": "2026-12-06T00:00Z",
+      "home": "Notre Dame",
+      "away": "Kansas",
+      "homeScore": 3,
+      "awayScore": 1
+    }
+  ]
+}

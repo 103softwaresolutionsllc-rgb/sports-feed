@@ -1,0 +1,129 @@
+{
+  "source": "espn-fallback",
+  "sport": "nwsl",
+  "month": "2026-11",
+  "fetchedAt": "2026-12-06T18:50:01.394Z",
+  "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.nwsl/scoreboard?dates=202611&limit=1000",
+  "games": [
+    {
+      "sport": "nwsl",
+      "date": "2026-11-01T22:00Z",
+      "home": "Angel City FC",
+      "away": "Boston Legacy FC",
+      "homeScore": 4,
+      "awayScore": 1
+    },
+    {
+      "sport": "nwsl",
+      "date": "2026-11-01T22:00Z",
+      "home": "Bay FC",
+      "away": "San Diego Wave FC",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "sport": "nwsl",
+      "date": "2026-11-01T22:00Z",
+      "home": "Gotham FC",
+      "away": "Utah Royals",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "sport": "nwsl",
+      "date": "2026-11-01T22:00Z",
+      "home": "Houston Dash",
+      "away": "Portland Thorns FC",
+      "homeScore": 0,
+      "awayScore": 2
+    },
+    {
+      "sport": "nwsl",
+      "date": "2026-11-01T22:00Z",
+      "home": "North Carolina Courage",
+      "away": "Denver Summit FC",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "sport": "nwsl",
+      "date": "2026-11-01T22:00Z",
+      "home": "Racing Louisville FC",
+      "away": "Kansas City Current",
+      "homeScore": 0,
+      "awayScore": 2
+    },
+    {
+      "sport": "nwsl",
+      "date": "2026-11-01T22:00Z",
+      "home": "Seattle Reign FC",
+      "away": "Orlando Pride",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "sport": "nwsl",
+      "date": "2026-11-01T22:00Z",
+      "home": "Washington Spirit",
+      "away": "Chicago Stars FC",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "sport": "nwsl",
+      "date": "2026-11-07T03:00Z",
+      "home": "San Diego Wave FC",
+      "away": "Utah Royals",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "sport": "nwsl",
+      "date": "2026-11-07T17:00Z",
+      "home": "Kansas City Current",
+      "away": "Angel City FC",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "sport": "nwsl",
+      "date": "2026-11-08T17:30Z",
+      "home": "Gotham FC",
+      "away": "Seattle Reign FC",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "sport": "nwsl",
+      "date": "2026-11-08T20:00Z",
+      "home": "Washington Spirit",
+      "away": "Portland Thorns FC",
+      "homeScore": 4,
+      "awayScore": 1
+    },
+    {
+      "sport": "nwsl",
+      "date": "2026-11-14T17:00Z",
+      "home": "Washington Spirit",
+      "away": "Utah Royals",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "sport": "nwsl",
+      "date": "2026-11-15T20:00Z",
+      "home": "Gotham FC",
+      "away": "Kansas City Current",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "sport": "nwsl",
+      "date": "2026-11-22T01:00Z",
+      "home": "Washington Spirit",
+      "away": "Kansas City Current",
+      "homeScore": 1,
+      "awayScore": 2
+    }
+  ]
+}

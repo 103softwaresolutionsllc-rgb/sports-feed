@@ -1,7 +1,7 @@
 {
   "contract": "model-scorecard",
   "v": 2,
-  "generatedAt": "2026-12-02T11:30:56.680Z",
+  "generatedAt": "2026-12-06T18:50:45.217Z",
   "stream": "app-model",
   "classification": "Estimated",
   "method": "Graded from the last pre-game archived edition per game (the closing pre-game read); only games with both a model probability and a final score are graded; null-probability games are counted separately as ungradedNoProbability (reported here as probMissingExcluded), never backfilled. The favorite is the side the model priced above 0.5 (home when the home win probability is at least 0.5, otherwise away), and favorite wins/losses fold each record’s home-side result to the favored side exactly as the ledger’s calibration math does. Brier is the mean squared error of the probability against the outcome over probability-carrying grades. This scorecard reports only the app-model stream; the ledger’s book-implied market streams are graded separately and are never blended into these numbers.",
@@ -12,6 +12,11 @@
       "favoriteWins": 48,
       "favoriteLosses": 50,
       "favoriteHitRate": 0.4897959183673469,
+      "favoriteHitRateCI95": {
+        "n": 98,
+        "low": 0.39082158650626825,
+        "high": 0.5887702502284257
+      },
       "meanBrier": 0.323124055715595,
       "probMissingExcluded": 0,
       "windowFirst": "2026-11-18T00:30Z",
@@ -23,6 +28,11 @@
       "favoriteWins": 20,
       "favoriteLosses": 10,
       "favoriteHitRate": 0.6666666666666666,
+      "favoriteHitRateCI95": {
+        "n": 30,
+        "low": 0.497976725365188,
+        "high": 0.8353566079681453
+      },
       "meanBrier": 0.260178516100982,
       "probMissingExcluded": 0,
       "windowFirst": "2026-11-20T01:15Z",
@@ -34,6 +44,11 @@
       "favoriteWins": 30,
       "favoriteLosses": 44,
       "favoriteHitRate": 0.40540540540540543,
+      "favoriteHitRateCI95": {
+        "n": 74,
+        "low": 0.29354008848207336,
+        "high": 0.5172707223287375
+      },
       "meanBrier": 0.2901985152702637,
       "probMissingExcluded": 0,
       "windowFirst": "2026-11-19T00:30Z",
@@ -45,6 +60,11 @@
     "favoriteWins": 98,
     "favoriteLosses": 104,
     "favoriteHitRate": 0.48514851485148514,
+    "favoriteHitRateCI95": {
+      "n": 202,
+      "low": 0.4162263794446128,
+      "high": 0.5540706502583574
+    },
     "meanBrier": 0.3017138765997886,
     "probMissingExcluded": 0,
     "windowFirst": "2026-11-18T00:30Z",
@@ -66,6 +86,11 @@
           "favoriteWins": 48,
           "favoriteLosses": 50,
           "favoriteHitRate": 0.4897959183673469,
+          "favoriteHitRateCI95": {
+            "n": 98,
+            "low": 0.39082158650626825,
+            "high": 0.5887702502284257
+          },
           "meanBrier": 0.323124055715595,
           "probMissingExcluded": 0,
           "windowFirst": "2026-11-18T00:30Z",
@@ -77,6 +102,11 @@
           "favoriteWins": 20,
           "favoriteLosses": 10,
           "favoriteHitRate": 0.6666666666666666,
+          "favoriteHitRateCI95": {
+            "n": 30,
+            "low": 0.497976725365188,
+            "high": 0.8353566079681453
+          },
           "meanBrier": 0.260178516100982,
           "probMissingExcluded": 0,
           "windowFirst": "2026-11-20T01:15Z",
@@ -88,6 +118,11 @@
           "favoriteWins": 30,
           "favoriteLosses": 44,
           "favoriteHitRate": 0.40540540540540543,
+          "favoriteHitRateCI95": {
+            "n": 74,
+            "low": 0.29354008848207336,
+            "high": 0.5172707223287375
+          },
           "meanBrier": 0.2901985152702637,
           "probMissingExcluded": 0,
           "windowFirst": "2026-11-19T00:30Z",
@@ -99,6 +134,11 @@
         "favoriteWins": 98,
         "favoriteLosses": 104,
         "favoriteHitRate": 0.48514851485148514,
+        "favoriteHitRateCI95": {
+          "n": 202,
+          "low": 0.4162263794446128,
+          "high": 0.5540706502583574
+        },
         "meanBrier": 0.3017138765997886,
         "probMissingExcluded": 0,
         "windowFirst": "2026-11-18T00:30Z",
@@ -116,36 +156,67 @@
       "leagues": [
         {
           "league": "NBA",
-          "gamesGraded": 8,
-          "favoriteWins": 5,
-          "favoriteLosses": 3,
-          "favoriteHitRate": 0.625,
-          "meanBrier": 0.2733676553398488,
+          "gamesGraded": 26,
+          "favoriteWins": 14,
+          "favoriteLosses": 12,
+          "favoriteHitRate": 0.5384615384615384,
+          "favoriteHitRateCI95": {
+            "n": 26,
+            "low": 0.3468371904257853,
+            "high": 0.7300858864972916
+          },
+          "meanBrier": 0.3162495446624065,
           "probMissingExcluded": 0,
           "windowFirst": "2026-12-02T00:00Z",
-          "windowLast": "2026-12-02T04:00Z"
+          "windowLast": "2026-12-06T03:00Z"
+        },
+        {
+          "league": "NFL",
+          "gamesGraded": 1,
+          "favoriteWins": 0,
+          "favoriteLosses": 1,
+          "favoriteHitRate": 0,
+          "favoriteHitRateCI95": {
+            "n": 1,
+            "low": 0,
+            "high": 0
+          },
+          "meanBrier": 0.33954344571409484,
+          "probMissingExcluded": 0,
+          "windowFirst": "2026-12-04T01:15Z",
+          "windowLast": "2026-12-04T01:15Z"
         },
         {
           "league": "NHL",
-          "gamesGraded": 9,
-          "favoriteWins": 7,
-          "favoriteLosses": 2,
-          "favoriteHitRate": 0.7777777777777778,
-          "meanBrier": 0.2001559395343252,
+          "gamesGraded": 33,
+          "favoriteWins": 16,
+          "favoriteLosses": 17,
+          "favoriteHitRate": 0.48484848484848486,
+          "favoriteHitRateCI95": {
+            "n": 33,
+            "low": 0.3143307269541896,
+            "high": 0.6553662427427801
+          },
+          "meanBrier": 0.2528412081045101,
           "probMissingExcluded": 0,
           "windowFirst": "2026-12-02T00:00Z",
-          "windowLast": "2026-12-02T03:00Z"
+          "windowLast": "2026-12-06T03:00Z"
         }
       ],
       "totals": {
-        "gamesGraded": 17,
-        "favoriteWins": 12,
-        "favoriteLosses": 5,
-        "favoriteHitRate": 0.7058823529411765,
-        "meanBrier": 0.23460851167810104,
+        "gamesGraded": 60,
+        "favoriteWins": 30,
+        "favoriteLosses": 30,
+        "favoriteHitRate": 0.5,
+        "favoriteHitRateCI95": {
+          "n": 60,
+          "low": 0.373482544023891,
+          "high": 0.626517455976109
+        },
+        "meanBrier": 0.2817631912397583,
         "probMissingExcluded": 0,
         "windowFirst": "2026-12-02T00:00Z",
-        "windowLast": "2026-12-02T04:00Z"
+        "windowLast": "2026-12-06T03:00Z"
       }
     }
   ]

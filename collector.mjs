@@ -103,13 +103,14 @@ import { collectModelInputs } from './modelInputs.mjs';
 import { collectPropPrices } from './propPrices.mjs';
 import { collectBetstackSlate, BETSTACK_SPORTS } from './betstack.mjs';
 import {
-  ODDS_API_SPORT_KEYS,
-  ODDS_API_SPORT_MARKETS,
+  ODDS_API_LEAGUES,
+  LEGACY_ODDS_LEAGUES,
   LOW_CREDIT_FLOOR,
-  oddsApiPayloadToBoard,
+  oddsApiPayloadToBoardForLeague,
   boardEntryToSlateItem,
-  sportsFetchedAtFromMeta,
-  sweepPlan,
+  leagueFetchedAtFromMeta,
+  leagueSweepPlan,
+  projectedMonthlyCredits,
   carryOverEntries,
   mergeBoard,
   mergeSlate,
@@ -174,19 +175,22 @@ function latestSweepIso(byKeyMs) {
 }
 
 /**
- * The Odds API board layer for one run. The sweep gate is PER SPORT
- * (oddsapi.mjs's sweepPlan): a sport is fetched when its own last
- * successful sweep is at least ~22h old — or it has never swept, so a
- * newly added sport (MMA, 2026-11-17) fetches on the first run after
- * it ships instead of waiting for the other sports' gate. Sports not
- * due carry their prior published entries over verbatim; a due sport
- * whose fetch fails carries over too and stays due next run. The
- * low-credit floor stays global: under it, nothing sweeps.
- * boardMeta records the per-sport sweep times
- * (oddsApiSportsFetchedAt), the most recent sweep overall
- * (oddsApiFetchedAt), and the credit headers. Never throws: a layer
- * failure degrades to whatever carry-over exists (possibly none) plus
- * a boardMeta status, never a blocked feed.
+ * The Odds API board layer for one run. The sweep gate is PER LEAGUE
+ * (oddsapi.mjs's leagueSweepPlan, Wave 2): a league is fetched when
+ * it is in season and its own last successful sweep is at least its
+ * interval old — or it has never swept, so a newly added league
+ * fetches on the first run after it ships instead of waiting for
+ * the other leagues' gates. Leagues not due (and out-of-season
+ * leagues, which are never called) carry their prior published
+ * entries over verbatim; a due league whose fetch fails carries
+ * over too and stays due next run. The low-credit floor stays
+ * global: under it, nothing sweeps. boardMeta records the per-league
+ * sweep times (oddsApiLeaguesFetchedAt), the legacy per-sport map
+ * (oddsApiSportsFetchedAt, derived from the legacy leagues' stamps),
+ * the most recent sweep overall (oddsApiFetchedAt), and the credit
+ * headers. Never throws: a layer failure degrades to whatever
+ * carry-over exists (possibly none) plus a boardMeta status, never
+ * a blocked feed.
  */
 async function buildOddsLayer(prior, nowMs) {
   const priorMeta = prior?.boardMeta ?? null;
@@ -194,23 +198,30 @@ async function buildOddsLayer(prior, nowMs) {
   const carriedSlateAll = carriedAll
     .map((entry) => boardEntryToSlateItem(entry, nowMs))
     .filter(Boolean);
-  const carriedBySport = new Map(
-    Object.keys(ODDS_API_SPORT_KEYS).map((sport) => [
-      sport,
+  const carriedByLeague = new Map(
+    Object.keys(ODDS_API_LEAGUES).map((league) => [
+      league,
       { entries: [], slateItems: [] },
     ])
   );
   for (const entry of carriedAll) {
-    carriedBySport.get(entry.sport)?.entries.push(entry);
+    carriedByLeague.get(entry.league)?.entries.push(entry);
   }
   for (const item of carriedSlateAll) {
-    carriedBySport.get(item.sport)?.slateItems.push(item);
+    carriedByLeague.get(item.sportLabel)?.slateItems.push(item);
   }
-  const lastFetchMs = sportsFetchedAtFromMeta(priorMeta);
+  const lastFetchMs = leagueFetchedAtFromMeta(priorMeta);
+  const sportKeyMs = {};
+  for (const league of LEGACY_ODDS_LEAGUES) {
+    if (Number.isFinite(lastFetchMs[league])) {
+      sportKeyMs[ODDS_API_LEAGUES[league].sportKey] = lastFetchMs[league];
+    }
+  }
   const baseMeta = {
     source: 'the-odds-api',
     oddsApiFetchedAt: latestSweepIso(lastFetchMs),
-    oddsApiSportsFetchedAt: sportsFetchedAtIso(lastFetchMs),
+    oddsApiSportsFetchedAt: sportsFetchedAtIso(sportKeyMs),
+    oddsApiLeaguesFetchedAt: sportsFetchedAtIso(lastFetchMs),
     creditsRemaining: priorMeta?.creditsRemaining ?? null,
     creditsUsed: priorMeta?.creditsUsed ?? null,
     oddsApiGameIds: carriedAll.map((e) => e.id),
@@ -223,9 +234,10 @@ async function buildOddsLayer(prior, nowMs) {
       meta: { ...baseMeta, status: 'not-configured' },
       note: null,
       sweptSports: [],
+      sweptLeagues: [],
     };
   }
-  const plan = sweepPlan({
+  const plan = leagueSweepPlan({
     nowMs,
     priorMeta,
     creditsRemaining: priorMeta?.creditsRemaining ?? null,
@@ -237,56 +249,68 @@ async function buildOddsLayer(prior, nowMs) {
       meta: { ...baseMeta, status: 'skipped-low-credits' },
       note: `sweep skipped: ${priorMeta?.creditsRemaining} credits remaining (floor ${LOW_CREDIT_FLOOR})`,
       sweptSports: [],
+      sweptLeagues: [],
     };
   }
+  const projection = projectedMonthlyCredits(nowMs);
+  console.log(
+    `Odds API credit projection for this month: ~${projection.total} credits (pool 500, shared with Sage)`
+  );
   const fetchedAt = new Date(nowMs).toISOString();
   const entries = [];
   const slateItems = [];
   const sportErrors = {};
-  const sweptSports = [];
-  const fetchMsByKey = { ...plan.lastFetchMs };
+  const sweptLeagues = [];
+  const fetchMsByLeague = { ...plan.lastFetchMs };
   let creditsRemaining = priorMeta?.creditsRemaining ?? null;
   let creditsUsed = priorMeta?.creditsUsed ?? null;
-  for (const [sport, sportKey] of Object.entries(ODDS_API_SPORT_KEYS)) {
-    const carried = carriedBySport.get(sport) ?? { entries: [], slateItems: [] };
-    if (!plan.due.includes(sport)) {
+  for (const [league, cfg] of Object.entries(ODDS_API_LEAGUES)) {
+    const carried = carriedByLeague.get(league) ?? { entries: [], slateItems: [] };
+    if (!plan.due.includes(league)) {
       entries.push(...carried.entries);
       slateItems.push(...carried.slateItems);
       continue;
     }
     try {
       const { games, creditsRemaining: rem, creditsUsed: used } =
-        await oddsApiGet(sportKey, key, ODDS_API_SPORT_MARKETS[sport]);
+        await oddsApiGet(cfg.sportKey, key, cfg.markets);
       if (rem != null) creditsRemaining = rem;
       if (used != null) creditsUsed = used;
-      const mapped = oddsApiPayloadToBoard(games, sport, fetchedAt);
+      const mapped = oddsApiPayloadToBoardForLeague(games, league, fetchedAt);
       entries.push(...mapped.entries);
       slateItems.push(...mapped.slateItems);
-      fetchMsByKey[sportKey] = nowMs;
-      sweptSports.push(sport);
+      fetchMsByLeague[league] = nowMs;
+      sweptLeagues.push(league);
       console.log(
-        `Odds API ${sport}: ${games.length} games, ${mapped.entries.length} board entries`
+        `Odds API ${league}: ${games.length} games, ${mapped.entries.length} board entries`
       );
     } catch (err) {
-      sportErrors[sport] = String(err?.message || err);
+      sportErrors[league] = String(err?.message || err);
       entries.push(...carried.entries);
       slateItems.push(...carried.slateItems);
-      console.error(`Odds API ${sport}: FAILED — ${sportErrors[sport]}`);
+      console.error(`Odds API ${league}: FAILED — ${sportErrors[league]}`);
     }
   }
-  const failedDue = plan.due.filter((sport) => sportErrors[sport]);
+  const failedDue = plan.due.filter((league) => sportErrors[league]);
   let status;
   if (plan.due.length === 0) status = 'carried';
   else if (failedDue.length === plan.due.length) status = 'sweep-failed-carried';
   else if (failedDue.length > 0) status = 'partial';
   else status = 'ok';
+  const sweptSportKeyMs = {};
+  for (const league of LEGACY_ODDS_LEAGUES) {
+    if (Number.isFinite(fetchMsByLeague[league])) {
+      sweptSportKeyMs[ODDS_API_LEAGUES[league].sportKey] = fetchMsByLeague[league];
+    }
+  }
   return {
     entries,
     slateItems,
     meta: {
       source: 'the-odds-api',
-      oddsApiFetchedAt: latestSweepIso(fetchMsByKey),
-      oddsApiSportsFetchedAt: sportsFetchedAtIso(fetchMsByKey),
+      oddsApiFetchedAt: latestSweepIso(fetchMsByLeague),
+      oddsApiSportsFetchedAt: sportsFetchedAtIso(sweptSportKeyMs),
+      oddsApiLeaguesFetchedAt: sportsFetchedAtIso(fetchMsByLeague),
       creditsRemaining,
       creditsUsed,
       status,
@@ -295,9 +319,10 @@ async function buildOddsLayer(prior, nowMs) {
     },
     note:
       status === 'sweep-failed-carried'
-        ? 'sweep failed for every due sport; prior board carried over'
+        ? 'sweep failed for every due league; prior board carried over'
         : null,
-    sweptSports,
+    sweptSports: [...new Set(sweptLeagues.map((league) => ODDS_API_LEAGUES[league].sport))],
+    sweptLeagues,
   };
 }
 

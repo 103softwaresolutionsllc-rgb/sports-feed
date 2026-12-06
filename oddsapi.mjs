@@ -20,19 +20,37 @@
  *
  * Credit discipline (free tier = 500 credits/month, SHARED with the
  * SportsBettingGPT backend's Sage get_live_odds usage on the same key):
- * one bulk odds call costs markets × regions. The four team sports
- * fetch 3 markets × 1 region = 3 credits each; MMA fetches h2h only
- * (books offer no spreads/totals for fights) = 1 credit. A sweep with
- * every sport due costs 13 credits. Sweeps are gated PER SPORT to at
- * most one fetch per SWEEP_MIN_INTERVAL_MS (see sweepPlan): each sport
- * projects ~33 fetches/month, so all five sports together project
- * ~429 credits/month at the 22h cadence — the shared pool is protected
- * by the LOW_CREDIT_FLOOR global skip below, and in practice sports
- * rarely align (a sport fetches only when its own gate opens). Between
- * a sport's sweeps its board entries CARRY OVER from the prior
- * published feed verbatim (their lineSets keep the sweep's fetchedAt,
- * so the app ages them honestly) instead of republishing an empty
- * board.
+ * one bulk odds call costs markets × regions. Team leagues fetch 3
+ * markets × 1 region = 3 credits each; MMA fetches h2h only (books
+ * offer no spreads/totals for fights) = 1 credit.
+ *
+ * WAVE 2 (League Expansion, 2026-12-06): the sweep unit is now the
+ * LEAGUE (ODDS_API_LEAGUES below) — the five original leagues plus
+ * NCAAF, NCAAM, NCAAW, WNBA and MLS. Ten leagues cannot sweep on the
+ * old uniform 22h cadence (that math projected ~429 credits/month
+ * for five sports alone), so each league carries its own cadence
+ * and an IN-SEASON WINDOW: outside its window a league is never
+ * called at all (an odds call costs credits even when it returns
+ * no games), and inside it the gate is weighted by game rhythm
+ * (36h daily-slate leagues, 48h weekly-slate leagues, 72h MLS —
+ * see ODDS_API_LEAGUES). projectedMonthlyCredits() computes the
+ * honest projection for any month from this same table — the peak
+ * month (November, every winter league live) projects ≈385
+ * credits and December 2026 ≈357, leaving ≥115 credits of
+ * headroom for the Sage backend's draws on the shared key, with
+ * the LOW_CREDIT_FLOOR global skip as the hard backstop. The
+ * tradeoff, stated plainly: board prices for a league refresh at
+ * most every ~36–72h in season (they already carried over between
+ * sweeps; the app ages them by their fetchedAt), and an offseason
+ * league's board is honestly empty until its window opens.
+ * The per-sport exports below (ODDS_API_SPORT_KEYS and friends) are
+ * the pre-expansion view, kept for the readers that still use them;
+ * the collector sweeps by league via leagueSweepPlan.
+ *
+ * Between a league's sweeps its board entries CARRY OVER from the
+ * prior published feed verbatim (their lineSets keep the sweep's
+ * fetchedAt, so the app ages them honestly) instead of republishing
+ * an empty board.
  */
 
 import { SPORT_APIS, toSlateItem, toPickCard } from './normalize.mjs';
@@ -79,6 +97,106 @@ export const ODDS_API_SPORT_MARKETS = {
 
 /** The full team-sport market set — the default completeness rule. */
 export const ALL_MARKETS = ['h2h', 'spreads', 'totals'];
+
+const HOUR_MS = 60 * 60 * 1000;
+
+/**
+ * League code → Odds API sweep configuration (League Expansion
+ * Wave 2). The sweep unit is the LEAGUE: five leagues share the
+ * Basketball/Football display sports, so a per-sport gate can no
+ * longer express their cadences.
+ *
+ *   sportKey  — the provider's sport key (the app registry's
+ *               oddsApiKey values are these same strings).
+ *   sport     — the display sport the league's board entries carry.
+ *   markets   — fetched markets; the credit cost of one sweep is
+ *               markets × 1 region. Team leagues carry the full
+ *               h2h/spreads/totals set (h2h-only is preserved as
+ *               the completeness rule — a league sweeps all three
+ *               or carries over); UFC is h2h only, as before.
+ *   intervalMs — the league's sweep gate inside its season,
+ *               weighted by the league's game rhythm: daily-slate
+ *               leagues (NBA, NHL, MLB, the college basketballs,
+ *               WNBA) gate at 36h; weekly-slate leagues (NFL,
+ *               NCAAF) at 48h — still 3+ refreshes between game
+ *               days; MLS at 72h across its long season. These
+ *               values are what make the projection in
+ *               projectedMonthlyCredits fit: the peak month
+ *               (November, every winter league live) projects
+ *               ≈385 of the 500-credit pool.
+ *   season    — [from, to] 'MM-DD' bounds (UTC) of the league's
+ *               in-season window, or null for year-round (UFC).
+ *               Bounds wrap the year end when from > to. Outside
+ *               the window the league is NEVER called: an odds
+ *               call costs credits even when it returns no games,
+ *               so an offseason league must cost zero.
+ */
+export const ODDS_API_LEAGUES = {
+  NBA: { sportKey: 'basketball_nba', sport: 'Basketball', markets: ALL_MARKETS, intervalMs: 36 * HOUR_MS, season: ['10-15', '06-25'] },
+  NCAAM: { sportKey: 'basketball_ncaab', sport: 'Basketball', markets: ALL_MARKETS, intervalMs: 36 * HOUR_MS, season: ['11-01', '04-10'] },
+  NCAAW: { sportKey: 'basketball_wncaab', sport: 'Basketball', markets: ALL_MARKETS, intervalMs: 36 * HOUR_MS, season: ['11-01', '04-10'] },
+  WNBA: { sportKey: 'basketball_wnba', sport: 'Basketball', markets: ALL_MARKETS, intervalMs: 36 * HOUR_MS, season: ['05-01', '10-15'] },
+  NFL: { sportKey: 'americanfootball_nfl', sport: 'Football', markets: ALL_MARKETS, intervalMs: 48 * HOUR_MS, season: ['09-01', '02-15'] },
+  NCAAF: { sportKey: 'americanfootball_ncaaf', sport: 'Football', markets: ALL_MARKETS, intervalMs: 48 * HOUR_MS, season: ['08-20', '01-20'] },
+  MLB: { sportKey: 'baseball_mlb', sport: 'Baseball', markets: ALL_MARKETS, intervalMs: 36 * HOUR_MS, season: ['03-20', '11-05'] },
+  NHL: { sportKey: 'icehockey_nhl', sport: 'Hockey', markets: ALL_MARKETS, intervalMs: 36 * HOUR_MS, season: ['10-01', '06-25'] },
+  MLS: { sportKey: 'soccer_usa_mls', sport: 'Soccer', markets: ALL_MARKETS, intervalMs: 72 * HOUR_MS, season: ['02-20', '12-10'] },
+  UFC: { sportKey: 'mma_mixed_martial_arts', sport: 'MMA', markets: ['h2h'], intervalMs: 48 * HOUR_MS, season: null },
+};
+
+/** The original five leagues, whose board ids keep the sport-keyed scheme. */
+export const LEGACY_ODDS_LEAGUES = ['NBA', 'NFL', 'MLB', 'NHL', 'UFC'];
+
+function monthDay(dateMs) {
+  const d = new Date(dateMs);
+  const mm = String(d.getUTCMonth() + 1).padStart(2, '0');
+  const dd = String(d.getUTCDate()).padStart(2, '0');
+  return `${mm}-${dd}`;
+}
+
+/** Is `league` inside its in-season window at `dateMs`? */
+export function leagueInSeason(league, dateMs) {
+  const cfg = ODDS_API_LEAGUES[league];
+  if (!cfg) return false;
+  if (!cfg.season) return true;
+  const [from, to] = cfg.season;
+  const md = monthDay(dateMs);
+  return from <= to ? md >= from && md <= to : md >= from || md <= to;
+}
+
+/** Credits one sweep of `league` costs (markets × 1 region). */
+export function leagueSweepCost(league) {
+  const cfg = ODDS_API_LEAGUES[league];
+  return cfg ? cfg.markets.length : 0;
+}
+
+/**
+ * The honest monthly projection for the calendar month containing
+ * `dateMs`, computed from ODDS_API_LEAGUES alone: each league
+ * contributes (its in-season days in that month ÷ its interval in
+ * days) × its sweep cost. Pro-rata by active days — a league whose
+ * window opens mid-month is charged only for its active stretch.
+ * Returns { total, byLeague } with totals rounded to whole credits.
+ */
+export function projectedMonthlyCredits(dateMs) {
+  const d = new Date(dateMs);
+  const year = d.getUTCFullYear();
+  const month = d.getUTCMonth();
+  const daysInMonth = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
+  const byLeague = {};
+  let total = 0;
+  for (const [league, cfg] of Object.entries(ODDS_API_LEAGUES)) {
+    let activeDays = 0;
+    for (let day = 1; day <= daysInMonth; day += 1) {
+      if (leagueInSeason(league, Date.UTC(year, month, day, 12))) activeDays += 1;
+    }
+    const sweeps = activeDays / (cfg.intervalMs / (24 * HOUR_MS));
+    const credits = sweeps * cfg.markets.length;
+    byLeague[league] = Math.round(credits * 10) / 10;
+    total += credits;
+  }
+  return { total: Math.round(total), byLeague };
+}
 
 /**
  * Bookmaker preference, by The Odds API bookmaker `key`. The published
@@ -247,6 +365,30 @@ export function oddsApiGameToBoard(game, sport, fetchedAt) {
   // wired), and it must still publish — sport "MMA", league "UFC".
   const league = ODDS_API_SPORT_LABELS[sport];
   const markets = ODDS_API_SPORT_MARKETS[sport];
+  return buildBoardEntry(game, { sport, league, markets, idKey: sport, fetchedAt });
+}
+
+/**
+ * The same mapping for one LEAGUE (Wave 2): the entry carries the
+ * league's display sport and publishes under the league code. Board
+ * ids stay sport-keyed for the five legacy leagues (the published
+ * feed's carry-over bookkeeping keys on them) and are league-keyed
+ * for the expansion leagues, whose display sports are shared.
+ */
+export function oddsApiGameToBoardForLeague(game, leagueCode, fetchedAt) {
+  const cfg = ODDS_API_LEAGUES[leagueCode];
+  if (!cfg) return null;
+  const idKey = LEGACY_ODDS_LEAGUES.includes(leagueCode) ? cfg.sport : leagueCode;
+  return buildBoardEntry(game, {
+    sport: cfg.sport,
+    league: leagueCode,
+    markets: cfg.markets,
+    idKey,
+    fetchedAt,
+  });
+}
+
+function buildBoardEntry(game, { sport, league, markets, idKey, fetchedAt }) {
   if (!league || !markets || !game || typeof game !== 'object') return null;
   if (typeof game.id !== 'string' || !game.id) return null;
   const home = typeof game.home_team === 'string' ? game.home_team.trim() : '';
@@ -268,7 +410,7 @@ export function oddsApiGameToBoard(game, sport, fetchedAt) {
     total: chosen.markets.total,
   };
   const entry = {
-    id: `apisp-board-${sport}-${game.id}`,
+    id: `apisp-board-${idKey}-${game.id}`,
     gameId: game.id,
     sport,
     league,
@@ -297,6 +439,9 @@ export function oddsApiGameToBoard(game, sport, fetchedAt) {
     statusLong: null,
     startTs,
   });
+  // Expansion leagues share a display sport with a legacy league, so
+  // their slate ids key on the league to stay unique and joinable.
+  if (idKey !== sport) slateItem.id = `apisp-slate-${idKey}-${game.id}`;
   return { entry, slateItem };
 }
 
@@ -309,16 +454,17 @@ export function oddsApiGameToBoard(game, sport, fetchedAt) {
 export function boardEntryToSlateItem(entry, nowMs) {
   if (!entry || typeof entry !== 'object') return null;
   // A carried entry may belong to an API-Sports sport OR an
-  // Odds-API-only board sport (MMA) — accept either map's sports.
-  if (
-    (!SPORT_APIS[entry.sport] && !ODDS_API_SPORT_LABELS[entry.sport]) ||
-    !entry.home ||
-    !entry.away
-  ) {
+  // Odds-API-only board sport (MMA, and Soccer since Wave 2) —
+  // accept either map's sports, plus every league-sweep display sport.
+  const knownSport =
+    SPORT_APIS[entry.sport] ||
+    ODDS_API_SPORT_LABELS[entry.sport] ||
+    Object.values(ODDS_API_LEAGUES).some((cfg) => cfg.sport === entry.sport);
+  if (!knownSport || !entry.home || !entry.away) {
     return null;
   }
   if (!Number.isFinite(entry.startTs) || entry.startTs <= 0) return null;
-  return toSlateItem({
+  const item = toSlateItem({
     id: entry.gameId,
     sport: entry.sport,
     sportLabel: entry.league,
@@ -332,6 +478,16 @@ export function boardEntryToSlateItem(entry, nowMs) {
     statusLong: null,
     startTs: entry.startTs,
   });
+  // Keep the league-keyed slate id the sweep published (see
+  // buildBoardEntry) so a carried entry's slate twin is identical.
+  if (
+    entry.league &&
+    ODDS_API_LEAGUES[entry.league] &&
+    !LEGACY_ODDS_LEAGUES.includes(entry.league)
+  ) {
+    item.id = `apisp-slate-${entry.league}-${entry.gameId}`;
+  }
+  return item;
 }
 
 /** A whole Odds API bulk response (array of games) → board + slate lists. */
@@ -340,6 +496,19 @@ export function oddsApiPayloadToBoard(games, sport, fetchedAt) {
   const slateItems = [];
   for (const game of Array.isArray(games) ? games : []) {
     const mapped = oddsApiGameToBoard(game, sport, fetchedAt);
+    if (!mapped) continue;
+    entries.push(mapped.entry);
+    slateItems.push(mapped.slateItem);
+  }
+  return { entries, slateItems };
+}
+
+/** The league variant: one league's bulk response → board + slate lists. */
+export function oddsApiPayloadToBoardForLeague(games, leagueCode, fetchedAt) {
+  const entries = [];
+  const slateItems = [];
+  for (const game of Array.isArray(games) ? games : []) {
+    const mapped = oddsApiGameToBoardForLeague(game, leagueCode, fetchedAt);
     if (!mapped) continue;
     entries.push(mapped.entry);
     slateItems.push(mapped.slateItem);
@@ -358,7 +527,7 @@ export function oddsApiPayloadToBoard(games, sport, fetchedAt) {
  *   - last sweep younger than SWEEP_MIN_INTERVAL_MS → skip ('carried').
  *   - otherwise → sweep ('due'; also a sport with no recorded sweep).
  */
-export function shouldSweep({ nowMs, lastSweepMs, creditsRemaining }) {
+export function shouldSweep({ nowMs, lastSweepMs, creditsRemaining, intervalMs = SWEEP_MIN_INTERVAL_MS }) {
   if (
     creditsRemaining != null &&
     Number.isFinite(Number(creditsRemaining)) &&
@@ -369,7 +538,7 @@ export function shouldSweep({ nowMs, lastSweepMs, creditsRemaining }) {
   if (
     lastSweepMs != null &&
     Number.isFinite(lastSweepMs) &&
-    nowMs - lastSweepMs < SWEEP_MIN_INTERVAL_MS
+    nowMs - lastSweepMs < intervalMs
   ) {
     return { sweep: false, reason: 'carried' };
   }
@@ -435,6 +604,69 @@ export function sweepPlan({ nowMs, priorMeta, creditsRemaining }) {
     else carriedSports.push(sport);
   }
   return { lowCredits, due, carriedSports, lastFetchMs };
+}
+
+/**
+ * Per-LEAGUE last-successful-sweep times from a prior feed's
+ * boardMeta, as { leagueCode: epochMs }. Reads the league map
+ * (boardMeta.oddsApiLeaguesFetchedAt, ISO values); MIGRATION: a
+ * meta written before the league map existed carries only the
+ * per-sport map, and each legacy league inherits its display
+ * sport's stamp (it was that sport's only league, so the stamp IS
+ * its last sweep). Expansion leagues have no fallback — no stamp
+ * means never swept, due on their first in-season run.
+ */
+export function leagueFetchedAtFromMeta(priorMeta) {
+  const byLeague = {};
+  const map =
+    priorMeta?.oddsApiLeaguesFetchedAt &&
+    typeof priorMeta.oddsApiLeaguesFetchedAt === 'object'
+      ? priorMeta.oddsApiLeaguesFetchedAt
+      : {};
+  for (const league of Object.keys(ODDS_API_LEAGUES)) {
+    const ms = Date.parse(typeof map[league] === 'string' ? map[league] : '');
+    if (Number.isFinite(ms)) byLeague[league] = ms;
+  }
+  const bySportKey = sportsFetchedAtFromMeta(priorMeta);
+  for (const league of LEGACY_ODDS_LEAGUES) {
+    if (byLeague[league] != null) continue;
+    const ms = bySportKey[ODDS_API_LEAGUES[league].sportKey];
+    if (Number.isFinite(ms)) byLeague[league] = ms;
+  }
+  return byLeague;
+}
+
+/**
+ * This run's LEAGUE sweep plan (Wave 2): which leagues are DUE
+ * (in season, and their own gate is open), which CARRY (in season,
+ * gate closed), and which are OUT OF SEASON (never called — their
+ * entries still carry over like everyone else's). The low-credit
+ * floor stays GLOBAL: under it, nothing sweeps. `lastFetchMs` is
+ * the migrated per-league map, echoed for the caller to persist.
+ */
+export function leagueSweepPlan({ nowMs, priorMeta, creditsRemaining }) {
+  const lastFetchMs = leagueFetchedAtFromMeta(priorMeta);
+  const due = [];
+  const carriedLeagues = [];
+  const outOfSeason = [];
+  let lowCredits = false;
+  for (const [league, cfg] of Object.entries(ODDS_API_LEAGUES)) {
+    if (!leagueInSeason(league, nowMs)) {
+      outOfSeason.push(league);
+      continue;
+    }
+    const decision = shouldSweep({
+      nowMs,
+      lastSweepMs: lastFetchMs[league] ?? null,
+      creditsRemaining,
+      intervalMs: cfg.intervalMs,
+    });
+    if (decision.reason === 'skipped-low-credits') lowCredits = true;
+    else if (decision.sweep) due.push(league);
+    else carriedLeagues.push(league);
+  }
+  if (lowCredits) return { lowCredits, due: [], carriedLeagues, outOfSeason, lastFetchMs };
+  return { lowCredits, due, carriedLeagues, outOfSeason, lastFetchMs };
 }
 
 /**

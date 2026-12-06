@@ -71,6 +71,25 @@ export const AGGREGATES_SPORT_MAP = {
   // display name for the app to look one up by; it is not published.
 };
 
+/**
+ * League code -> aggregates file sport, for the leagues whose model
+ * inputs are keyed by LEAGUE rather than display sport (League
+ * Expansion Wave 2): NCAAM and NBA are both "Basketball", so a
+ * sport-keyed document can never carry both. These documents are
+ * built by collect-game-logs.mjs from ESPN game logs (the harvest's
+ * API-Sports source does not cover these leagues) in the Engine's
+ * exact shape, and publish into the same `aggregates` section keyed
+ * by league code; the app looks a game up by league first, then by
+ * sport. MLS has NO entry here by design: its predictions are
+ * goals-model-gated, so no margin-model inputs are published for it.
+ */
+export const AGGREGATES_LEAGUE_MAP = {
+  NCAAM: 'ncaam',
+  NCAAW: 'ncaaw',
+  NCAAF: 'ncaaf',
+  WNBA: 'wnba',
+};
+
 export const AGGREGATES_BASE_URL_ENV = 'INTELLIGENCE_AGGREGATES_BASE_URL';
 export const AGGREGATES_DATA_DIR_ENV = 'INTELLIGENCE_DATA_DIR';
 
@@ -196,10 +215,11 @@ async function loadRemoteDoc(baseUrl, fileSport, fetchFn) {
 }
 
 /**
- * Load every board sport's aggregates document. Returns
- * { aggregates, errors } — `aggregates` keyed by display sport name,
- * `errors` keyed the same way with a plain message per sport that could
- * not be loaded. Never throws.
+ * Load every aggregates document: the display-sport documents plus
+ * the Wave 2 league documents (AGGREGATES_LEAGUE_MAP). Returns
+ * { aggregates, errors } — `aggregates` keyed by display sport name
+ * or league code, `errors` keyed the same way with a plain message
+ * per document that could not be loaded. Never throws.
  *
  * Options (all injectable for tests; production passes nothing):
  *   env      — environment map (default process.env)
@@ -216,7 +236,11 @@ export async function collectAggregates({
   const dataDir = env?.[AGGREGATES_DATA_DIR_ENV] || null;
   const baseUrl = env?.[AGGREGATES_BASE_URL_ENV] || DEFAULT_AGGREGATES_BASE_URL;
 
-  for (const [displaySport, fileSport] of Object.entries(AGGREGATES_SPORT_MAP)) {
+  const targets = [
+    ...Object.entries(AGGREGATES_SPORT_MAP),
+    ...Object.entries(AGGREGATES_LEAGUE_MAP),
+  ];
+  for (const [key, fileSport] of targets) {
     try {
       let loaded = null;
       if (dataDir) {
@@ -229,12 +253,12 @@ export async function collectAggregates({
       if (!loaded) loaded = await loadRemoteDoc(baseUrl, fileSport, fetchFn);
       const doc = sanitizeAggregatesDoc(loaded?.raw, { dataAsOf: loaded?.dataAsOf });
       if (!doc) {
-        errors[displaySport] = `aggregates document for ${fileSport} is malformed`;
+        errors[key] = `aggregates document for ${fileSport} is malformed`;
         continue;
       }
-      aggregates[displaySport] = doc;
+      aggregates[key] = doc;
     } catch (err) {
-      errors[displaySport] = String(err?.message || err);
+      errors[key] = String(err?.message || err);
     }
   }
   return { aggregates, errors };

@@ -155,6 +155,12 @@ export function gradeSelections({ games, cards }, results, nowIso) {
     stats.gamesGraded += 1;
     const settledAt = result.startAt || game.startAt;
     const outcome = resultFromScore(result.homeScore, result.awayScore);
+    // Soccer moneyline is a THREE-WAY market (Wave 4): the draw is its
+    // own outcome, so a home moneyline pick LOSES on a drawn final —
+    // the same rule the app's ticket settlement applies. The binary
+    // convention (a level score pushes) stands for the two-way sports
+    // and for every historical record graded under it.
+    const mlOutcome = game.sport === 'Soccer' && outcome === 'push' ? 'loss' : outcome;
     const snapshotId = `${archive.generatedAt}#${key}`;
 
     if (game.model && game.model.homeWinProb != null) {
@@ -169,7 +175,7 @@ export function gradeSelections({ games, cards }, results, nowIso) {
           selectionPart: 'ml-home',
           prediction: `${game.home} — Moneyline`,
           modelProb: game.model.homeWinProb,
-          result: outcome,
+          result: mlOutcome,
           settledAt,
           now: nowIso,
           // Stamp the exact definition the archive recorded (archive
@@ -198,7 +204,7 @@ export function gradeSelections({ games, cards }, results, nowIso) {
             selectionPart: 'ml-home',
             prediction: `${game.home} — Moneyline (book-implied, ${primary.bookmaker})`,
             modelProb: devigged.home,
-            result: outcome,
+            result: mlOutcome,
             settledAt,
             now: nowIso,
           })

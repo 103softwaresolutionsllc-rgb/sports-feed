@@ -34,6 +34,10 @@ import {
   buildGameModel,
   restDaysFromSchedule,
 } from './model/services/board/boardModel.js';
+import {
+  getLeague,
+  getLeagueByBoardCode,
+} from './model/utils/leagueRegistry.js';
 
 export const PREDICTIONS_INDEX_PATH = 'predictions/index.json';
 export const MAX_PREDICTIONS_INDEX_ENTRIES = 500;
@@ -121,7 +125,18 @@ export function extractPredictions(feed) {
   const canonicalGames = board.map(canonicalGame);
   const games = board.map((entry, i) => {
     const game = canonicalGames[i];
-    const doc = feed?.aggregates?.[entry.sport] ?? null;
+    // Document resolution mirrors the app's modelFor EXACTLY (Wave 4
+    // repair): the game's own league key, then its display sport, then
+    // the registry id. The sport-only lookup this replaces priced
+    // every expansion league against the wrong document — NCAAM games
+    // against the NBA's Basketball doc, NCAAF against the NFL's, MLS
+    // against nothing — so the grading stream silently carried no
+    // model read for any Wave 2 league or for MLS.
+    const regLeague = getLeagueByBoardCode(entry.league) ?? getLeague(entry.league);
+    const doc = feed?.aggregates?.[entry.league]
+      ?? feed?.aggregates?.[entry.sport]
+      ?? (regLeague ? feed?.aggregates?.[regLeague.id] : null)
+      ?? null;
     let model = null;
     if (doc) {
       try {
@@ -140,6 +155,10 @@ export function extractPredictions(feed) {
             stream: 'app-model',
             homeWinProb: read.homeWinProb,
             awayWinProb: read.awayWinProb,
+            // Goals-model reads carry the third probability; archived
+            // so the graded soccer record is the full three-way read
+            // the app showed (Wave 4). Gaussian reads have none → null.
+            drawProb: typeof read.drawProb === 'number' ? read.drawProb : null,
             projectedMargin: read.projectedMargin,
             sigma: read.sigma,
             classification: read.classification,

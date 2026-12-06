@@ -26,10 +26,26 @@ const ESPN_PATHS = {
   NFL: 'football/nfl',
   NHL: 'hockey/nhl',
   MLB: 'baseball/mlb',
+  // League Expansion (Wave 4, 2026-12-06): the expansion leagues'
+  // finals join the results cache under their archive identity — the
+  // board code for feed-line leagues, the registry id for the
+  // bring-your-own-line soccer leagues (their archives key on it).
+  // The soccer paths are the ones Wave 3 verified against ESPN.
+  // NCAA men's soccer finals accumulate here for grading history
+  // even though its predictions stay disabled — results ingestion
+  // never depended on the model.
+  NCAAM: 'basketball/mens-college-basketball',
+  NCAAW: 'basketball/womens-college-basketball',
+  NCAAF: 'football/college-football',
+  WNBA: 'basketball/wnba',
+  MLS: 'soccer/usa.1',
+  nwsl: 'soccer/usa.nwsl',
+  'ncaa-mens-soccer': 'soccer/usa.ncaa.m.1',
+  'ncaa-womens-soccer': 'soccer/usa.ncaa.w.1',
 };
 
 function parseArgs(argv) {
-  const args = { root: null, months: null, sports: ['NBA', 'NFL', 'NHL'] };
+  const args = { root: null, months: null, sports: ['NBA', 'NFL', 'NHL', 'NCAAM', 'NCAAW', 'NCAAF', 'WNBA', 'MLS', 'nwsl', 'ncaa-mens-soccer', 'ncaa-womens-soccer'] };
   for (let i = 2; i < argv.length; i++) {
     const arg = argv[i];
     if (arg === '--root') args.root = argv[++i];

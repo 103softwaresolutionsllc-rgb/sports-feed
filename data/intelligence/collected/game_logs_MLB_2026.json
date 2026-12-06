@@ -4,13 +4,13 @@
  "season": "2026",
  "classification": "Historical",
  "collected": true,
- "generated_at": "2026-12-05T10:26:39.811803+00:00",
+ "generated_at": "2026-12-06T10:26:36.702707+00:00",
  "partial": false,
  "source": {
   "source_name": "MLB Stats API",
   "discovery_url": "https://statsapi.mlb.com/api/v1/sports/1/players?season=2026",
-  "fetched_at": "2026-12-05T10:26:39.811803+00:00",
-  "raw_landing": "/home/hatch/workspace/sports-feed-data-wt/data/intelligence/raw/collected/mlb_game_logs/2026-12-05"
+  "fetched_at": "2026-12-06T10:26:36.702707+00:00",
+  "raw_landing": "/home/hatch/workspace/sports-feed-data-wt/data/intelligence/raw/collected/mlb_game_logs/2026-12-06"
  },
  "players": {
   "plyr-1190": {
@@ -2187357,10 +2187357,10 @@
   "shared": {
    "origin": "collected",
    "source_name": "MLB Stats API",
-   "fetched_at": "2026-12-05T10:26:39.811803+00:00",
+   "fetched_at": "2026-12-06T10:26:36.702707+00:00",
    "collector": "gapfill_stats_mlb",
    "classification": "Historical",
-   "expires_at": "2026-12-06T22:26:39.811803+00:00",
+   "expires_at": "2026-12-07T22:26:36.702707+00:00",
    "supersedes": null
   },
   "by_player": {

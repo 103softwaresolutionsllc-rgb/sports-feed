@@ -3,11 +3,11 @@
   "v": 1,
   "class": "Historical",
   "source": "sports-feed grading rollup (grading/health-rollup.mjs)",
-  "fetchedAt": "2026-12-02T11:30:32.349Z",
-  "id": "source-health:nightly:2026-12-02T11:30:32.349Z",
+  "fetchedAt": "2026-12-07T19:20:50.659Z",
+  "id": "source-health:nightly:2026-12-07T19:20:50.659Z",
   "publisher": "grading-rollup",
   "board": "nightly-rollup",
-  "generatedAt": "2026-12-02T11:30:32.349Z",
+  "generatedAt": "2026-12-07T19:20:50.659Z",
   "sources": [
     {
       "name": "api-sports",
@@ -22,7 +22,7 @@
       "lastAttemptAt": null,
       "since": "2026-11-17",
       "quota": null,
-      "detail": "ESPN-fallback payloads run from 2026-11-18 through the newest stored day (2026-12-02)."
+      "detail": "ESPN-fallback payloads run from 2026-11-18 through the newest stored day (2026-12-06)."
     },
     {
       "name": "espn-fallback",
@@ -33,8 +33,8 @@
       "status": "ok",
       "reason": null,
       "observedBy": "data-branch",
-      "lastGoodAt": "2026-12-02",
-      "lastAttemptAt": "2026-12-02",
+      "lastGoodAt": "2026-12-06",
+      "lastAttemptAt": "2026-12-06",
       "since": null,
       "quota": null,
       "detail": "Currently serving the games harvest — stored as its own payloads with source \"espn-fallback\", never blended into an API-Sports payload."
@@ -52,7 +52,7 @@
       "lastAttemptAt": null,
       "since": null,
       "quota": null,
-      "detail": "4 game-log stores present on the data branch."
+      "detail": "7 game-log stores present on the data branch."
     },
     {
       "name": "fit-pipeline",
@@ -67,7 +67,7 @@
       "lastAttemptAt": null,
       "since": null,
       "quota": null,
-      "detail": "NBA 1.4144.20261118 (14d old, 4144 games) · NFL 1.805.20261118 (14d old, 805 games) · MLB 1.7413.20261118 (14d old, 7413 games) · NHL 1.4198.20261118 (14d old, 4198 games)"
+      "detail": "NBA 1.4144.20261118 (19d old, 4144 games) · NFL 1.805.20261118 (19d old, 805 games) · MLB 1.7413.20261118 (19d old, 7413 games) · NHL 1.4198.20261118 (19d old, 4198 games)"
     },
     {
       "name": "grading-ledger",
@@ -78,11 +78,11 @@
       "status": "ok",
       "reason": null,
       "observedBy": "data-branch",
-      "lastGoodAt": "2026-12-02T11:30:32.349Z",
-      "lastAttemptAt": "2026-12-02T11:30:32.349Z",
+      "lastGoodAt": "2026-12-07T19:20:50.659Z",
+      "lastAttemptAt": "2026-12-07T19:20:50.659Z",
       "since": null,
       "quota": null,
-      "detail": "NHL: 233 grades, newest 2026-12-02T11:30:32.349Z · NBA: 268 grades, newest 2026-12-02T11:30:32.349Z · NFL: 99 grades, newest 2026-12-02T11:30:32.349Z"
+      "detail": "NHL: 314 grades, newest 2026-12-07T19:20:50.659Z · NBA: 332 grades, newest 2026-12-07T19:20:50.659Z · NFL: 134 grades, newest 2026-12-07T19:20:50.659Z · NCAAW: 5 grades, newest 2026-12-07T19:20:50.659Z · MLS: 1 grades, newest 2026-12-07T19:20:50.659Z · NCAAM: 3 grades, newest 2026-12-07T19:20:50.659Z"
     },
     {
       "name": "sim-service",
@@ -105,9 +105,9 @@
       "status": "ok",
       "detail": null,
       "counts": {
-        "totalRecords": 600,
-        "appendedTonight": 72,
-        "archivesOnBranch": 224
+        "totalRecords": 789,
+        "appendedTonight": 69,
+        "archivesOnBranch": 261
       }
     },
     "fits": {
@@ -115,15 +115,15 @@
       "detail": "NBA 1.4144.20261118 · NFL 1.805.20261118 · MLB 1.7413.20261118 · NHL 1.4198.20261118",
       "counts": {
         "sports": 4,
-        "oldestFitAgeDays": 14,
-        "newestFitAgeDays": 14
+        "oldestFitAgeDays": 19,
+        "newestFitAgeDays": 19
       }
     },
     "harvest": {
       "status": "degraded",
-      "detail": "Serving source (newest stored day): espn-fallback. No source carried games on the newest day for: soccer. Last harvest commit touching data/intelligence: 2026-12-02T10:51:14+00:00.",
+      "detail": "Serving source (newest stored day): espn-fallback. No source carried games on the newest day for: soccer. Last harvest commit touching data/intelligence: 2026-12-07T17:04:35+00:00.",
       "counts": {
-        "lastHarvestDay": "2026-12-02",
+        "lastHarvestDay": "2026-12-06",
         "sportsSampled": 4,
         "sportsUnserved": 1
       }
@@ -137,10 +137,10 @@
   "flags": [
     "API-Sports is not serving the harvest — games are coming from the ESPN fallback, so the games chain is down to its last verified link. API-Sports stays gated off until the Legion runner is installed.",
     "soccer's newest harvest day (2026-11-18) carried no games from either source — neither API-Sports nor the ESPN fallback served it.",
-    "The NBA fit (1.4144.20261118) is 14 days old — the fit pipeline publishes weekly; check it.",
-    "The NFL fit (1.805.20261118) is 14 days old — the fit pipeline publishes weekly; check it.",
-    "The MLB fit (1.7413.20261118) is 14 days old — the fit pipeline publishes weekly; check it.",
-    "The NHL fit (1.4198.20261118) is 14 days old — the fit pipeline publishes weekly; check it.",
+    "The NBA fit (1.4144.20261118) is 19 days old — the fit pipeline publishes weekly; check it.",
+    "The NFL fit (1.805.20261118) is 19 days old — the fit pipeline publishes weekly; check it.",
+    "The MLB fit (1.7413.20261118) is 19 days old — the fit pipeline publishes weekly; check it.",
+    "The NHL fit (1.4198.20261118) is 19 days old — the fit pipeline publishes weekly; check it.",
     "The sim service (Phase D) is built but not deployed — Sage cannot serve simulations until it is deployed to Railway (the deploy is Isaac's word)."
   ]
 }

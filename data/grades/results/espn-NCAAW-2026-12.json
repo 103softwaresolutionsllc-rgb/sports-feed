@@ -2,9 +2,17 @@
   "source": "espn-fallback",
   "sport": "NCAAW",
   "month": "2026-12",
-  "fetchedAt": "2026-12-06T18:49:56.316Z",
+  "fetchedAt": "2026-12-07T19:20:37.042Z",
   "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/scoreboard?dates=202612&limit=1000",
   "games": [
+    {
+      "sport": "NCAAW",
+      "date": "2026-12-07T17:00Z",
+      "home": "Illinois Fighting Illini",
+      "away": "Chicago State Cougars",
+      "homeScore": 107,
+      "awayScore": 34
+    },
     {
       "sport": "NCAAW",
       "date": "2026-12-02T00:00Z",
@@ -188,6 +196,110 @@
       "away": "Illinois Fighting Illini",
       "homeScore": 62,
       "awayScore": 76
+    },
+    {
+      "sport": "NCAAW",
+      "date": "2026-12-06T21:00Z",
+      "home": "South Carolina Gamecocks",
+      "away": "Oklahoma State Cowgirls",
+      "homeScore": 98,
+      "awayScore": 76
+    },
+    {
+      "sport": "NCAAW",
+      "date": "2026-12-06T21:00Z",
+      "home": "Louisville Cardinals",
+      "away": "Eastern Kentucky Colonels",
+      "homeScore": 100,
+      "awayScore": 56
+    },
+    {
+      "sport": "NCAAW",
+      "date": "2026-12-06T22:00Z",
+      "home": "Texas Longhorns",
+      "away": "TCU Horned Frogs",
+      "homeScore": 72,
+      "awayScore": 57
+    },
+    {
+      "sport": "NCAAW",
+      "date": "2026-12-06T20:00Z",
+      "home": "Northwestern State Lady Demons",
+      "away": "LSU Tigers",
+      "homeScore": 37,
+      "awayScore": 106
+    },
+    {
+      "sport": "NCAAW",
+      "date": "2026-12-06T19:00Z",
+      "home": "Duke Blue Devils",
+      "away": "Virginia Tech Hokies",
+      "homeScore": 64,
+      "awayScore": 69
+    },
+    {
+      "sport": "NCAAW",
+      "date": "2026-12-06T23:00Z",
+      "home": "Oregon Ducks",
+      "away": "UCLA Bruins",
+      "homeScore": 70,
+      "awayScore": 81
+    },
+    {
+      "sport": "NCAAW",
+      "date": "2026-12-06T19:00Z",
+      "home": "Kentucky Wildcats",
+      "away": "Bellarmine Knights",
+      "homeScore": 85,
+      "awayScore": 43
+    },
+    {
+      "sport": "NCAAW",
+      "date": "2026-12-06T17:00Z",
+      "home": "Notre Dame Fighting Irish",
+      "away": "Florida State Seminoles",
+      "homeScore": 83,
+      "awayScore": 61
+    },
+    {
+      "sport": "NCAAW",
+      "date": "2026-12-06T19:00Z",
+      "home": "Vanderbilt Commodores",
+      "away": "South Alabama Jaguars",
+      "homeScore": 83,
+      "awayScore": 39
+    },
+    {
+      "sport": "NCAAW",
+      "date": "2026-12-06T19:00Z",
+      "home": "Purdue Boilermakers",
+      "away": "Minnesota Golden Gophers",
+      "homeScore": 73,
+      "awayScore": 85
+    },
+    {
+      "sport": "NCAAW",
+      "date": "2026-12-06T20:00Z",
+      "home": "Ole Miss Rebels",
+      "away": "UL Monroe Warhawks",
+      "homeScore": 95,
+      "awayScore": 32
+    },
+    {
+      "sport": "NCAAW",
+      "date": "2026-12-06T19:00Z",
+      "home": "North Carolina Tar Heels",
+      "away": "Elon Phoenix",
+      "homeScore": 78,
+      "awayScore": 75
+    },
+    {
+      "sport": "NCAAW",
+      "date": "2026-12-06T20:00Z",
+      "home": "Baylor Bears",
+      "away": "UTSA Roadrunners",
+      "homeScore": 77,
+      "awayScore": 51
     }
   ]
 }

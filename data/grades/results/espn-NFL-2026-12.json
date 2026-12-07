@@ -2,7 +2,7 @@
   "source": "espn-fallback",
   "sport": "NFL",
   "month": "2026-12",
-  "fetchedAt": "2026-12-06T18:49:53.231Z",
+  "fetchedAt": "2026-12-07T19:20:30.510Z",
   "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=202612&limit=1000",
   "games": [
     {
@@ -12,6 +12,102 @@
       "away": "Kansas City Chiefs",
       "homeScore": 10,
       "awayScore": 17
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-12-06T18:00Z",
+      "home": "Atlanta Falcons",
+      "away": "Detroit Lions",
+      "homeScore": 12,
+      "awayScore": 20
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-12-06T18:00Z",
+      "home": "Chicago Bears",
+      "away": "Jacksonville Jaguars",
+      "homeScore": 27,
+      "awayScore": 9
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-12-06T18:00Z",
+      "home": "Cleveland Browns",
+      "away": "Cincinnati Bengals",
+      "homeScore": 27,
+      "awayScore": 10
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-12-06T18:00Z",
+      "home": "Tennessee Titans",
+      "away": "Washington Commanders",
+      "homeScore": 27,
+      "awayScore": 20
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-12-06T18:00Z",
+      "home": "New Orleans Saints",
+      "away": "Green Bay Packers",
+      "homeScore": 20,
+      "awayScore": 33
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-12-06T18:00Z",
+      "home": "New York Giants",
+      "away": "San Francisco 49ers",
+      "homeScore": 23,
+      "awayScore": 33
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-12-06T18:00Z",
+      "home": "Tampa Bay Buccaneers",
+      "away": "Los Angeles Chargers",
+      "homeScore": 20,
+      "awayScore": 12
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-12-06T21:05Z",
+      "home": "Denver Broncos",
+      "away": "Miami Dolphins",
+      "homeScore": 41,
+      "awayScore": 10
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-12-06T21:05Z",
+      "home": "Arizona Cardinals",
+      "away": "Philadelphia Eagles",
+      "homeScore": 39,
+      "awayScore": 38
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-12-06T21:25Z",
+      "home": "Minnesota Vikings",
+      "away": "Carolina Panthers",
+      "homeScore": 30,
+      "awayScore": 17
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-12-06T21:25Z",
+      "home": "New England Patriots",
+      "away": "Buffalo Bills",
+      "homeScore": 26,
+      "awayScore": 24
+    },
+    {
+      "sport": "NFL",
+      "date": "2026-12-07T01:20Z",
+      "home": "Pittsburgh Steelers",
+      "away": "Houston Texans",
+      "homeScore": 13,
+      "awayScore": 10
     }
   ]
 }

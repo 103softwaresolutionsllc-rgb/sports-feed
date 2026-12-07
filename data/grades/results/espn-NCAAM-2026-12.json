@@ -2,17 +2,9 @@
   "source": "espn-fallback",
   "sport": "NCAAM",
   "month": "2026-12",
-  "fetchedAt": "2026-12-06T18:49:55.191Z",
+  "fetchedAt": "2026-12-07T19:20:34.431Z",
   "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=202612&limit=1000",
   "games": [
-    {
-      "sport": "NCAAM",
-      "date": "2026-12-06T17:00Z",
-      "home": "Florida Gators",
-      "away": "Vermont Catamounts",
-      "homeScore": 87,
-      "awayScore": 47
-    },
     {
       "sport": "NCAAM",
       "date": "2026-12-02T02:30Z",
@@ -268,6 +260,38 @@
       "away": "Tarleton State Texans",
       "homeScore": 70,
       "awayScore": 50
+    },
+    {
+      "sport": "NCAAM",
+      "date": "2026-12-06T17:00Z",
+      "home": "Florida Gators",
+      "away": "Vermont Catamounts",
+      "homeScore": 87,
+      "awayScore": 47
+    },
+    {
+      "sport": "NCAAM",
+      "date": "2026-12-06T22:00Z",
+      "home": "Missouri Tigers",
+      "away": "Kansas Jayhawks",
+      "homeScore": 64,
+      "awayScore": 97
+    },
+    {
+      "sport": "NCAAM",
+      "date": "2026-12-07T00:00Z",
+      "home": "Tennessee Volunteers",
+      "away": "NC State Wolfpack",
+      "homeScore": 78,
+      "awayScore": 79
+    },
+    {
+      "sport": "NCAAM",
+      "date": "2026-12-07T01:00Z",
+      "home": "California Golden Bears",
+      "away": "Vanderbilt Commodores",
+      "homeScore": 70,
+      "awayScore": 87
     }
   ]
 }

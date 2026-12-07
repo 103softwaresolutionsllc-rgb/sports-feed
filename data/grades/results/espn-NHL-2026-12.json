@@ -2,7 +2,7 @@
   "source": "espn-fallback",
   "sport": "NHL",
   "month": "2026-12",
-  "fetchedAt": "2026-12-06T18:49:54.075Z",
+  "fetchedAt": "2026-12-07T19:20:32.167Z",
   "url": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard?dates=202612&limit=1000",
   "games": [
     {
@@ -324,6 +324,54 @@
       "away": "Dallas Stars",
       "homeScore": 2,
       "awayScore": 5
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-12-06T20:00Z",
+      "home": "Pittsburgh Penguins",
+      "away": "San Jose Sharks",
+      "homeScore": 3,
+      "awayScore": 2
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-12-06T22:00Z",
+      "home": "St. Louis Blues",
+      "away": "Nashville Predators",
+      "homeScore": 5,
+      "awayScore": 4
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-12-07T00:00Z",
+      "home": "Montreal Canadiens",
+      "away": "Ottawa Senators",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-12-07T00:00Z",
+      "home": "Chicago Blackhawks",
+      "away": "Edmonton Oilers",
+      "homeScore": 2,
+      "awayScore": 4
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-12-07T01:00Z",
+      "home": "Anaheim Ducks",
+      "away": "Winnipeg Jets",
+      "homeScore": 4,
+      "awayScore": 3
+    },
+    {
+      "sport": "NHL",
+      "date": "2026-12-07T01:00Z",
+      "home": "Seattle Kraken",
+      "away": "Buffalo Sabres",
+      "homeScore": 5,
+      "awayScore": 3
     }
   ]
 }

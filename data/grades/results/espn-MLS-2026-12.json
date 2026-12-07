@@ -2,7 +2,7 @@
   "source": "espn-fallback",
   "sport": "MLS",
   "month": "2026-12",
-  "fetchedAt": "2026-12-06T18:49:59.608Z",
+  "fetchedAt": "2026-12-07T19:20:42.681Z",
   "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/scoreboard?dates=202612&limit=1000",
   "games": [
     {
@@ -36,6 +36,30 @@
       "away": "Columbus Crew",
       "homeScore": 2,
       "awayScore": 1
+    },
+    {
+      "sport": "MLS",
+      "date": "2026-12-06T17:00Z",
+      "home": "Charlotte FC",
+      "away": "FC Cincinnati",
+      "homeScore": 3,
+      "awayScore": 1
+    },
+    {
+      "sport": "MLS",
+      "date": "2026-12-06T20:30Z",
+      "home": "FC Dallas",
+      "away": "St. Louis CITY SC",
+      "homeScore": 0,
+      "awayScore": 2
+    },
+    {
+      "sport": "MLS",
+      "date": "2026-12-06T23:30Z",
+      "home": "Vancouver Whitecaps",
+      "away": "San Jose Earthquakes",
+      "homeScore": 4,
+      "awayScore": 2
     }
   ]
 }

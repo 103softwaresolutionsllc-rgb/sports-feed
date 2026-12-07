@@ -2,7 +2,7 @@
   "source": "espn-fallback",
   "sport": "NBA",
   "month": "2026-12",
-  "fetchedAt": "2026-12-06T18:49:51.655Z",
+  "fetchedAt": "2026-12-07T19:20:28.092Z",
   "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=202612&limit=1000",
   "games": [
     {
@@ -211,6 +211,62 @@
       "home": "Portland Trail Blazers",
       "away": "Memphis Grizzlies",
       "homeScore": 88,
+      "awayScore": 102
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-12-06T20:30Z",
+      "home": "Houston Rockets",
+      "away": "Phoenix Suns",
+      "homeScore": 121,
+      "awayScore": 110
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-12-06T22:00Z",
+      "home": "Utah Jazz",
+      "away": "Milwaukee Bucks",
+      "homeScore": 136,
+      "awayScore": 109
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-12-06T23:00Z",
+      "home": "Cleveland Cavaliers",
+      "away": "Orlando Magic",
+      "homeScore": 105,
+      "awayScore": 118
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-12-06T23:00Z",
+      "home": "New York Knicks",
+      "away": "Washington Wizards",
+      "homeScore": 112,
+      "awayScore": 115
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-12-07T00:00Z",
+      "home": "Minnesota Timberwolves",
+      "away": "LA Clippers",
+      "homeScore": 105,
+      "awayScore": 104
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-12-07T00:00Z",
+      "home": "Oklahoma City Thunder",
+      "away": "Los Angeles Lakers",
+      "homeScore": 113,
+      "awayScore": 117
+    },
+    {
+      "sport": "NBA",
+      "date": "2026-12-07T02:00Z",
+      "home": "Denver Nuggets",
+      "away": "Sacramento Kings",
+      "homeScore": 115,
       "awayScore": 102
     }
   ]

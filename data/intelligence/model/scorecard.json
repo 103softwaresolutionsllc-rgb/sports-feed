@@ -1,7 +1,7 @@
 {
   "contract": "model-scorecard",
   "v": 2,
-  "generatedAt": "2026-12-06T18:50:45.217Z",
+  "generatedAt": "2026-12-07T19:21:08.345Z",
   "stream": "app-model",
   "classification": "Estimated",
   "method": "Graded from the last pre-game archived edition per game (the closing pre-game read); only games with both a model probability and a final score are graded; null-probability games are counted separately as ungradedNoProbability (reported here as probMissingExcluded), never backfilled. The favorite is the side the model priced above 0.5 (home when the home win probability is at least 0.5, otherwise away), and favorite wins/losses fold each record’s home-side result to the favored side exactly as the ledger’s calibration math does. Brier is the mean squared error of the probability against the outcome over probability-carrying grades. This scorecard reports only the app-model stream; the ledger’s book-implied market streams are graded separately and are never blended into these numbers.",
@@ -156,67 +156,67 @@
       "leagues": [
         {
           "league": "NBA",
-          "gamesGraded": 26,
-          "favoriteWins": 14,
-          "favoriteLosses": 12,
-          "favoriteHitRate": 0.5384615384615384,
+          "gamesGraded": 33,
+          "favoriteWins": 20,
+          "favoriteLosses": 13,
+          "favoriteHitRate": 0.6060606060606061,
           "favoriteHitRateCI95": {
-            "n": 26,
-            "low": 0.3468371904257853,
-            "high": 0.7300858864972916
+            "n": 33,
+            "low": 0.439346696736511,
+            "high": 0.7727745153847012
           },
-          "meanBrier": 0.3162495446624065,
+          "meanBrier": 0.283341655384934,
           "probMissingExcluded": 0,
           "windowFirst": "2026-12-02T00:00Z",
-          "windowLast": "2026-12-06T03:00Z"
+          "windowLast": "2026-12-07T02:00Z"
         },
         {
           "league": "NFL",
-          "gamesGraded": 1,
-          "favoriteWins": 0,
-          "favoriteLosses": 1,
-          "favoriteHitRate": 0,
+          "gamesGraded": 14,
+          "favoriteWins": 9,
+          "favoriteLosses": 5,
+          "favoriteHitRate": 0.6428571428571429,
           "favoriteHitRateCI95": {
-            "n": 1,
-            "low": 0,
-            "high": 0
+            "n": 14,
+            "low": 0.39185913489692026,
+            "high": 0.8938551508173656
           },
-          "meanBrier": 0.33954344571409484,
+          "meanBrier": 0.20901693279669398,
           "probMissingExcluded": 0,
           "windowFirst": "2026-12-04T01:15Z",
-          "windowLast": "2026-12-04T01:15Z"
+          "windowLast": "2026-12-07T01:20Z"
         },
         {
           "league": "NHL",
-          "gamesGraded": 33,
-          "favoriteWins": 16,
-          "favoriteLosses": 17,
-          "favoriteHitRate": 0.48484848484848486,
+          "gamesGraded": 37,
+          "favoriteWins": 19,
+          "favoriteLosses": 18,
+          "favoriteHitRate": 0.5135135135135135,
           "favoriteHitRateCI95": {
-            "n": 33,
-            "low": 0.3143307269541896,
-            "high": 0.6553662427427801
+            "n": 37,
+            "low": 0.3524613592923218,
+            "high": 0.6745656677347052
           },
-          "meanBrier": 0.2528412081045101,
+          "meanBrier": 0.2458073699006961,
           "probMissingExcluded": 0,
           "windowFirst": "2026-12-02T00:00Z",
-          "windowLast": "2026-12-06T03:00Z"
+          "windowLast": "2026-12-07T01:00Z"
         }
       ],
       "totals": {
-        "gamesGraded": 60,
-        "favoriteWins": 30,
-        "favoriteLosses": 30,
-        "favoriteHitRate": 0.5,
+        "gamesGraded": 84,
+        "favoriteWins": 48,
+        "favoriteLosses": 36,
+        "favoriteHitRate": 0.5714285714285714,
         "favoriteHitRateCI95": {
-          "n": 60,
-          "low": 0.373482544023891,
-          "high": 0.626517455976109
+          "n": 84,
+          "low": 0.4655985189859878,
+          "high": 0.677258623871155
         },
-        "meanBrier": 0.2817631912397583,
+        "meanBrier": 0.2544212425378845,
         "probMissingExcluded": 0,
         "windowFirst": "2026-12-02T00:00Z",
-        "windowLast": "2026-12-06T03:00Z"
+        "windowLast": "2026-12-07T02:00Z"
       }
     }
   ]

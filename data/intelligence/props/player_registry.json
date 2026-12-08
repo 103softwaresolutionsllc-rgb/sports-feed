@@ -16273,6 +16273,11 @@
         {
           "from": "2026-11-21",
           "team": "New Orleans Saints",
+          "to": "2026-12-08"
+        },
+        {
+          "from": "2026-12-08",
+          "team": "Dallas Cowboys",
           "to": null
         }
       ]
@@ -24883,6 +24888,11 @@
           "from": "2026-11-21",
           "team": "Pittsburgh Steelers",
           "to": "2026-11-21"
+        },
+        {
+          "from": "2026-12-08",
+          "team": "Dallas Cowboys",
+          "to": null
         }
       ]
     },
@@ -91533,6 +91543,30 @@
         {
           "from": "2026-12-08",
           "team": "Brooklyn Nets",
+          "to": null
+        }
+      ]
+    },
+    {
+      "full_name": "Sam Howell",
+      "league": "NFL",
+      "player_id": "plyr-3770",
+      "position": "QB",
+      "provider_ids": {
+        "espn": 4426875
+      },
+      "status_history": [
+        {
+          "from": "2026-12-08",
+          "note": "Registered from harvested game data.",
+          "status": "active",
+          "to": null
+        }
+      ],
+      "team_history": [
+        {
+          "from": "2026-12-08",
+          "team": "Dallas Cowboys",
           "to": null
         }
       ]

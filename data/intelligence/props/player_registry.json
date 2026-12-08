@@ -8589,6 +8589,11 @@
         {
           "from": "2026-11-21",
           "team": "Phoenix Suns",
+          "to": "2026-12-08"
+        },
+        {
+          "from": "2026-12-08",
+          "team": "New Orleans Pelicans",
           "to": null
         }
       ]
@@ -91504,6 +91509,30 @@
         {
           "from": "2026-12-07",
           "team": "New York Rangers",
+          "to": null
+        }
+      ]
+    },
+    {
+      "full_name": "Tyler Bilodeau",
+      "league": "NBA",
+      "player_id": "plyr-3769",
+      "position": "F",
+      "provider_ids": {
+        "espn": 5105626
+      },
+      "status_history": [
+        {
+          "from": "2026-12-08",
+          "note": "Registered from harvested game data.",
+          "status": "active",
+          "to": null
+        }
+      ],
+      "team_history": [
+        {
+          "from": "2026-12-08",
+          "team": "Brooklyn Nets",
           "to": null
         }
       ]

@@ -1,11 +1,11 @@
 {
   "classification": "Historical",
   "coverage": {
-    "as_of": "2026-12-08",
-    "games_added_last_run": 153,
-    "games_corrected_last_run": 46,
-    "last_materialized_at": "2026-12-08T10:50:46.438476+00:00",
-    "newest_game_date": "2026-12-07",
+    "as_of": "2026-12-09",
+    "games_added_last_run": 386,
+    "games_corrected_last_run": 4,
+    "last_materialized_at": "2026-12-09T10:50:30.127477+00:00",
+    "newest_game_date": "2026-12-08",
     "season": "20252026",
     "seasons": [
       "20252026"
@@ -936580,12 +936580,12 @@
     }
   },
   "provenance": {
-    "collected_fetched_at_max": "2026-12-08T10:41:15.564005+00:00",
-    "collected_fetched_at_min": "2026-12-08T10:41:15.564005+00:00",
-    "collected_generated_at": "2026-12-08T10:41:15.564005+00:00",
+    "collected_fetched_at_max": "2026-12-09T10:41:06.882891+00:00",
+    "collected_fetched_at_min": "2026-12-09T10:41:06.882891+00:00",
+    "collected_generated_at": "2026-12-09T10:41:06.882891+00:00",
     "collected_layer": "collected/game_logs_NHL_20262027.json",
     "collector": "gapfill_stats_nhl",
-    "materialized_at": "2026-12-08T10:50:46.438476+00:00",
+    "materialized_at": "2026-12-09T10:50:30.127477+00:00",
     "materialized_by": "materialize_collected_props",
     "origin": "materialized_from_collected_layer",
     "promotion": {

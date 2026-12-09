@@ -1,10 +1,10 @@
 {
   "classification": "Historical",
   "coverage": {
-    "as_of": "2026-12-08",
-    "checked_at": "2026-12-08T10:26:32.550291+00:00",
+    "as_of": "2026-12-09",
+    "checked_at": "2026-12-09T10:26:59.866934+00:00",
     "coverage_basis": "fetched_this_run",
-    "games_added": 28,
+    "games_added": 2,
     "games_corrected": 0,
     "newest_game_date": "2026-12-08",
     "season": "2026",
@@ -109187,6 +109187,52 @@
             "rushing_yards": 0.0
           },
           "team": "Dallas Cowboys"
+        }
+      ]
+    },
+    "plyr-3775": {
+      "games": [
+        {
+          "date": "2026-10-11",
+          "game_id": 401872981,
+          "home": false,
+          "opponent": "Jacksonville Jaguars",
+          "season": "2026",
+          "stats": {
+            "anytime_touchdown": 0.0,
+            "longest_reception": 0.0,
+            "longest_rush": 0.0,
+            "receiving_touchdowns": 0.0,
+            "receiving_yards": 0.0,
+            "receptions": 0.0,
+            "rushing_attempts": 0.0,
+            "rushing_receiving_yards": 0.0,
+            "rushing_touchdowns": 0.0,
+            "rushing_yards": 0.0,
+            "targets": 0.0
+          },
+          "team": "Philadelphia Eagles"
+        },
+        {
+          "date": "2026-10-18",
+          "game_id": 401872998,
+          "home": true,
+          "opponent": "Carolina Panthers",
+          "season": "2026",
+          "stats": {
+            "anytime_touchdown": 0.0,
+            "longest_reception": 4.0,
+            "longest_rush": 0.0,
+            "receiving_touchdowns": 0.0,
+            "receiving_yards": 4.0,
+            "receptions": 1.0,
+            "rushing_attempts": 0.0,
+            "rushing_receiving_yards": 4.0,
+            "rushing_touchdowns": 0.0,
+            "rushing_yards": 0.0,
+            "targets": 2.0
+          },
+          "team": "Philadelphia Eagles"
         }
       ]
     }

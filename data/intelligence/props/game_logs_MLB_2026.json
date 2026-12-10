@@ -1,10 +1,10 @@
 {
   "classification": "Historical",
   "coverage": {
-    "as_of": "2026-12-09",
+    "as_of": "2026-12-10",
     "games_added_last_run": 0,
     "games_corrected_last_run": 0,
-    "last_materialized_at": "2026-12-09T10:31:01.397564+00:00",
+    "last_materialized_at": "2026-12-10T10:30:02.096344+00:00",
     "newest_game_date": "2026-09-27",
     "season": "2026",
     "seasons": [
@@ -2163475,12 +2163475,12 @@
     }
   },
   "provenance": {
-    "collected_fetched_at_max": "2026-12-09T10:27:07.984439+00:00",
-    "collected_fetched_at_min": "2026-12-09T10:27:07.984439+00:00",
-    "collected_generated_at": "2026-12-09T10:27:07.984439+00:00",
+    "collected_fetched_at_max": "2026-12-10T10:26:06.233401+00:00",
+    "collected_fetched_at_min": "2026-12-10T10:26:06.233401+00:00",
+    "collected_generated_at": "2026-12-10T10:26:06.233401+00:00",
     "collected_layer": "collected/game_logs_MLB_2026.json",
     "collector": "gapfill_stats_mlb",
-    "materialized_at": "2026-12-09T10:31:01.397564+00:00",
+    "materialized_at": "2026-12-10T10:30:02.096344+00:00",
     "materialized_by": "materialize_collected_props",
     "origin": "materialized_from_collected_layer",
     "promotion": {

@@ -69749,6 +69749,11 @@
         {
           "from": "2026-11-21",
           "team": "Buffalo Sabres",
+          "to": "2026-12-12"
+        },
+        {
+          "from": "2026-12-12",
+          "team": "New York Rangers",
           "to": null
         }
       ]
@@ -79669,6 +79674,11 @@
         {
           "from": "2026-11-21",
           "team": "New York Rangers",
+          "to": "2026-12-12"
+        },
+        {
+          "from": "2026-12-12",
+          "team": "Buffalo Sabres",
           "to": null
         }
       ]
@@ -91913,6 +91923,30 @@
         {
           "from": "2026-12-11",
           "team": "Seattle Kraken",
+          "to": null
+        }
+      ]
+    },
+    {
+      "full_name": "Maros Jedlicka",
+      "league": "NHL",
+      "player_id": "plyr-3785",
+      "position": "C",
+      "provider_ids": {
+        "nhl": 8484497
+      },
+      "status_history": [
+        {
+          "from": "2026-12-12",
+          "note": "Registered from harvested game data.",
+          "status": "active",
+          "to": null
+        }
+      ],
+      "team_history": [
+        {
+          "from": "2026-12-12",
+          "team": "Colorado Avalanche",
           "to": null
         }
       ]

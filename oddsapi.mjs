@@ -32,16 +32,20 @@
  * and an IN-SEASON WINDOW: outside its window a league is never
  * called at all (an odds call costs credits even when it returns
  * no games), and inside it the gate is weighted by game rhythm
- * (36h daily-slate leagues, 48h weekly-slate leagues, 72h MLS —
- * see ODDS_API_LEAGUES). projectedMonthlyCredits() computes the
- * honest projection for any month from this same table — the peak
- * month (November, every winter league live) projects ≈385
- * credits and December 2026 ≈357, leaving ≥115 credits of
- * headroom for the Sage backend's draws on the shared key, with
- * the LOW_CREDIT_FLOOR global skip as the hard backstop. The
- * tradeoff, stated plainly: board prices for a league refresh at
- * most every ~36–72h in season (they already carried over between
- * sweeps; the app ages them by their fetchedAt), and an offseason
+ * and by how far ahead the league's books post complete line
+ * sets (24–36h daily-slate leagues, 48h weekly-slate leagues,
+ * 72h MLS — see ODDS_API_LEAGUES; the daily-slate gates were
+ * re-priced 2026-12-15 after the uniform 36h gate plus the 4h
+ * carry-over roll-off produced recurring basketball blackouts).
+ * projectedMonthlyCredits() computes the honest projection for
+ * any month from this same table — the binding discipline is
+ * that every month fits the shared 500-credit pool with ≥100
+ * credits of headroom for the other draws on the key (the prop
+ * prices layer and the Sage backend), with the LOW_CREDIT_FLOOR
+ * global skip as the hard backstop. The tradeoff, stated
+ * plainly: board prices for a league refresh at most every
+ * ~24–72h in season (they already carried over between sweeps;
+ * the app ages them by their fetchedAt), and an offseason
  * league's board is honestly empty until its window opens.
  * The per-sport exports below (ODDS_API_SPORT_KEYS and friends) are
  * the pre-expansion view, kept for the readers that still use them;
@@ -115,15 +119,26 @@ const HOUR_MS = 60 * 60 * 1000;
  *               the completeness rule — a league sweeps all three
  *               or carries over); UFC is h2h only, as before.
  *   intervalMs — the league's sweep gate inside its season,
- *               weighted by the league's game rhythm: daily-slate
- *               leagues (NBA, NHL, MLB, the college basketballs,
- *               WNBA) gate at 36h; weekly-slate leagues (NFL,
- *               NCAAF) at 48h — still 3+ refreshes between game
- *               days; MLS at 72h across its long season. These
- *               values are what make the projection in
- *               projectedMonthlyCredits fit: the peak month
- *               (November, every winter league live) projects
- *               ≈385 of the 500-credit pool.
+ *               weighted by the league's game rhythm AND by how
+ *               far ahead its books post complete line sets (the
+ *               horizon a sweep can actually capture): the NBA
+ *               gates at 24h (its books post complete sets only
+ *               hours before tip); NCAAM and the NHL gate at 30h
+ *               (college sets post day-of; NHL sets post ~29h
+ *               out); MLB and the WNBA stay at 36h; weekly-slate
+ *               leagues (NFL, NCAAF) at 48h — still 3+ refreshes
+ *               between game days; MLS at 72h across its long
+ *               season. (Re-priced 2026-12-15: at the old uniform
+ *               36h the daily-slate leagues' captured games
+ *               rolled off the board hours after tip while the
+ *               next sweep was a day-plus away — recurring
+ *               blackouts. The tighter gates are paid for by
+ *               retiring the NCAAW Odds sweep, a phantom spend
+ *               on a tournament-season key; with that retirement
+ *               the projection in projectedMonthlyCredits fits
+ *               with room to spare: the peak month (November)
+ *               projects ≈379 of the 500-credit pool and
+ *               December 2026 ≈360.)
  *   season    — [from, to] 'MM-DD' bounds (UTC) of the league's
  *               in-season window, or null for year-round (UFC).
  *               Bounds wrap the year end when from > to. Outside
@@ -132,14 +147,14 @@ const HOUR_MS = 60 * 60 * 1000;
  *               so an offseason league must cost zero.
  */
 export const ODDS_API_LEAGUES = {
-  NBA: { sportKey: 'basketball_nba', sport: 'Basketball', markets: ALL_MARKETS, intervalMs: 36 * HOUR_MS, season: ['10-15', '06-25'] },
-  NCAAM: { sportKey: 'basketball_ncaab', sport: 'Basketball', markets: ALL_MARKETS, intervalMs: 36 * HOUR_MS, season: ['11-01', '04-10'] },
+  NBA: { sportKey: 'basketball_nba', sport: 'Basketball', markets: ALL_MARKETS, intervalMs: 24 * HOUR_MS, season: ['10-15', '06-25'] },
+  NCAAM: { sportKey: 'basketball_ncaab', sport: 'Basketball', markets: ALL_MARKETS, intervalMs: 30 * HOUR_MS, season: ['11-01', '04-10'] },
   NCAAW: { sportKey: 'basketball_wncaab', sport: 'Basketball', markets: ALL_MARKETS, intervalMs: 36 * HOUR_MS, season: ['11-01', '04-10'] },
   WNBA: { sportKey: 'basketball_wnba', sport: 'Basketball', markets: ALL_MARKETS, intervalMs: 36 * HOUR_MS, season: ['05-01', '10-15'] },
   NFL: { sportKey: 'americanfootball_nfl', sport: 'Football', markets: ALL_MARKETS, intervalMs: 48 * HOUR_MS, season: ['09-01', '02-15'] },
   NCAAF: { sportKey: 'americanfootball_ncaaf', sport: 'Football', markets: ALL_MARKETS, intervalMs: 48 * HOUR_MS, season: ['08-20', '01-20'] },
   MLB: { sportKey: 'baseball_mlb', sport: 'Baseball', markets: ALL_MARKETS, intervalMs: 36 * HOUR_MS, season: ['03-20', '11-05'] },
-  NHL: { sportKey: 'icehockey_nhl', sport: 'Hockey', markets: ALL_MARKETS, intervalMs: 36 * HOUR_MS, season: ['10-01', '06-25'] },
+  NHL: { sportKey: 'icehockey_nhl', sport: 'Hockey', markets: ALL_MARKETS, intervalMs: 30 * HOUR_MS, season: ['10-01', '06-25'] },
   MLS: { sportKey: 'soccer_usa_mls', sport: 'Soccer', markets: ALL_MARKETS, intervalMs: 72 * HOUR_MS, season: ['02-20', '12-10'] },
   UFC: { sportKey: 'mma_mixed_martial_arts', sport: 'MMA', markets: ['h2h'], intervalMs: 48 * HOUR_MS, season: null },
 };
@@ -209,6 +224,19 @@ export const BOOKMAKER_PREFERENCE = ['draftkings', 'fanduel', 'betmgm', 'caesars
 
 /** Minimum spacing between sweeps (see the credit math in the header). */
 export const SWEEP_MIN_INTERVAL_MS = 22 * 60 * 60 * 1000;
+
+/**
+ * Gate tolerance (2026-12-15): a league whose gate opens within
+ * this window is swept NOW rather than at the next run. Cron
+ * invocations start with seconds of jitter — on 2026-12-15 the
+ * NBA's gate opened at 10:30:00.489Z and the 10:30 run's sweep
+ * decision was stamped just before it, so the league waited a
+ * whole extra cycle over a sub-second miss. Sweep stamps
+ * re-anchor to the actual sweep time, so the tolerance cannot
+ * drift the cadence or add monthly cost beyond one early sweep
+ * per gate.
+ */
+export const SWEEP_GATE_TOLERANCE_MS = 60 * 1000;
 
 /** Never sweep when the shared pool's remaining credits are below this. */
 export const LOW_CREDIT_FLOOR = 50;
@@ -524,7 +552,9 @@ export function oddsApiPayloadToBoardForLeague(games, leagueCode, fetchedAt) {
  *   - remaining credits known and below LOW_CREDIT_FLOOR → skip
  *     ('skipped-low-credits'); the shared pool is never drained by the
  *     board.
- *   - last sweep younger than SWEEP_MIN_INTERVAL_MS → skip ('carried').
+ *   - last sweep younger than the gate (minus SWEEP_GATE_TOLERANCE_MS,
+ *     so a gate opening during a run's startup jitter still sweeps
+ *     in that run) → skip ('carried').
  *   - otherwise → sweep ('due'; also a sport with no recorded sweep).
  */
 export function shouldSweep({ nowMs, lastSweepMs, creditsRemaining, intervalMs = SWEEP_MIN_INTERVAL_MS }) {
@@ -538,7 +568,7 @@ export function shouldSweep({ nowMs, lastSweepMs, creditsRemaining, intervalMs =
   if (
     lastSweepMs != null &&
     Number.isFinite(lastSweepMs) &&
-    nowMs - lastSweepMs < intervalMs
+    nowMs - lastSweepMs < intervalMs - SWEEP_GATE_TOLERANCE_MS
   ) {
     return { sweep: false, reason: 'carried' };
   }

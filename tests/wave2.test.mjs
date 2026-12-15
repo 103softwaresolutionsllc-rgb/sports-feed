@@ -253,6 +253,24 @@ test('leagueSweepPlan: a league swept an hour ago carries; the floor blocks ever
   assert.deepEqual(broke.due, []);
 });
 
+test('leagueSweepPlan: the re-priced gates (2026-12-15) — NBA due at 24h, NCAAM/NHL carried until 30h', () => {
+  const H = 60 * 60 * 1000;
+  assert.equal(ODDS_API_LEAGUES.NBA.intervalMs, 24 * H);
+  assert.equal(ODDS_API_LEAGUES.NCAAM.intervalMs, 30 * H);
+  assert.equal(ODDS_API_LEAGUES.NHL.intervalMs, 30 * H);
+  const priorMeta = {
+    oddsApiLeaguesFetchedAt: {
+      NBA: new Date(DEC6 - 25 * H).toISOString(),
+      NCAAM: new Date(DEC6 - 25 * H).toISOString(),
+      NHL: new Date(DEC6 - 31 * H).toISOString(),
+    },
+  };
+  const plan = leagueSweepPlan({ nowMs: DEC6, priorMeta, creditsRemaining: 480 });
+  assert.ok(plan.due.includes('NBA'), 'NBA swept 25h ago is past its 24h gate');
+  assert.ok(plan.carriedLeagues.includes('NCAAM'), 'NCAAM swept 25h ago is inside its 30h gate');
+  assert.ok(plan.due.includes('NHL'), 'NHL swept 31h ago is past its 30h gate');
+});
+
 test('leagueFetchedAtFromMeta: legacy leagues inherit their sport stamp; expansion leagues do not', () => {
   const stamp = '2026-12-05T10:00:00.000Z';
   const byLeague = leagueFetchedAtFromMeta({

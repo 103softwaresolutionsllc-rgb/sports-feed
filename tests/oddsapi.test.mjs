@@ -36,6 +36,7 @@ import {
   ODDS_API_SPORT_KEYS,
   ODDS_API_SPORT_MARKETS,
   SWEEP_MIN_INTERVAL_MS,
+  SWEEP_GATE_TOLERANCE_MS,
   LOW_CREDIT_FLOOR,
 } from '../oddsapi.mjs';
 import { oddsCoveredSports, extractApiSportsErrors } from '../collector.mjs';
@@ -239,6 +240,28 @@ test('shouldSweep: a sweep older than the gate is due again', () => {
   );
 });
 
+test('shouldSweep: a gate opening within the tolerance sweeps in this run (the 2026-12-15 knife-edge)', () => {
+  // The gate opens 30s AFTER this run's decision time — inside the
+  // tolerance, so the league sweeps now instead of a cycle later.
+  assert.deepEqual(
+    shouldSweep({
+      nowMs: FETCHED_MS + SWEEP_MIN_INTERVAL_MS - 30 * 1000,
+      lastSweepMs: FETCHED_MS,
+      creditsRemaining: 480,
+    }),
+    { sweep: true, reason: 'due' }
+  );
+  // The gate opens beyond the tolerance — still carried.
+  assert.deepEqual(
+    shouldSweep({
+      nowMs: FETCHED_MS + SWEEP_MIN_INTERVAL_MS - SWEEP_GATE_TOLERANCE_MS - 1000,
+      lastSweepMs: FETCHED_MS,
+      creditsRemaining: 480,
+    }),
+    { sweep: false, reason: 'carried' }
+  );
+});
+
 test('shouldSweep: low credits skip even when a sweep is due', () => {
   assert.deepEqual(
     shouldSweep({
@@ -432,14 +455,28 @@ test('sweepPlan: a newly added sport is due immediately while the others carry o
   );
 });
 
-test('sweepPlan: the 22h boundary — due at exactly the interval, carried 1ms before', () => {
+test('sweepPlan: the 22h boundary — carried outside the gate tolerance, due inside it', () => {
   const meta = { oddsApiFetchedAt: FETCHED_AT };
+  // Outside SWEEP_GATE_TOLERANCE_MS of the boundary: still carried
+  // (only the never-swept sport is due).
+  const outsideTolerance = sweepPlan({
+    nowMs: FETCHED_MS + SWEEP_MIN_INTERVAL_MS - SWEEP_GATE_TOLERANCE_MS - 1,
+    priorMeta: meta,
+    creditsRemaining: 491,
+  });
+  assert.deepEqual(outsideTolerance.due, ['MMA']);
+  // Inside the tolerance (here 1ms before the exact boundary): due —
+  // the 2026-12-15 knife-edge rule, so a run starting a breath
+  // before its gate opens does not wait a whole extra cycle.
   const justBefore = sweepPlan({
     nowMs: FETCHED_MS + SWEEP_MIN_INTERVAL_MS - 1,
     priorMeta: meta,
     creditsRemaining: 491,
   });
-  assert.deepEqual(justBefore.due, ['MMA']); // only the never-swept sport
+  assert.deepEqual(
+    [...justBefore.due].sort(),
+    ['Baseball', 'Basketball', 'Football', 'Hockey', 'MMA']
+  );
   const atBoundary = sweepPlan({
     nowMs: FETCHED_MS + SWEEP_MIN_INTERVAL_MS,
     priorMeta: meta,

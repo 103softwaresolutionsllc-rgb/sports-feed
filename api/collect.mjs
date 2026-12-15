@@ -19,6 +19,7 @@ import { collectFeed } from '../collector.mjs';
 import { persistFeedHistory } from '../history.mjs';
 import { persistFeedPredictions } from '../predictions.mjs';
 import { persistFeedHealth } from '../health.mjs';
+import { persistRundownValidation } from '../rundownValidator.mjs';
 
 // A collection pass can fan out to ESPN (JSON + RSS fallback per league)
 // with 15s fetch timeouts; give it generous room over the platform default.
@@ -67,6 +68,16 @@ export default async function handler(req, res) {
     // the feed write above has succeeded — a health failure cannot
     // fail or delay the edition (test-proven in tests/health.test.mjs).
     const health = await persistFeedHealth(feed, { archive });
+    // TheRundown shadow validator (rundownValidator.mjs, Fix (d)):
+    // compares the published board against TheRundown's free-plan
+    // data and writes an internal artifact under validation/. Same
+    // guarantee as the other sidecars: fully guarded, never throws,
+    // runs only after the feed write above has succeeded — and its
+    // data never enters the feed (internal-use license; the artifact
+    // carries board-side facts and counts only). Until
+    // THERUNDOWN_API_KEY is set in the project environment it takes
+    // the clean 'not-configured' no-op path.
+    const validation = await persistRundownValidation(feed);
     const articles = newsArticleCount(feed.news);
     console.log(
       `collect ok: ${articles} news articles, ` +
@@ -83,6 +94,7 @@ export default async function handler(req, res) {
       feedUrl: blob.url,
       archiveOk: archive.ok,
       healthPublished: health.published,
+      rundownValidation: validation.status,
     });
   } catch (err) {
     console.error('collect failed:', err);

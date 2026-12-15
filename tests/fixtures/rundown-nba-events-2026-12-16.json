@@ -1,0 +1,1416 @@
+{
+  "meta": {
+    "fixture": "trimmed real capture 2026-12-15, events 1-2 verbatim in structure; event 3 shape-faithful synthetic for the reverse-gap case"
+  },
+  "events": [
+    {
+      "event_id": "c4b9966fd7ec7ba34726d2f686c36f86",
+      "event_uuid": "11f1-f8ec-04b2e800-8e43-17ec186e63e8",
+      "sport_id": 4,
+      "event_date": "2026-12-16T01:00:00Z",
+      "teams": [
+        {
+          "team_id": 30,
+          "name": "San Antonio",
+          "mascot": "Spurs",
+          "abbreviation": "SA",
+          "conference_id": 757,
+          "division_id": 20,
+          "ranking": 0,
+          "record": "21-5",
+          "is_away": true,
+          "is_home": false,
+          "conference": {
+            "conference_id": 757,
+            "sport_id": 4,
+            "name": "Western Conference"
+          },
+          "division": {
+            "division_id": 20,
+            "conference_id": 757,
+            "sport_id": 4,
+            "name": "Southwest"
+          }
+        },
+        {
+          "team_id": 7,
+          "name": "Cleveland",
+          "mascot": "Cavaliers",
+          "abbreviation": "CLE",
+          "conference_id": 39,
+          "division_id": 16,
+          "ranking": 0,
+          "record": "10-15",
+          "is_away": false,
+          "is_home": true,
+          "conference": {
+            "conference_id": 39,
+            "sport_id": 4,
+            "name": "Eastern Conference"
+          },
+          "division": {
+            "division_id": 16,
+            "conference_id": 39,
+            "sport_id": 4,
+            "name": "Central"
+          }
+        }
+      ],
+      "score": {
+        "event_status": "STATUS_SCHEDULED"
+      },
+      "markets": [
+        {
+          "id": 9531608,
+          "market_id": 3,
+          "name": "totals",
+          "participants": [
+            {
+              "id": 9,
+              "type": "TYPE_RESULT",
+              "name": "Over",
+              "lines": [
+                {
+                  "id": "a8a1087ab830bab44f21d52d1b8f0820",
+                  "value": "225.5",
+                  "prices": {
+                    "19": {
+                      "id": "745275553",
+                      "price": -110,
+                      "price_delta": 4,
+                      "is_main_line": true,
+                      "updated_at": "2026-12-15T05:00:38Z",
+                      "source_id": "0OU87672016O22550_1"
+                    },
+                    "23": {
+                      "id": "745292262",
+                      "price": -116,
+                      "price_delta": -4,
+                      "is_main_line": false,
+                      "updated_at": "2026-12-15T06:14:25Z",
+                      "source_id": "36433829-734.202732294-7707149"
+                    }
+                  }
+                },
+                {
+                  "id": "513b6d2cb6e77a0e0c04b85b5b1ee471",
+                  "value": "226.5",
+                  "prices": {
+                    "19": {
+                      "id": "745171707",
+                      "price": 100,
+                      "price_delta": 202,
+                      "is_main_line": false,
+                      "updated_at": "2026-12-15T11:40:19Z",
+                      "source_id": "0OU87699616O22650_1"
+                    },
+                    "22": {
+                      "id": "745248121",
+                      "price": -105,
+                      "price_delta": 3,
+                      "is_main_line": true,
+                      "updated_at": "2026-12-15T05:30:20Z",
+                      "closed_at": "2026-12-15T05:30:20Z",
+                      "source_id": "52736-5046350-8534781"
+                    },
+                    "23": {
+                      "id": "745162368",
+                      "price": -105,
+                      "price_delta": 5,
+                      "is_main_line": true,
+                      "updated_at": "2026-12-15T05:39:20Z",
+                      "source_id": "36433829-734.202693871-OVER"
+                    }
+                  }
+                },
+                {
+                  "id": "55102e7b328dd13eb83fb9657f1d4a37",
+                  "value": "189.5",
+                  "prices": {
+                    "23": {
+                      "id": "745292246",
+                      "price": -7000,
+                      "is_main_line": false,
+                      "updated_at": "2026-12-15T05:29:35Z",
+                      "source_id": "36433829-734.202732294-6856522"
+                    }
+                  }
+                },
+                {
+                  "id": "8b3514952de6626c996f568fd81cffe7",
+                  "value": "190.5",
+                  "prices": {
+                    "23": {
+                      "id": "745292266",
+                      "price": -7000,
+                      "is_main_line": false,
+                      "updated_at": "2026-12-15T05:29:35Z",
+                      "source_id": "36433829-734.202732294-7707370"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "id": 10,
+              "type": "TYPE_RESULT",
+              "name": "Under",
+              "lines": [
+                {
+                  "id": "160d9b5136eae78a9d63fdae33c7b7ee",
+                  "value": "225.5",
+                  "prices": {
+                    "19": {
+                      "id": "745275554",
+                      "price": -110,
+                      "price_delta": -4,
+                      "is_main_line": true,
+                      "updated_at": "2026-12-15T05:00:38Z",
+                      "source_id": "0OU87672016U22550_3"
+                    },
+                    "23": {
+                      "id": "745292261",
+                      "price": -106,
+                      "price_delta": 2,
+                      "is_main_line": false,
+                      "updated_at": "2026-12-15T06:14:25Z",
+                      "source_id": "36433829-734.202732294-7707147"
+                    }
+                  }
+                },
+                {
+                  "id": "44f34ba17d640714acdcf560a8b5aed0",
+                  "value": "226.5",
+                  "prices": {
+                    "19": {
+                      "id": "745171706",
+                      "price": -125,
+                      "price_delta": -4,
+                      "is_main_line": false,
+                      "updated_at": "2026-12-15T11:40:19Z",
+                      "source_id": "0OU87699616U22650_3"
+                    },
+                    "22": {
+                      "id": "745248122",
+                      "price": -115,
+                      "price_delta": -3,
+                      "is_main_line": true,
+                      "updated_at": "2026-12-15T05:30:20Z",
+                      "closed_at": "2026-12-15T05:30:20Z",
+                      "source_id": "52736-5046350-8534782"
+                    },
+                    "23": {
+                      "id": "745162369",
+                      "price": -115,
+                      "price_delta": -5,
+                      "is_main_line": true,
+                      "updated_at": "2026-12-15T05:39:20Z",
+                      "source_id": "36433829-734.202693871-UNDER"
+                    }
+                  }
+                },
+                {
+                  "id": "9ca2f3ca9975ea25358eed90fdd77c4a",
+                  "value": "189.5",
+                  "prices": {
+                    "23": {
+                      "id": "745292245",
+                      "price": 4900,
+                      "price_delta": 300,
+                      "is_main_line": false,
+                      "updated_at": "2026-12-15T06:14:25Z",
+                      "source_id": "36433829-734.202732294-6856521"
+                    }
+                  }
+                },
+                {
+                  "id": "942351373ded12ae0c096601d9c4bdf9",
+                  "value": "190.5",
+                  "prices": {
+                    "23": {
+                      "id": "745292265",
+                      "price": 4300,
+                      "price_delta": 500,
+                      "is_main_line": false,
+                      "updated_at": "2026-12-15T06:14:25Z",
+                      "source_id": "36433829-734.202732294-7707368"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 9531607,
+          "market_id": 2,
+          "name": "handicap",
+          "participants": [
+            {
+              "id": 7,
+              "type": "TYPE_TEAM",
+              "name": "Cleveland Cavaliers",
+              "lines": [
+                {
+                  "id": "30c1c3c6a086e6fbad235b292b96051f",
+                  "value": "+4.5",
+                  "prices": {
+                    "19": {
+                      "id": "745145372",
+                      "price": -105,
+                      "price_delta": 6,
+                      "is_main_line": true,
+                      "updated_at": "2026-12-15T04:22:54Z",
+                      "source_id": "0HC87672016P450_1"
+                    },
+                    "22": {
+                      "id": "745157743",
+                      "price": -108,
+                      "price_delta": -3,
+                      "is_main_line": true,
+                      "updated_at": "2026-12-15T11:40:32Z",
+                      "source_id": "52736-5046155-8534354"
+                    },
+                    "23": {
+                      "id": "745064658",
+                      "price": -108,
+                      "is_main_line": true,
+                      "updated_at": "2026-12-15T01:48:50Z",
+                      "source_id": "36433829-734.202472625-HOME"
+                    }
+                  }
+                },
+                {
+                  "id": "95a59450f331b5136111cc43555385b0",
+                  "value": "+1.5",
+                  "prices": {
+                    "19": {
+                      "id": "745341084",
+                      "price": 139,
+                      "price_delta": 1,
+                      "is_main_line": false,
+                      "updated_at": "2026-12-15T10:15:51Z",
+                      "source_id": "0HC87699616P150_1"
+                    },
+                    "23": {
+                      "id": "745292128",
+                      "price": 130,
+                      "price_delta": 2,
+                      "is_main_line": false,
+                      "updated_at": "2026-12-15T06:14:25Z",
+                      "source_id": "36433829-734.202732304-7888712"
+                    }
+                  }
+                },
+                {
+                  "id": "a35727e760a63c95dc81f4c65fe84830",
+                  "value": "+10.5",
+                  "prices": {
+                    "19": {
+                      "id": "745341071",
+                      "price": -241,
+                      "price_delta": -1,
+                      "is_main_line": false,
+                      "updated_at": "2026-12-15T11:40:21Z",
+                      "source_id": "0HC87699616P1050_1"
+                    },
+                    "23": {
+                      "id": "745292147",
+                      "price": -275,
+                      "price_delta": -20,
+                      "is_main_line": false,
+                      "updated_at": "2026-12-15T06:14:25Z",
+                      "source_id": "36433829-734.202732304-7888850"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "id": 30,
+              "type": "TYPE_TEAM",
+              "name": "San Antonio Spurs",
+              "lines": [
+                {
+                  "id": "59a1de9b8b8256c1344771f7c33bf485",
+                  "value": "-4.5",
+                  "prices": {
+                    "19": {
+                      "id": "745145371",
+                      "price": -115,
+                      "price_delta": -6,
+                      "is_main_line": true,
+                      "updated_at": "2026-12-15T04:22:54Z",
+                      "source_id": "0HC87672016N450_3"
+                    },
+                    "22": {
+                      "id": "745157742",
+                      "price": -110,
+                      "price_delta": 2,
+                      "is_main_line": true,
+                      "updated_at": "2026-12-15T11:40:32Z",
+                      "source_id": "52736-5046155-8534355"
+                    },
+                    "23": {
+                      "id": "745064657",
+                      "price": -112,
+                      "is_main_line": true,
+                      "updated_at": "2026-12-15T01:48:50Z",
+                      "source_id": "36433829-734.202472625-AWAY"
+                    }
+                  }
+                },
+                {
+                  "id": "4434e7aa25f8c4426e62f8539a44a5ab",
+                  "value": "+1.5",
+                  "prices": {
+                    "19": {
+                      "id": "745341078",
+                      "price": -214,
+                      "price_delta": -1,
+                      "is_main_line": false,
+                      "updated_at": "2026-12-15T11:40:21Z",
+                      "source_id": "0HC87699616P150_3"
+                    },
+                    "23": {
+                      "id": "745292191",
+                      "price": -192,
+                      "price_delta": 8,
+                      "is_main_line": false,
+                      "updated_at": "2026-12-15T06:14:25Z",
+                      "source_id": "36433829-734.202732304-7890823"
+                    }
+                  }
+                },
+                {
+                  "id": "c3d9a6ef2b8e949761e83764e5378fb5",
+                  "value": "+10.5",
+                  "prices": {
+                    "19": {
+                      "id": "745341068",
+                      "price": -790,
+                      "price_delta": -10,
+                      "is_main_line": false,
+                      "updated_at": "2026-12-15T10:15:51Z",
+                      "source_id": "0HC87699616P1050_3"
+                    },
+                    "23": {
+                      "id": "745292182",
+                      "price": -750,
+                      "price_delta": 50,
+                      "is_main_line": false,
+                      "updated_at": "2026-12-15T06:14:25Z",
+                      "source_id": "36433829-734.202732304-7890767"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 9397450,
+          "market_id": 1,
+          "name": "moneyline",
+          "participants": [
+            {
+              "id": 7,
+              "type": "TYPE_TEAM",
+              "name": "Cleveland Cavaliers",
+              "lines": [
+                {
+                  "id": "02ae0726152b8e3faa5c8c194a4b3226",
+                  "prices": {
+                    "19": {
+                      "id": "745145369",
+                      "price": 162,
+                      "is_main_line": true,
+                      "updated_at": "2026-12-15T02:21:08Z",
+                      "source_id": "0ML87672016_1"
+                    },
+                    "22": {
+                      "id": "745157741",
+                      "price": 160,
+                      "price_delta": -5,
+                      "is_main_line": true,
+                      "updated_at": "2026-12-15T06:15:01Z",
+                      "source_id": "52736-4988186-8408316"
+                    },
+                    "23": {
+                      "id": "745064656",
+                      "price": 160,
+                      "price_delta": -4,
+                      "is_main_line": true,
+                      "updated_at": "2026-12-15T06:14:24Z",
+                      "source_id": "36433829-734.202472626-HOME"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "id": 30,
+              "type": "TYPE_TEAM",
+              "name": "San Antonio Spurs",
+              "lines": [
+                {
+                  "id": "94865e4f1ca4eb7b448411a128c45e9c",
+                  "prices": {
+                    "19": {
+                      "id": "745145370",
+                      "price": -194,
+                      "price_delta": -1,
+                      "is_main_line": true,
+                      "updated_at": "2026-12-15T03:04:11Z",
+                      "source_id": "0ML87672016_3"
+                    },
+                    "22": {
+                      "id": "745157740",
+                      "price": -200,
+                      "price_delta": -10,
+                      "is_main_line": true,
+                      "updated_at": "2026-12-15T11:40:32Z",
+                      "source_id": "52736-4988186-8408317"
+                    },
+                    "23": {
+                      "id": "745064655",
+                      "price": -190,
+                      "price_delta": 6,
+                      "is_main_line": true,
+                      "updated_at": "2026-12-15T06:14:24Z",
+                      "source_id": "36433829-734.202472626-AWAY"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "372e189d8c4875c2d029af8240d4cf04",
+      "event_uuid": "11f1-f905-2a002000-8cf6-ca76769beae3",
+      "sport_id": 4,
+      "event_date": "2026-12-16T04:00:00Z",
+      "teams": [
+        {
+          "team_id": 16,
+          "name": "Denver",
+          "mascot": "Nuggets",
+          "abbreviation": "DEN",
+          "conference_id": 757,
+          "division_id": 18,
+          "ranking": 0,
+          "record": "13-10",
+          "is_away": true,
+          "is_home": false,
+          "conference": {
+            "conference_id": 757,
+            "sport_id": 4,
+            "name": "Western Conference"
+          },
+          "division": {
+            "division_id": 18,
+            "conference_id": 757,
+            "sport_id": 4,
+            "name": "Northwest"
+          }
+        },
+        {
+          "team_id": 19,
+          "name": "Portland",
+          "mascot": "Trailblazers",
+          "abbreviation": "POR",
+          "conference_id": 757,
+          "division_id": 18,
+          "ranking": 0,
+          "record": "15-10",
+          "is_away": false,
+          "is_home": true,
+          "conference": {
+            "conference_id": 757,
+            "sport_id": 4,
+            "name": "Western Conference"
+          },
+          "division": {
+            "division_id": 18,
+            "conference_id": 757,
+            "sport_id": 4,
+            "name": "Northwest"
+          }
+        }
+      ],
+      "score": {
+        "event_status": "STATUS_SCHEDULED"
+      },
+      "markets": [
+        {
+          "id": 9535959,
+          "market_id": 3,
+          "name": "totals",
+          "participants": [
+            {
+              "id": 9,
+              "type": "TYPE_RESULT",
+              "name": "Over",
+              "lines": [
+                {
+                  "id": "e00d076f36159fc347e9455e42500c03",
+                  "value": "231.5",
+                  "prices": {
+                    "19": {
+                      "id": "745282303",
+                      "price": -115,
+                      "price_delta": 2,
+                      "is_main_line": true,
+                      "updated_at": "2026-12-15T10:11:15Z",
+                      "source_id": "0OU87672017O23150_1"
+                    },
+                    "22": {
+                      "id": "745283824",
+                      "price": -112,
+                      "price_delta": 8,
+                      "is_main_line": true,
+                      "updated_at": "2026-12-15T09:01:58Z",
+                      "closed_at": "2026-12-15T09:01:58Z",
+                      "source_id": "52737-5046188-8534420"
+                    },
+                    "23": {
+                      "id": "745286533",
+                      "price": -105,
+                      "price_delta": 5,
+                      "is_main_line": true,
+                      "updated_at": "2026-12-15T06:16:54Z",
+                      "source_id": "36433830-734.202694256-OVER"
+                    }
+                  }
+                },
+                {
+                  "id": "5d372af82b14206469dd5709cff5e8e5",
+                  "value": "210.5",
+                  "prices": {
+                    "19": {
+                      "id": "745341281",
+                      "price": -1040,
+                      "price_delta": 20,
+                      "is_main_line": false,
+                      "updated_at": "2026-12-15T10:11:14Z",
+                      "source_id": "0OU87699619O21050_1"
+                    },
+                    "23": {
+                      "id": "745295520",
+                      "price": -1200,
+                      "is_main_line": false,
+                      "updated_at": "2026-12-15T05:33:59Z",
+                      "source_id": "36433830-734.202732473-7707590"
+                    }
+                  }
+                },
+                {
+                  "id": "2189356285c9096ecf954ed6dfb3e798",
+                  "value": "211.5",
+                  "prices": {
+                    "19": {
+                      "id": "745354677",
+                      "price": -920,
+                      "price_delta": 10,
+                      "is_main_line": false,
+                      "updated_at": "2026-12-15T10:11:14Z",
+                      "source_id": "0OU87699619O21150_1"
+                    },
+                    "23": {
+                      "id": "745295537",
+                      "price": -1000,
+                      "price_delta": -50,
+                      "is_main_line": false,
+                      "updated_at": "2026-12-15T09:01:04Z",
+                      "source_id": "36433830-734.202732473-7711063"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "id": 10,
+              "type": "TYPE_RESULT",
+              "name": "Under",
+              "lines": [
+                {
+                  "id": "da3bf74fbb78fae7ae40e7c5681f18b6",
+                  "value": "231.5",
+                  "prices": {
+                    "19": {
+                      "id": "745282304",
+                      "price": -105,
+                      "price_delta": 1,
+                      "is_main_line": true,
+                      "updated_at": "2026-12-15T10:11:15Z",
+                      "source_id": "0OU87672017U23150_3"
+                    },
+                    "22": {
+                      "id": "745283825",
+                      "price": -105,
+                      "price_delta": 5,
+                      "is_main_line": true,
+                      "updated_at": "2026-12-15T09:01:58Z",
+                      "closed_at": "2026-12-15T09:01:58Z",
+                      "source_id": "52737-5046188-8534421"
+                    },
+                    "23": {
+                      "id": "745286534",
+                      "price": -115,
+                      "price_delta": -5,
+                      "is_main_line": true,
+                      "updated_at": "2026-12-15T06:16:54Z",
+                      "source_id": "36433830-734.202694256-UNDER"
+                    }
+                  }
+                },
+                {
+                  "id": "605aa2320a0bfff103d2b388d50600a9",
+                  "value": "210.5",
+                  "prices": {
+                    "19": {
+                      "id": "745341317",
+                      "price": 610,
+                      "price_delta": -10,
+                      "is_main_line": false,
+                      "updated_at": "2026-12-15T10:11:14Z",
+                      "source_id": "0OU87699619U21050_3"
+                    },
+                    "23": {
+                      "id": "745295521",
+                      "price": 710,
+                      "price_delta": 20,
+                      "is_main_line": false,
+                      "updated_at": "2026-12-15T09:01:04Z",
+                      "source_id": "36433830-734.202732473-7707592"
+                    }
+                  }
+                },
+                {
+                  "id": "f734388fcdd61318a3736fd517a1e920",
+                  "value": "211.5",
+                  "prices": {
+                    "19": {
+                      "id": "745341318",
+                      "price": 562,
+                      "price_delta": -4,
+                      "is_main_line": false,
+                      "updated_at": "2026-12-15T10:11:14Z",
+                      "source_id": "0OU87699619U21150_3"
+                    },
+                    "23": {
+                      "id": "745295536",
+                      "price": 620,
+                      "price_delta": 10,
+                      "is_main_line": false,
+                      "updated_at": "2026-12-15T08:31:22Z",
+                      "source_id": "36433830-734.202732473-7711061"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 9535958,
+          "market_id": 2,
+          "name": "handicap",
+          "participants": [
+            {
+              "id": 16,
+              "type": "TYPE_TEAM",
+              "name": "Denver Nuggets",
+              "lines": [
+                {
+                  "id": "4bb19af0d1bbfc9eb0831d864bb68b75",
+                  "value": "-1.5",
+                  "prices": {
+                    "19": {
+                      "id": "745234595",
+                      "price": -112,
+                      "price_delta": -5,
+                      "is_main_line": true,
+                      "updated_at": "2026-12-15T07:28:48Z",
+                      "source_id": "0HC87672017N150_3"
+                    },
+                    "22": {
+                      "id": "745256693",
+                      "price": -112,
+                      "price_delta": -2,
+                      "is_main_line": true,
+                      "updated_at": "2026-12-15T09:01:59Z",
+                      "source_id": "52737-5046189-8534423"
+                    },
+                    "23": {
+                      "id": "745270376",
+                      "price": -114,
+                      "price_delta": -4,
+                      "is_main_line": true,
+                      "updated_at": "2026-12-15T08:31:22Z",
+                      "source_id": "36433830-734.202472627-AWAY"
+                    }
+                  }
+                },
+                {
+                  "id": "f7b582af57fb14e665149d143727cf88",
+                  "value": "+1.5",
+                  "prices": {
+                    "19": {
+                      "id": "745341407",
+                      "price": -141,
+                      "price_delta": -1,
+                      "is_main_line": false,
+                      "updated_at": "2026-12-15T10:13:32Z",
+                      "source_id": "0HC87699619P150_3"
+                    },
+                    "23": {
+                      "id": "745295413",
+                      "price": -134,
+                      "price_delta": -4,
+                      "is_main_line": false,
+                      "updated_at": "2026-12-15T08:31:22Z",
+                      "source_id": "36433830-734.202732487-7889677"
+                    }
+                  }
+                },
+                {
+                  "id": "8ff38cb296611849b3dde04a5e8f7c56",
+                  "value": "+10.5",
+                  "prices": {
+                    "19": {
+                      "id": "745341398",
+                      "price": -470,
+                      "price_delta": -1,
+                      "is_main_line": false,
+                      "updated_at": "2026-12-15T10:13:32Z",
+                      "source_id": "0HC87699619P1050_3"
+                    },
+                    "23": {
+                      "id": "745295393",
+                      "price": -450,
+                      "price_delta": -20,
+                      "is_main_line": false,
+                      "updated_at": "2026-12-15T09:01:04Z",
+                      "source_id": "36433830-734.202732487-7889530"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "id": 19,
+              "type": "TYPE_TEAM",
+              "name": "Portland Trailblazers",
+              "lines": [
+                {
+                  "id": "6c5069cb967daf19b5950055ba2b93a3",
+                  "value": "+1.5",
+                  "prices": {
+                    "19": {
+                      "id": "745234596",
+                      "price": -108,
+                      "price_delta": 5,
+                      "is_main_line": true,
+                      "updated_at": "2026-12-15T07:28:48Z",
+                      "source_id": "0HC87672017P150_1"
+                    },
+                    "22": {
+                      "id": "745256694",
+                      "price": -105,
+                      "price_delta": 3,
+                      "is_main_line": true,
+                      "updated_at": "2026-12-15T09:01:59Z",
+                      "source_id": "52737-5046189-8534422"
+                    },
+                    "23": {
+                      "id": "745270377",
+                      "price": -106,
+                      "price_delta": 4,
+                      "is_main_line": true,
+                      "updated_at": "2026-12-15T08:31:22Z",
+                      "source_id": "36433830-734.202472627-HOME"
+                    }
+                  }
+                },
+                {
+                  "id": "1e42eff139e602b70ab3b8ca78097b47",
+                  "value": "+10.5",
+                  "prices": {
+                    "19": {
+                      "id": "745341405",
+                      "price": -354,
+                      "price_delta": 3,
+                      "is_main_line": false,
+                      "updated_at": "2026-12-15T10:13:32Z",
+                      "source_id": "0HC87699619P1050_1"
+                    },
+                    "23": {
+                      "id": "745295456",
+                      "price": -350,
+                      "price_delta": 10,
+                      "is_main_line": false,
+                      "updated_at": "2026-12-15T09:01:04Z",
+                      "source_id": "36433830-734.202732487-7914206"
+                    }
+                  }
+                },
+                {
+                  "id": "5afb7b29c7d58ab4f292f6104f951f55",
+                  "value": "+11.5",
+                  "prices": {
+                    "19": {
+                      "id": "745341394",
+                      "price": -402,
+                      "price_delta": 4,
+                      "is_main_line": false,
+                      "updated_at": "2026-12-15T10:13:32Z",
+                      "source_id": "0HC87699619P1150_1"
+                    },
+                    "23": {
+                      "id": "745295445",
+                      "price": -410,
+                      "price_delta": 40,
+                      "is_main_line": false,
+                      "updated_at": "2026-12-15T08:31:22Z",
+                      "source_id": "36433830-734.202732487-7890067"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 9397449,
+          "market_id": 1,
+          "name": "moneyline",
+          "participants": [
+            {
+              "id": 16,
+              "type": "TYPE_TEAM",
+              "name": "Denver Nuggets",
+              "lines": [
+                {
+                  "id": "54858a2898ec4bf53bd45c5a3de4e194",
+                  "prices": {
+                    "19": {
+                      "id": "745234593",
+                      "price": -121,
+                      "price_delta": -2,
+                      "is_main_line": true,
+                      "updated_at": "2026-12-15T04:09:48Z",
+                      "source_id": "0ML87672017_3"
+                    },
+                    "22": {
+                      "id": "745256691",
+                      "price": -125,
+                      "price_delta": -5,
+                      "is_main_line": true,
+                      "updated_at": "2026-12-15T08:01:34Z",
+                      "source_id": "52737-4988187-8408319"
+                    },
+                    "23": {
+                      "id": "745270374",
+                      "price": -126,
+                      "price_delta": -6,
+                      "is_main_line": true,
+                      "updated_at": "2026-12-15T08:31:38Z",
+                      "source_id": "36433830-734.202472628-AWAY"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "id": 19,
+              "type": "TYPE_TEAM",
+              "name": "Portland Trailblazers",
+              "lines": [
+                {
+                  "id": "3ebd3d494c9ea7804de3da76642e3f0b",
+                  "prices": {
+                    "19": {
+                      "id": "745234594",
+                      "price": 102,
+                      "price_delta": 1,
+                      "is_main_line": true,
+                      "updated_at": "2026-12-15T04:09:48Z",
+                      "source_id": "0ML87672017_1"
+                    },
+                    "22": {
+                      "id": "745256692",
+                      "price": 105,
+                      "price_delta": 5,
+                      "is_main_line": true,
+                      "updated_at": "2026-12-15T08:01:34Z",
+                      "source_id": "52737-4988187-8408318"
+                    },
+                    "23": {
+                      "id": "745270375",
+                      "price": 108,
+                      "price_delta": 6,
+                      "is_main_line": true,
+                      "updated_at": "2026-12-15T08:31:38Z",
+                      "source_id": "36433830-734.202472628-HOME"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "fixture-rundown-only-chi-mia",
+      "event_uuid": "fixture-uuid-chi-mia",
+      "sport_id": 4,
+      "event_date": "2026-12-16T00:30:00Z",
+      "teams": [
+        {
+          "team_id": 901,
+          "name": "Chicago",
+          "mascot": "Bulls",
+          "abbreviation": "CHI",
+          "is_away": true,
+          "is_home": false
+        },
+        {
+          "team_id": 902,
+          "name": "Miami",
+          "mascot": "Heat",
+          "abbreviation": "MIA",
+          "is_away": false,
+          "is_home": true
+        }
+      ],
+      "score": {
+        "event_status": "STATUS_SCHEDULED"
+      },
+      "markets": [
+        {
+          "id": 9535959,
+          "market_id": 3,
+          "name": "totals",
+          "participants": [
+            {
+              "id": 9,
+              "type": "TYPE_RESULT",
+              "name": "Over",
+              "lines": [
+                {
+                  "id": "e00d076f36159fc347e9455e42500c03",
+                  "value": "231.5",
+                  "prices": {
+                    "19": {
+                      "id": "745282303",
+                      "price": -115,
+                      "price_delta": 2,
+                      "is_main_line": true,
+                      "updated_at": "2026-12-15T10:11:15Z",
+                      "source_id": "0OU87672017O23150_1"
+                    },
+                    "22": {
+                      "id": "745283824",
+                      "price": -112,
+                      "price_delta": 8,
+                      "is_main_line": true,
+                      "updated_at": "2026-12-15T09:01:58Z",
+                      "closed_at": "2026-12-15T09:01:58Z",
+                      "source_id": "52737-5046188-8534420"
+                    },
+                    "23": {
+                      "id": "745286533",
+                      "price": -105,
+                      "price_delta": 5,
+                      "is_main_line": true,
+                      "updated_at": "2026-12-15T06:16:54Z",
+                      "source_id": "36433830-734.202694256-OVER"
+                    }
+                  }
+                },
+                {
+                  "id": "5d372af82b14206469dd5709cff5e8e5",
+                  "value": "210.5",
+                  "prices": {
+                    "19": {
+                      "id": "745341281",
+                      "price": -1040,
+                      "price_delta": 20,
+                      "is_main_line": false,
+                      "updated_at": "2026-12-15T10:11:14Z",
+                      "source_id": "0OU87699619O21050_1"
+                    },
+                    "23": {
+                      "id": "745295520",
+                      "price": -1200,
+                      "is_main_line": false,
+                      "updated_at": "2026-12-15T05:33:59Z",
+                      "source_id": "36433830-734.202732473-7707590"
+                    }
+                  }
+                },
+                {
+                  "id": "2189356285c9096ecf954ed6dfb3e798",
+                  "value": "211.5",
+                  "prices": {
+                    "19": {
+                      "id": "745354677",
+                      "price": -920,
+                      "price_delta": 10,
+                      "is_main_line": false,
+                      "updated_at": "2026-12-15T10:11:14Z",
+                      "source_id": "0OU87699619O21150_1"
+                    },
+                    "23": {
+                      "id": "745295537",
+                      "price": -1000,
+                      "price_delta": -50,
+                      "is_main_line": false,
+                      "updated_at": "2026-12-15T09:01:04Z",
+                      "source_id": "36433830-734.202732473-7711063"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "id": 10,
+              "type": "TYPE_RESULT",
+              "name": "Under",
+              "lines": [
+                {
+                  "id": "da3bf74fbb78fae7ae40e7c5681f18b6",
+                  "value": "231.5",
+                  "prices": {
+                    "19": {
+                      "id": "745282304",
+                      "price": -105,
+                      "price_delta": 1,
+                      "is_main_line": true,
+                      "updated_at": "2026-12-15T10:11:15Z",
+                      "source_id": "0OU87672017U23150_3"
+                    },
+                    "22": {
+                      "id": "745283825",
+                      "price": -105,
+                      "price_delta": 5,
+                      "is_main_line": true,
+                      "updated_at": "2026-12-15T09:01:58Z",
+                      "closed_at": "2026-12-15T09:01:58Z",
+                      "source_id": "52737-5046188-8534421"
+                    },
+                    "23": {
+                      "id": "745286534",
+                      "price": -115,
+                      "price_delta": -5,
+                      "is_main_line": true,
+                      "updated_at": "2026-12-15T06:16:54Z",
+                      "source_id": "36433830-734.202694256-UNDER"
+                    }
+                  }
+                },
+                {
+                  "id": "605aa2320a0bfff103d2b388d50600a9",
+                  "value": "210.5",
+                  "prices": {
+                    "19": {
+                      "id": "745341317",
+                      "price": 610,
+                      "price_delta": -10,
+                      "is_main_line": false,
+                      "updated_at": "2026-12-15T10:11:14Z",
+                      "source_id": "0OU87699619U21050_3"
+                    },
+                    "23": {
+                      "id": "745295521",
+                      "price": 710,
+                      "price_delta": 20,
+                      "is_main_line": false,
+                      "updated_at": "2026-12-15T09:01:04Z",
+                      "source_id": "36433830-734.202732473-7707592"
+                    }
+                  }
+                },
+                {
+                  "id": "f734388fcdd61318a3736fd517a1e920",
+                  "value": "211.5",
+                  "prices": {
+                    "19": {
+                      "id": "745341318",
+                      "price": 562,
+                      "price_delta": -4,
+                      "is_main_line": false,
+                      "updated_at": "2026-12-15T10:11:14Z",
+                      "source_id": "0OU87699619U21150_3"
+                    },
+                    "23": {
+                      "id": "745295536",
+                      "price": 620,
+                      "price_delta": 10,
+                      "is_main_line": false,
+                      "updated_at": "2026-12-15T08:31:22Z",
+                      "source_id": "36433830-734.202732473-7711061"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 9535958,
+          "market_id": 2,
+          "name": "handicap",
+          "participants": [
+            {
+              "id": 16,
+              "type": "TYPE_TEAM",
+              "name": "Chicago Bulls",
+              "lines": [
+                {
+                  "id": "4bb19af0d1bbfc9eb0831d864bb68b75",
+                  "value": "-1.5",
+                  "prices": {
+                    "19": {
+                      "id": "745234595",
+                      "price": -112,
+                      "price_delta": -5,
+                      "is_main_line": true,
+                      "updated_at": "2026-12-15T07:28:48Z",
+                      "source_id": "0HC87672017N150_3"
+                    },
+                    "22": {
+                      "id": "745256693",
+                      "price": -112,
+                      "price_delta": -2,
+                      "is_main_line": true,
+                      "updated_at": "2026-12-15T09:01:59Z",
+                      "source_id": "52737-5046189-8534423"
+                    },
+                    "23": {
+                      "id": "745270376",
+                      "price": -114,
+                      "price_delta": -4,
+                      "is_main_line": true,
+                      "updated_at": "2026-12-15T08:31:22Z",
+                      "source_id": "36433830-734.202472627-AWAY"
+                    }
+                  }
+                },
+                {
+                  "id": "f7b582af57fb14e665149d143727cf88",
+                  "value": "+1.5",
+                  "prices": {
+                    "19": {
+                      "id": "745341407",
+                      "price": -141,
+                      "price_delta": -1,
+                      "is_main_line": false,
+                      "updated_at": "2026-12-15T10:13:32Z",
+                      "source_id": "0HC87699619P150_3"
+                    },
+                    "23": {
+                      "id": "745295413",
+                      "price": -134,
+                      "price_delta": -4,
+                      "is_main_line": false,
+                      "updated_at": "2026-12-15T08:31:22Z",
+                      "source_id": "36433830-734.202732487-7889677"
+                    }
+                  }
+                },
+                {
+                  "id": "8ff38cb296611849b3dde04a5e8f7c56",
+                  "value": "+10.5",
+                  "prices": {
+                    "19": {
+                      "id": "745341398",
+                      "price": -470,
+                      "price_delta": -1,
+                      "is_main_line": false,
+                      "updated_at": "2026-12-15T10:13:32Z",
+                      "source_id": "0HC87699619P1050_3"
+                    },
+                    "23": {
+                      "id": "745295393",
+                      "price": -450,
+                      "price_delta": -20,
+                      "is_main_line": false,
+                      "updated_at": "2026-12-15T09:01:04Z",
+                      "source_id": "36433830-734.202732487-7889530"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "id": 19,
+              "type": "TYPE_TEAM",
+              "name": "Miami Heat",
+              "lines": [
+                {
+                  "id": "6c5069cb967daf19b5950055ba2b93a3",
+                  "value": "+1.5",
+                  "prices": {
+                    "19": {
+                      "id": "745234596",
+                      "price": -108,
+                      "price_delta": 5,
+                      "is_main_line": true,
+                      "updated_at": "2026-12-15T07:28:48Z",
+                      "source_id": "0HC87672017P150_1"
+                    },
+                    "22": {
+                      "id": "745256694",
+                      "price": -105,
+                      "price_delta": 3,
+                      "is_main_line": true,
+                      "updated_at": "2026-12-15T09:01:59Z",
+                      "source_id": "52737-5046189-8534422"
+                    },
+                    "23": {
+                      "id": "745270377",
+                      "price": -106,
+                      "price_delta": 4,
+                      "is_main_line": true,
+                      "updated_at": "2026-12-15T08:31:22Z",
+                      "source_id": "36433830-734.202472627-HOME"
+                    }
+                  }
+                },
+                {
+                  "id": "1e42eff139e602b70ab3b8ca78097b47",
+                  "value": "+10.5",
+                  "prices": {
+                    "19": {
+                      "id": "745341405",
+                      "price": -354,
+                      "price_delta": 3,
+                      "is_main_line": false,
+                      "updated_at": "2026-12-15T10:13:32Z",
+                      "source_id": "0HC87699619P1050_1"
+                    },
+                    "23": {
+                      "id": "745295456",
+                      "price": -350,
+                      "price_delta": 10,
+                      "is_main_line": false,
+                      "updated_at": "2026-12-15T09:01:04Z",
+                      "source_id": "36433830-734.202732487-7914206"
+                    }
+                  }
+                },
+                {
+                  "id": "5afb7b29c7d58ab4f292f6104f951f55",
+                  "value": "+11.5",
+                  "prices": {
+                    "19": {
+                      "id": "745341394",
+                      "price": -402,
+                      "price_delta": 4,
+                      "is_main_line": false,
+                      "updated_at": "2026-12-15T10:13:32Z",
+                      "source_id": "0HC87699619P1150_1"
+                    },
+                    "23": {
+                      "id": "745295445",
+                      "price": -410,
+                      "price_delta": 40,
+                      "is_main_line": false,
+                      "updated_at": "2026-12-15T08:31:22Z",
+                      "source_id": "36433830-734.202732487-7890067"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 9397449,
+          "market_id": 1,
+          "name": "moneyline",
+          "participants": [
+            {
+              "id": 16,
+              "type": "TYPE_TEAM",
+              "name": "Chicago Bulls",
+              "lines": [
+                {
+                  "id": "54858a2898ec4bf53bd45c5a3de4e194",
+                  "prices": {
+                    "19": {
+                      "id": "745234593",
+                      "price": -121,
+                      "price_delta": -2,
+                      "is_main_line": true,
+                      "updated_at": "2026-12-15T04:09:48Z",
+                      "source_id": "0ML87672017_3"
+                    },
+                    "22": {
+                      "id": "745256691",
+                      "price": -125,
+                      "price_delta": -5,
+                      "is_main_line": true,
+                      "updated_at": "2026-12-15T08:01:34Z",
+                      "source_id": "52737-4988187-8408319"
+                    },
+                    "23": {
+                      "id": "745270374",
+                      "price": -126,
+                      "price_delta": -6,
+                      "is_main_line": true,
+                      "updated_at": "2026-12-15T08:31:38Z",
+                      "source_id": "36433830-734.202472628-AWAY"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "id": 19,
+              "type": "TYPE_TEAM",
+              "name": "Miami Heat",
+              "lines": [
+                {
+                  "id": "3ebd3d494c9ea7804de3da76642e3f0b",
+                  "prices": {
+                    "19": {
+                      "id": "745234594",
+                      "price": 102,
+                      "price_delta": 1,
+                      "is_main_line": true,
+                      "updated_at": "2026-12-15T04:09:48Z",
+                      "source_id": "0ML87672017_1"
+                    },
+                    "22": {
+                      "id": "745256692",
+                      "price": 105,
+                      "price_delta": 5,
+                      "is_main_line": true,
+                      "updated_at": "2026-12-15T08:01:34Z",
+                      "source_id": "52737-4988187-8408318"
+                    },
+                    "23": {
+                      "id": "745270375",
+                      "price": 108,
+                      "price_delta": 6,
+                      "is_main_line": true,
+                      "updated_at": "2026-12-15T08:31:38Z",
+                      "source_id": "36433830-734.202472628-HOME"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

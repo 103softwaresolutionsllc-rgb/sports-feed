@@ -19,7 +19,14 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { ESPN_GAME_LOG_LEAGUES, gamesFromScoreboard, scoreboardUrl } from '../espnScoreboard.mjs';
+import {
+  ESPN_GAME_LOG_LEAGUES,
+  gamesFromScoreboard,
+  scoreboardUrl,
+  espnNcaawBoardGames,
+  espnGameToNcaawBoard,
+} from '../espnScoreboard.mjs';
+import { collectEspnNcaaw } from '../collector.mjs';
 import { buildAggregatesDoc, fitCalibration, teamAverages } from '../gameLogModel.mjs';
 import {
   LEGACY_ODDS_LEAGUES,
@@ -278,6 +285,83 @@ test('leagueFetchedAtFromMeta: legacy leagues inherit their sport stamp; expansi
   });
   assert.equal(byLeague.NBA, Date.parse(stamp));
   assert.equal(byLeague.NCAAM, undefined);
+});
+
+test('leagueSweepPlan: NCAAW is retired from the Odds plan entirely (fix c)', () => {
+  const plan = leagueSweepPlan({ nowMs: DEC6, priorMeta: null, creditsRemaining: 480 });
+  assert.ok(!plan.due.includes('NCAAW'));
+  assert.ok(!plan.carriedLeagues.includes('NCAAW'));
+  assert.ok(!plan.outOfSeason.includes('NCAAW'));
+  const dec = projectedMonthlyCredits(Date.parse('2026-12-15T12:00:00Z'));
+  assert.equal(dec.byLeague.NCAAW, 0, 'the phantom wncaab sweep spends nothing');
+});
+
+// A minimal ESPN womens-college-basketball scoreboard event in the
+// shape the live endpoint returns.
+function wbbEvent(id, date, state, home, away) {
+  return {
+    id, date,
+    status: { type: { state, completed: state === 'post' } },
+    competitions: [{
+      status: { type: { state, completed: state === 'post' } },
+      competitors: [
+        { homeAway: 'home', team: { displayName: home } },
+        { homeAway: 'away', team: { displayName: away } },
+      ],
+    }],
+  };
+}
+
+test('espnNcaawBoardGames + espnGameToNcaawBoard: fixtures publish with empty lineSets; finals slate-only', () => {
+  const payload = {
+    events: [
+      wbbEvent('401857691', '2026-12-16T00:00:00Z', 'pre', 'UConn Huskies', 'South Carolina Gamecocks'),
+      wbbEvent('401857700', '2026-12-15T11:00:00Z', 'in', 'LSU Tigers', 'Texas Longhorns'),
+      wbbEvent('401857650', '2026-12-15T03:00:00Z', 'post', 'Iowa Hawkeyes', 'Nebraska Cornhuskers'),
+      { id: 'broken', date: 'not-a-date', competitions: [] },
+    ],
+  };
+  const games = espnNcaawBoardGames(payload);
+  assert.equal(games.length, 3, 'the malformed event is skipped, never repaired');
+  const mapped = games.map((g) => espnGameToNcaawBoard(g, '2026-12-15T12:00:00.000Z'));
+  const pre = mapped[0];
+  assert.equal(pre.entry.league, 'NCAAW');
+  assert.equal(pre.entry.sport, 'Basketball');
+  assert.deepEqual(pre.entry.lineSets, []);
+  assert.equal(pre.entry.source, 'espn-scoreboard');
+  assert.equal(pre.entry.id, 'espn-board-NCAAW-401857691');
+  assert.equal(pre.slateItem.status, 'upcoming');
+  assert.equal(mapped[1].slateItem.status, 'live');
+  assert.ok(mapped[1].entry, 'a live game is on the board');
+  assert.equal(mapped[2].entry, null, 'a final never joins the board');
+  assert.equal(mapped[2].slateItem.status, 'final');
+});
+
+test('collectEspnNcaaw: window fetch maps the board; a failure carries the prior ESPN entries', async () => {
+  const nowMs = Date.parse('2026-12-15T12:00:00Z');
+  const payload = {
+    events: [wbbEvent('401857691', '2026-12-16T00:00:00Z', 'pre', 'UConn Huskies', 'South Carolina Gamecocks')],
+  };
+  const okFetch = async () => ({ ok: true, status: 200, json: async () => payload });
+  const layer = await collectEspnNcaaw(null, nowMs, okFetch);
+  assert.equal(layer.note, null);
+  assert.equal(layer.entries.length, 1, 'the same event on three day fetches dedupes to one entry');
+  assert.equal(layer.entries[0].league, 'NCAAW');
+
+  const priorFeed = { board: [...layer.entries] };
+  const failFetch = async () => { throw new Error('network down'); };
+  const degraded = await collectEspnNcaaw(priorFeed, nowMs + 60 * 1000, failFetch);
+  assert.ok(degraded.note?.includes('network down'));
+  assert.equal(degraded.entries.length, 1, 'the prior ESPN entry carries over');
+  assert.equal(degraded.slateItems[0].status, 'upcoming');
+
+  let called = false;
+  const june = await collectEspnNcaaw(null, Date.parse('2027-06-15T12:00:00Z'), async () => {
+    called = true;
+    return okFetch();
+  });
+  assert.deepEqual(june.entries, []);
+  assert.equal(called, false, 'out of season: no ESPN calls at all');
 });
 
 test('projectedMonthlyCredits: every month of 2027 fits the shared 500 pool with headroom', () => {

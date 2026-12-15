@@ -129,6 +129,12 @@ const HOUR_MS = 60 * 60 * 1000;
  *               when a sweep landed. Never set for the pro
  *               leagues: their books post complete sets, and the
  *               strict rule stays.
+ *   retired   — the league is no longer swept from The Odds API
+ *               at all (leagueSweepPlan never plans it and the
+ *               projection prices it at zero), because another
+ *               source carries it. The entry stays in the table
+ *               for its season window and display sport, which
+ *               the replacement source's wiring still reads.
  *   intervalMs — the league's sweep gate inside its season,
  *               weighted by the league's game rhythm AND by how
  *               far ahead its books post complete line sets (the
@@ -160,7 +166,18 @@ const HOUR_MS = 60 * 60 * 1000;
 export const ODDS_API_LEAGUES = {
   NBA: { sportKey: 'basketball_nba', sport: 'Basketball', markets: ALL_MARKETS, intervalMs: 24 * HOUR_MS, season: ['10-15', '06-25'] },
   NCAAM: { sportKey: 'basketball_ncaab', sport: 'Basketball', markets: ALL_MARKETS, partialMarkets: true, intervalMs: 30 * HOUR_MS, season: ['11-01', '04-10'] },
-  NCAAW: { sportKey: 'basketball_wncaab', sport: 'Basketball', markets: ALL_MARKETS, partialMarkets: true, intervalMs: 36 * HOUR_MS, season: ['11-01', '04-10'] },
+  // NCAAW's Odds sweep is RETIRED (2026-12-15, fix c): basketball_wncaab
+  // is a tournament-season key — absent from the provider's active
+  // sports list in December — and its sweeps returned near-nothing
+  // all month while costing 3 credits each. NCAAW board entries now
+  // publish from ESPN's womens-college-basketball scoreboard (see
+  // espnScoreboard.mjs and collectEspnNcaaw in collector.mjs). The
+  // entry stays for its season window + display sport, which that
+  // wiring reads; `retired` takes it out of the sweep plan and the
+  // credit projection. Its partialMarkets flag is moot here now —
+  // the ESPN entries carry no lines at all, which the app renders
+  // as 'No line yet' with BYOL entry.
+  NCAAW: { sportKey: 'basketball_wncaab', sport: 'Basketball', markets: ALL_MARKETS, partialMarkets: true, retired: true, intervalMs: 36 * HOUR_MS, season: ['11-01', '04-10'] },
   WNBA: { sportKey: 'basketball_wnba', sport: 'Basketball', markets: ALL_MARKETS, intervalMs: 36 * HOUR_MS, season: ['05-01', '10-15'] },
   NFL: { sportKey: 'americanfootball_nfl', sport: 'Football', markets: ALL_MARKETS, intervalMs: 48 * HOUR_MS, season: ['09-01', '02-15'] },
   NCAAF: { sportKey: 'americanfootball_ncaaf', sport: 'Football', markets: ALL_MARKETS, intervalMs: 48 * HOUR_MS, season: ['08-20', '01-20'] },
@@ -193,7 +210,8 @@ export function leagueInSeason(league, dateMs) {
 /** Credits one sweep of `league` costs (markets × 1 region). */
 export function leagueSweepCost(league) {
   const cfg = ODDS_API_LEAGUES[league];
-  return cfg ? cfg.markets.length : 0;
+  if (!cfg || cfg.retired === true) return 0;
+  return cfg.markets.length;
 }
 
 /**
@@ -217,7 +235,7 @@ export function projectedMonthlyCredits(dateMs) {
       if (leagueInSeason(league, Date.UTC(year, month, day, 12))) activeDays += 1;
     }
     const sweeps = activeDays / (cfg.intervalMs / (24 * HOUR_MS));
-    const credits = sweeps * cfg.markets.length;
+    const credits = sweeps * leagueSweepCost(league);
     byLeague[league] = Math.round(credits * 10) / 10;
     total += credits;
   }
@@ -730,6 +748,10 @@ export function leagueSweepPlan({ nowMs, priorMeta, creditsRemaining }) {
   const outOfSeason = [];
   let lowCredits = false;
   for (const [league, cfg] of Object.entries(ODDS_API_LEAGUES)) {
+    // A retired league (NCAAW) is never planned — not due, not
+    // carried, not out-of-season bookkeeping: its board comes from
+    // its replacement source, and no credits are spent here.
+    if (cfg.retired === true) continue;
     if (!leagueInSeason(league, nowMs)) {
       outOfSeason.push(league);
       continue;

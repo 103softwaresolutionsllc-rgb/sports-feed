@@ -106,9 +106,11 @@ import {
   ODDS_API_LEAGUES,
   LEGACY_ODDS_LEAGUES,
   LOW_CREDIT_FLOOR,
+  CARRY_MAX_START_AGE_MS,
   oddsApiPayloadToBoardForLeague,
   boardEntryToSlateItem,
   leagueFetchedAtFromMeta,
+  leagueInSeason,
   leagueSweepPlan,
   projectedMonthlyCredits,
   carryOverEntries,
@@ -116,6 +118,12 @@ import {
   mergeSlate,
   notablePicksFromBoard,
 } from './oddsapi.mjs';
+import {
+  scoreboardUrl,
+  espnNcaawBoardGames,
+  espnGameToNcaawBoard,
+  espnBoardEntryToSlateItem,
+} from './espnScoreboard.mjs';
 
 /**
  * The prior published feed — read at collect start so the Odds API
@@ -194,7 +202,12 @@ function latestSweepIso(byKeyMs) {
  */
 async function buildOddsLayer(prior, nowMs) {
   const priorMeta = prior?.boardMeta ?? null;
-  const carriedAll = carryOverEntries(prior?.board, priorMeta, nowMs);
+  // Retired leagues' Odds entries never carry: from the first
+  // edition after a retirement, the league's board section comes
+  // solely from its replacement source (NCAAW → ESPN, fix c).
+  const carriedAll = carryOverEntries(prior?.board, priorMeta, nowMs).filter(
+    (entry) => ODDS_API_LEAGUES[entry.league]?.retired !== true
+  );
   const carriedSlateAll = carriedAll
     .map((entry) => boardEntryToSlateItem(entry, nowMs))
     .filter(Boolean);
@@ -334,6 +347,78 @@ async function buildOddsLayer(prior, nowMs) {
  * offseason is coverage, not an error state; the sport's dead
  * API-Sports season message must not gate its board in the app).
  */
+/**
+ * NCAAW board layer (2026-12-15, fix c): the league's Odds sweep
+ * is retired (see ODDS_API_LEAGUES.NCAAW), so its board entries
+ * publish from ESPN's womens-college-basketball scoreboard — the
+ * endpoint family this collector already reads for game logs and
+ * aggregates — with EMPTY lineSets (ESPN publishes no odds; the
+ * app renders 'No line yet' + BYOL entry). The window is today
+ * through two days out (UTC), one scoreboard call per day (the
+ * range form of ESPN's dates parameter returns nothing for this
+ * league). Out of the league's season window the layer publishes
+ * nothing and makes no calls. On a fetch failure the prior
+ * edition's ESPN entries carry over (start within
+ * CARRY_MAX_START_AGE_MS) and the failure is reported — the layer
+ * never throws.
+ */
+export async function collectEspnNcaaw(priorFeed, nowMs, fetchImpl) {
+  if (!leagueInSeason('NCAAW', nowMs)) {
+    return { entries: [], slateItems: [], note: null };
+  }
+  const carried = (Array.isArray(priorFeed?.board) ? priorFeed.board : []).filter(
+    (entry) =>
+      entry &&
+      entry.source === 'espn-scoreboard' &&
+      entry.league === 'NCAAW' &&
+      Number.isFinite(entry.startTs) &&
+      entry.startTs > nowMs - CARRY_MAX_START_AGE_MS
+  );
+  try {
+    const doFetch = fetchImpl ?? fetch;
+    const fetchedAt = new Date(nowMs).toISOString();
+    const byId = new Map();
+    for (let offset = 0; offset < 3; offset += 1) {
+      const day = new Date(nowMs + offset * 24 * 60 * 60 * 1000);
+      const yyyymmdd = day.toISOString().slice(0, 10).replace(/-/g, '');
+      const res = await doFetch(scoreboardUrl('NCAAW', yyyymmdd));
+      if (!res || !res.ok) {
+        throw new Error(
+          `ESPN womens-college-basketball scoreboard HTTP ${res?.status ?? 'no response'} (${yyyymmdd})`
+        );
+      }
+      const payload = await res.json();
+      for (const game of espnNcaawBoardGames(payload)) {
+        if (!byId.has(game.id)) byId.set(game.id, game);
+      }
+    }
+    const entries = [];
+    const slateItems = [];
+    for (const game of byId.values()) {
+      const mapped = espnGameToNcaawBoard(game, fetchedAt);
+      if (!mapped) continue;
+      if (mapped.entry) entries.push(mapped.entry);
+      slateItems.push(mapped.slateItem);
+    }
+    entries.sort((a, b) => a.startTs - b.startTs);
+    slateItems.sort((a, b) => a.startTs - b.startTs);
+    console.log(
+      `NCAAW (ESPN): ${byId.size} events in window, ${entries.length} board entries`
+    );
+    return { entries, slateItems, note: null };
+  } catch (err) {
+    const note = `NCAAW ESPN layer failed: ${String(err?.message || err)}`;
+    console.error(note);
+    return {
+      entries: carried,
+      slateItems: carried
+        .map((entry) => espnBoardEntryToSlateItem(entry, nowMs))
+        .filter(Boolean),
+      note,
+    };
+  }
+}
+
 export function oddsCoveredSports(oddsLayer) {
   return new Set([
     ...(oddsLayer?.entries ?? []).map((e) => e.sport),
@@ -577,6 +662,19 @@ export async function collectFeed() {
     errors,
     oddsCoveredSports(oddsLayer)
   );
+
+  // NCAAW board layer (fix c, 2026-12-15): ESPN-sourced entries
+  // with empty lineSets join the board and slate. Fully guarded —
+  // the layer reports its own failures and never throws.
+  try {
+    const ncaawLayer = await collectEspnNcaaw(priorFeed, Date.now());
+    board.push(...ncaawLayer.entries);
+    slate.push(...ncaawLayer.slateItems);
+    if (ncaawLayer.note) errors.NCAAW = ncaawLayer.note;
+  } catch (err) {
+    errors.NCAAW = `NCAAW ESPN layer failed: ${String(err?.message || err)}`;
+    console.error(errors.NCAAW);
+  }
 
   // Notable Lines failover (see the header note): only when the
   // API-Sports pass produced no picks at all. Input is the Odds

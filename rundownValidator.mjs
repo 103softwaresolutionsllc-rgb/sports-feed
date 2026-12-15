@@ -53,21 +53,57 @@
  * reported on every response via the X-Datapoints* headers, which
  * this module reads and records.
  *
- * The cadence math that shapes the pacing below: the collector runs
- * ~16 times a day. Checking every board game every run would cost
- * roughly 100 games x 20 points x 16 runs = ~32,000 points a day —
- * over the daily cap and far over the monthly one (the monthly cap
- * is the binding one: 200,000 / 30 days = ~6,700 points a day
- * sustainable). So the validator paces itself: a per-run budget of
- * 400 points (~6,400/day at full cadence, ~192,000/month — inside
- * both caps with margin), league-date pairs rotated deterministically
- * across runs so every pair is visited over the day, soonest-starting
- * pairs first within a run, and hard stops at the header-reported
- * reserves. A single huge slate date (a 100-game NCAAM Saturday
- * costs ~2,000 points in one call) can exceed the per-run pacing
- * target on its own call — the daily/monthly header reserves are
- * the real guardrail there, and the artifact reports the actual
- * spend either way.
+ * PACING (revised 2026-12-15, after the first live run): the
+ * per-game estimate above badly understates real slates — the
+ * first live run's single checked pair cost 595 ACTUAL points, so
+ * a budget enforced on estimates is fiction. Three mechanisms now
+ * govern spend, all driven by actuals:
+ *
+ * 1. ACTUAL ACCOUNTING. Every response's X-Datapoints header is
+ *    accumulated into usage.pointsThisRun as it arrives, and the
+ *    stop decision before each subsequent call compares that
+ *    actual total against the run's allowance. (When a response
+ *    carries no header, the call is costed from its own payload
+ *    by the provider's formula — 2 per event + 1 per price — and
+ *    flagged estimated in the artifact.) A single call can still
+ *    overshoot the allowance by its own cost; its cost is only
+ *    knowable after the fact. What the accounting guarantees is
+ *    that overshoot is never compounded by further calls.
+ *
+ * 2. A MONTHLY PACING GOVERNOR on a fixed 30-DAY CYCLE (Isaac's
+ *    ruling, 2026-12-15): the pacing basis is a regular 30-day
+ *    cycle anchored to a fixed epoch — not calendar-month lengths
+ *    and not the provider's reset quirks. The run allowance is
+ *        (monthlyRemaining − holdback) / runsRemainingInCycle
+ *        x safetyFactor,
+ *    clamped to [floor, ceiling] and capped by the daily window's
+ *    remaining-minus-reserve. The holdback (20,000) sets the spend
+ *    target at 180,000 of the 200,000 monthly cap (>=10% headroom);
+ *    the ceiling (375 = 180,000 / (30 days x 16 runs)) means even
+ *    a misread governor cannot project over target at full
+ *    cadence; the floor keeps a run useful while any pacing
+ *    budget remains. The provider's header-reported remaining
+ *    still governs the hard stops (the 500-point reserve and 429
+ *    handling) — the cycle shapes distribution, the headers guard
+ *    the true caps, and because each run recomputes from the
+ *    headers, overspend early in a window shrinks later allowances
+ *    automatically and spend stops entirely once the remaining
+ *    balance reaches the holdback.
+ *
+ * 3. ROTATION. League-date pairs are visited in a deterministic
+ *    rotation that advances one pair per collector period
+ *    (~90 minutes), soonest-starting pairs first within the
+ *    ordering, so a run allowance that covers only a pair or two
+ *    still walks the whole slate across the day instead of
+ *    re-checking the same pair every run.
+ *
+ * The calls themselves are already narrowed by every filter the
+ * provider documents — the three free books only (affiliate_ids),
+ * markets 1/2/3 only, main lines only, closed lines hidden. No
+ * documented parameter trims the response further (there is no
+ * per-game or per-team filter, and no way to exclude the scores
+ * half of the per-event charge), so per-pair cost is whatever the
+ * slate costs; pacing, not narrowing, is the control.
  */
 
 import { put, head } from '@vercel/blob';
@@ -116,8 +152,40 @@ export const PRICE_DISAGREEMENT_THRESHOLD = 10;
 export const FREE_DAILY_POINT_LIMIT = 20000;
 export const FREE_MONTHLY_POINT_LIMIT = 200000;
 
-/** Per-run pacing target — see the budget math in the header. */
-export const VALIDATOR_RUN_POINT_BUDGET = 400;
+/** Monthly spend target: 90% of the free monthly cap. The
+ *  difference is the holdback the pacing governor never plans to
+ *  spend, so a month of validator traffic projects to
+ *  <= ~180,000 points with >=10% headroom under the cap. */
+export const MONTHLY_SPEND_TARGET_POINTS = 180000;
+export const MONTHLY_HOLDBACK_POINTS =
+  FREE_MONTHLY_POINT_LIMIT - MONTHLY_SPEND_TARGET_POINTS;
+
+/** The pacing cycle (Isaac's ruling, 2026-12-15): a regular
+ *  30-day period, anchored to a fixed epoch — deliberately NOT
+ *  the calendar month and NOT the provider's reset schedule.
+ *  The provider's header-reported remaining still governs the
+ *  hard stops; the cycle only distributes spend. */
+export const MONTHLY_CYCLE_DAYS = 30;
+export const CYCLE_EPOCH_MS = Date.UTC(2026, 0, 1);
+
+/** Collector cadence: two interleaved ~90-minute schedules,
+ *  ~16 editions a day — the divisor the governor paces against. */
+export const RUNS_PER_DAY = 16;
+
+/** Applied to the governor's raw allowance: estimation error and
+ *  cycle/provider misalignment shave 5% off every run, and the
+ *  per-run recompute self-corrects whatever remains. */
+export const PACING_SAFETY_FACTOR = 0.95;
+
+/** Per-run allowance ceiling: exactly the even-pace rate for the
+ *  spend target over a full cycle (180,000 / (30 x 16) = 375), so
+ *  no run's allowance can project the month over target. */
+export const RUN_ALLOWANCE_CEILING_POINTS = 375;
+
+/** Per-run allowance floor, applied only while pacing budget
+ *  remains: enough for a modest slate pair, so a run late in the
+ *  cycle still does useful work instead of dribbling to zero. */
+export const RUN_ALLOWANCE_FLOOR_POINTS = 120;
 
 /** Never START a call when the header-reported remaining points in
  *  either window are at or below this reserve. */
@@ -538,6 +606,92 @@ export function usageFromHeaders(headers) {
   };
 }
 
+/** Day index (0..29) of `now` inside the fixed 30-day pacing
+ *  cycle. Pure and deterministic — the same `now` always yields
+ *  the same cycle position, in any timezone (the math is UTC). */
+export function cycleDayFor(now) {
+  const days = Math.floor((now.getTime() - CYCLE_EPOCH_MS) / 86400000);
+  return ((days % MONTHLY_CYCLE_DAYS) + MONTHLY_CYCLE_DAYS) % MONTHLY_CYCLE_DAYS;
+}
+
+/**
+ * The monthly pacing governor. Given the usage snapshot from the
+ * run's first response headers, derive this run's point allowance:
+ *
+ *   pacingRemaining = max(0, monthlyRemaining - holdback)
+ *   allowance = pacingRemaining / runsRemainingInCycle
+ *               x PACING_SAFETY_FACTOR,
+ *   floored at RUN_ALLOWANCE_FLOOR_POINTS (never above
+ *   pacingRemaining itself), capped at
+ *   RUN_ALLOWANCE_CEILING_POINTS, and capped again by the daily
+ *   window's remaining-minus-reserve.
+ *
+ * When the headers do not report the monthly window, the window
+ * is assumed fresh (full limit remaining) — the ceiling still
+ * bounds the run, and the first header-bearing response restores
+ * real accounting. Pure; exported for tests.
+ */
+export function computeRunAllowance(usage, now) {
+  const monthlyRemaining =
+    usage?.monthlyRemaining != null
+      ? usage.monthlyRemaining
+      : usage?.monthlyUsed != null
+        ? Math.max(0, FREE_MONTHLY_POINT_LIMIT - usage.monthlyUsed)
+        : FREE_MONTHLY_POINT_LIMIT;
+  const pacingRemaining = Math.max(
+    0,
+    monthlyRemaining - MONTHLY_HOLDBACK_POINTS
+  );
+  const cycleDay = cycleDayFor(now);
+  const runsRemainingInCycle = (MONTHLY_CYCLE_DAYS - cycleDay) * RUNS_PER_DAY;
+  let allowance = 0;
+  if (pacingRemaining > 0) {
+    allowance = Math.floor(
+      (pacingRemaining / runsRemainingInCycle) * PACING_SAFETY_FACTOR
+    );
+    allowance = Math.max(
+      allowance,
+      Math.min(RUN_ALLOWANCE_FLOOR_POINTS, pacingRemaining)
+    );
+    allowance = Math.min(allowance, RUN_ALLOWANCE_CEILING_POINTS);
+  }
+  if (usage?.dailyRemaining != null) {
+    allowance = Math.min(
+      allowance,
+      Math.max(0, usage.dailyRemaining - VALIDATOR_QUOTA_RESERVE_POINTS)
+    );
+  }
+  return {
+    allowance,
+    pacingRemaining,
+    monthlyRemaining,
+    cycleDay,
+    runsRemainingInCycle,
+  };
+}
+
+/**
+ * Cost a response from its own payload by the provider's formula
+ * (2 points per returned event + 1 per returned price). Used ONLY
+ * when the response carried no X-Datapoints header — the header
+ * is authoritative whenever present. This is a post-call costing
+ * of an actual response, never a pre-call estimate.
+ */
+export function estimatePointsFromPayload(payload) {
+  const events = Array.isArray(payload?.events) ? payload.events : [];
+  let prices = 0;
+  for (const event of events) {
+    for (const market of event?.markets ?? []) {
+      for (const participant of market?.participants ?? []) {
+        for (const line of participant?.lines ?? []) {
+          prices += Object.keys(line?.prices ?? {}).length;
+        }
+      }
+    }
+  }
+  return 2 * events.length + prices;
+}
+
 function emptyCounts() {
   return {
     boardGamesInScope: 0,
@@ -578,8 +732,15 @@ function baseArtifact(feed, now) {
     budget: {
       freeDailyPointLimit: FREE_DAILY_POINT_LIMIT,
       freeMonthlyPointLimit: FREE_MONTHLY_POINT_LIMIT,
-      runPointBudget: VALIDATOR_RUN_POINT_BUDGET,
+      monthlySpendTarget: MONTHLY_SPEND_TARGET_POINTS,
+      monthlyHoldbackPoints: MONTHLY_HOLDBACK_POINTS,
+      cycleDays: MONTHLY_CYCLE_DAYS,
+      runsPerDay: RUNS_PER_DAY,
+      safetyFactor: PACING_SAFETY_FACTOR,
+      allowanceCeilingPoints: RUN_ALLOWANCE_CEILING_POINTS,
+      allowanceFloorPoints: RUN_ALLOWANCE_FLOOR_POINTS,
       quotaReservePoints: VALIDATOR_QUOTA_RESERVE_POINTS,
+      pacing: null,
     },
     usage: {
       pointsThisRun: 0,
@@ -666,9 +827,18 @@ export async function runRundownValidation(
     (n, p) => n + p.games.length,
     0
   );
+  // The pacing governor derives this run's allowance from the
+  // ACTUAL monthly/daily remaining the affiliates response just
+  // reported (see computeRunAllowance). Recorded in the artifact
+  // so the operator can see the pacing decision, not just its
+  // effects.
+  const pacing = computeRunAllowance(artifact.usage, now);
+  artifact.budget.pacing = pacing;
   // Deterministic rotation: the starting pair advances by one each
-  // collector period (~90 minutes), so a budget that cannot cover
-  // every pair in one run still visits them all across the day.
+  // collector period (~90 minutes), so an allowance that cannot
+  // cover every pair in one run still visits them all across the
+  // day — every pair is the starting pair once per pairs.length
+  // periods, and each run walks forward from there.
   const periodMs = 90 * 60 * 1000;
   const runIndex = Math.floor(now.getTime() / periodMs);
   const startAt = pairs.length > 0 ? runIndex % pairs.length : 0;
@@ -684,18 +854,9 @@ export async function runRundownValidation(
       });
       continue;
     }
-    if (
-      artifact.pairsChecked.length > 0 &&
-      artifact.usage.pointsThisRun >= VALIDATOR_RUN_POINT_BUDGET
-    ) {
-      stopped = 'run-budget';
-      artifact.pairsSkipped.push({
-        league: pair.league,
-        date: pair.date,
-        reason: stopped,
-      });
-      continue;
-    }
+    // Hard stops first: the provider's own header-reported
+    // remaining in either window, at or below the reserve, ends
+    // polling regardless of what the governor allowed.
     if (
       (artifact.usage.dailyRemaining != null &&
         artifact.usage.dailyRemaining <= VALIDATOR_QUOTA_RESERVE_POINTS) ||
@@ -710,12 +871,27 @@ export async function runRundownValidation(
       });
       continue;
     }
+    // The pacing gate, applied before EVERY events call including
+    // the first: the run's ACTUAL spend so far (accumulated from
+    // response headers as they arrived) against the governor's
+    // allowance. No pre-call estimates are consulted — a call's
+    // cost enters the ledger only once it has actually happened.
+    if (artifact.usage.pointsThisRun >= pacing.allowance) {
+      stopped = 'run-budget';
+      artifact.pairsSkipped.push({
+        league: pair.league,
+        date: pair.date,
+        reason: stopped,
+      });
+      continue;
+    }
     const query =
       `market_ids=${RUNDOWN_MARKET_IDS.join(',')}` +
       `&affiliate_ids=${bookIds.join(',')}` +
       '&main_line=true&hide_closed=true';
     let payload;
     let points = 0;
+    let pointsEstimated = false;
     try {
       const { res, usage } = await callApi(
         `/sports/${pair.sportId}/events/${pair.date}?${query}`
@@ -747,6 +923,17 @@ export async function runRundownValidation(
         continue;
       }
       payload = await res.json();
+      if (usage.pointsThisResponse == null) {
+        // No X-Datapoints header on the response: cost the call
+        // from its own payload by the provider's formula and add
+        // it to the run ledger, so the pacing gate before the
+        // NEXT call still runs on the run's real total. Flagged
+        // as estimated on the pair record — the header remains
+        // authoritative whenever it is present.
+        points = estimatePointsFromPayload(payload);
+        pointsEstimated = true;
+        artifact.usage.pointsThisRun += points;
+      }
     } catch (err) {
       artifact.errors.push(
         `events ${pair.league} ${pair.date} failed: ${String(err?.message || err)}`
@@ -769,6 +956,7 @@ export async function runRundownValidation(
       date: pair.date,
       eventsReturned: rundownEvents.length,
       points,
+      ...(pointsEstimated ? { pointsEstimated: true } : {}),
     });
     const matchedEvents = new Set();
     for (const entry of pair.games) {

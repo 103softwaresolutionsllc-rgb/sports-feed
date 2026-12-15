@@ -22,10 +22,15 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
+  MONTHLY_SPEND_TARGET_POINTS,
   PRICE_DISAGREEMENT_THRESHOLD,
+  RUN_ALLOWANCE_CEILING_POINTS,
   VALIDATION_INDEX_PATH,
   boardPairsFor,
   compareMatchedGame,
+  computeRunAllowance,
+  cycleDayFor,
+  estimatePointsFromPayload,
   extractRundownEvent,
   matchBoardEntry,
   normalizeTeamKey,
@@ -485,4 +490,223 @@ test('validator: persist writes the artifact and index, and survives a Blob fail
   });
   assert.equal(failed.published, false);
   assert.match(failed.error, /blob store down/);
+});
+
+test('validator: the pacing cycle is a fixed 30 days from a fixed epoch', () => {
+  assert.equal(cycleDayFor(new Date('2026-01-01T00:00:00Z')), 0);
+  assert.equal(cycleDayFor(new Date('2026-01-30T00:00:00Z')), 29);
+  // Day 30 wraps to a new cycle — the basis never stretches to a
+  // calendar month's length.
+  assert.equal(cycleDayFor(new Date('2026-01-31T00:00:00Z')), 0);
+  assert.equal(cycleDayFor(new Date('2026-12-15T12:00:00Z')), 18);
+});
+
+test('validator: governor allowance math across the cycle', () => {
+  // Fresh window at cycle start: (200,000 - 20,000) / 480 x 0.95.
+  const fresh = computeRunAllowance(
+    { monthlyRemaining: 200000, dailyRemaining: null },
+    new Date('2026-01-01T00:00:00Z')
+  );
+  assert.equal(fresh.pacingRemaining, MONTHLY_SPEND_TARGET_POINTS);
+  assert.equal(fresh.runsRemainingInCycle, 480);
+  assert.equal(fresh.allowance, 356);
+  // Mid-cycle with a rich balance: the raw governor value (~864)
+  // is capped at the even-pace ceiling.
+  const mid = computeRunAllowance(
+    { monthlyRemaining: 194600, dailyRemaining: null },
+    new Date('2026-12-15T12:00:00Z')
+  );
+  assert.equal(mid.cycleDay, 18);
+  assert.equal(mid.runsRemainingInCycle, 192);
+  assert.equal(mid.allowance, RUN_ALLOWANCE_CEILING_POINTS);
+  // Late cycle, little left: (25,000 - 20,000) / 16 x 0.95 = 296.
+  const late = computeRunAllowance(
+    { monthlyRemaining: 25000, dailyRemaining: null },
+    new Date('2026-01-30T00:00:00Z')
+  );
+  assert.equal(late.runsRemainingInCycle, 16);
+  assert.equal(late.allowance, 296);
+  // At the holdback the pacing budget is gone: allowance 0.
+  assert.equal(
+    computeRunAllowance(
+      { monthlyRemaining: 20000, dailyRemaining: null },
+      new Date('2026-01-01T00:00:00Z')
+    ).allowance,
+    0
+  );
+  // A small pacing remainder still funds one modest run: the
+  // floor applies, but never exceeds the remainder itself.
+  assert.equal(
+    computeRunAllowance(
+      { monthlyRemaining: 20100, dailyRemaining: null },
+      new Date('2026-01-01T00:00:00Z')
+    ).allowance,
+    100
+  );
+  // The daily window caps the allowance at remaining-minus-reserve.
+  assert.equal(
+    computeRunAllowance(
+      { monthlyRemaining: 194600, dailyRemaining: 700 },
+      new Date('2026-12-15T12:00:00Z')
+    ).allowance,
+    200
+  );
+  // No monthly headers at all: a fresh window is assumed, and the
+  // ceiling still bounds the run. monthlyUsed alone also works.
+  assert.equal(
+    computeRunAllowance({}, new Date('2026-01-01T00:00:00Z')).allowance,
+    356
+  );
+  assert.equal(
+    computeRunAllowance(
+      { monthlyRemaining: null, monthlyUsed: 5400 },
+      new Date('2026-12-15T12:00:00Z')
+    ).allowance,
+    RUN_ALLOWANCE_CEILING_POINTS
+  );
+});
+
+test('validator: payload costing follows the provider formula (header fallback)', () => {
+  // The real captured fixture: 3 events, 102 returned price
+  // entries -> 2 x 3 + 102 = 108.
+  assert.equal(estimatePointsFromPayload(EVENTS), 108);
+  assert.equal(estimatePointsFromPayload({ events: [] }), 0);
+  assert.equal(estimatePointsFromPayload(null), 0);
+});
+
+test('validator: actual header spend, not estimates, stops the run', async () => {
+  const mkGame = (league, sport, startIso, id) =>
+    boardEntry({
+      id,
+      gameId: id,
+      sport,
+      league,
+      startTs: Date.parse(startIso),
+      startAt: new Date(startIso).toISOString(),
+    });
+  const feed = {
+    generatedAt: '2026-12-15T12:00:00.000Z',
+    board: [
+      mkGame('NFL', 'Football', '2026-12-16T01:00:00Z', 'p1'),
+      mkGame('NBA', 'Basketball', '2026-12-16T02:00:00Z', 'p2'),
+      mkGame('NHL', 'Hockey', '2026-12-16T03:00:00Z', 'p3'),
+    ],
+  };
+  // Every events call reports 300 ACTUAL points in its header.
+  // The governor's allowance at NOW with the rich headers is the
+  // 375 ceiling, so exactly two calls fit: 300 < 375 starts the
+  // second, 600 >= 375 stops the third — decided purely by the
+  // accumulated header actuals.
+  const artifact = await runRundownValidation(feed, {
+    env: KEY_ENV,
+    now: NOW,
+    fetchImpl: async (url) => {
+      if (String(url).endsWith('/affiliates')) return jsonResponse(AFFILIATES);
+      return jsonResponse({ events: [] }, { points: 300 });
+    },
+  });
+  assert.equal(artifact.budget.pacing.allowance, 375);
+  assert.equal(artifact.budget.pacing.cycleDay, 18);
+  assert.equal(artifact.budget.pacing.runsRemainingInCycle, 192);
+  assert.equal(artifact.pairsChecked.length, 2);
+  assert.equal(artifact.pairsSkipped.length, 1);
+  assert.equal(artifact.pairsSkipped[0].reason, 'run-budget');
+  assert.equal(artifact.usage.pointsThisRun, 600);
+  assert.equal(artifact.status, 'ok');
+});
+
+test('validator: a missing points header falls back to payload costing', async () => {
+  const noHeaders = headersOf({});
+  const artifact = await runRundownValidation(testFeed(), {
+    env: KEY_ENV,
+    now: NOW,
+    fetchImpl: async (url) => {
+      if (String(url).endsWith('/affiliates')) {
+        return jsonResponse(AFFILIATES, { headers: noHeaders });
+      }
+      return jsonResponse(EVENTS, { headers: noHeaders });
+    },
+  });
+  assert.equal(artifact.status, 'ok');
+  assert.equal(artifact.counts.compared, 1);
+  // The events call is costed from its payload: 2 x 3 + 102 = 108.
+  assert.equal(artifact.usage.pointsThisRun, 108);
+  assert.equal(artifact.pairsChecked[0].points, 108);
+  assert.equal(artifact.pairsChecked[0].pointsEstimated, true);
+});
+
+test('validator: an exhausted pacing budget skips every pair without calling events', async () => {
+  const calls = [];
+  const spentHeaders = headersOf({
+    'x-datapoints': 0,
+    'x-datapoints-remaining': 18800,
+    'x-datapoints-monthly-remaining': 20000,
+  });
+  const artifact = await runRundownValidation(testFeed(), {
+    env: KEY_ENV,
+    now: NOW,
+    fetchImpl: async (url) => {
+      calls.push(String(url));
+      return jsonResponse(AFFILIATES, { headers: spentHeaders });
+    },
+  });
+  // Monthly remaining sits exactly at the 20,000 holdback: the
+  // pacing budget is spent, so no events call is even attempted —
+  // and that is pacing, not an error and not the quota reserve
+  // (20,000 is far above the 500-point reserve).
+  assert.equal(calls.length, 1);
+  assert.equal(artifact.budget.pacing.allowance, 0);
+  assert.equal(artifact.budget.pacing.pacingRemaining, 0);
+  assert.equal(artifact.pairsChecked.length, 0);
+  assert.equal(artifact.pairsSkipped[0].reason, 'run-budget');
+  assert.equal(artifact.status, 'ok');
+  assert.equal(artifact.usage.pointsThisRun, 0);
+});
+
+test('validator: rotation covers every pair across a simulated day of runs', async () => {
+  const leagues = [
+    ['NBA', 'Basketball'],
+    ['NFL', 'Football'],
+    ['NCAAF', 'Football'],
+    ['NCAAM', "Men's College Basketball"],
+    ['NHL', 'Hockey'],
+    ['MLS', 'Soccer'],
+  ];
+  const feed = {
+    generatedAt: '2026-12-15T00:00:00.000Z',
+    board: leagues.map(([league, sport], i) =>
+      boardEntry({
+        id: `rot-${league}`,
+        gameId: `rot-${league}`,
+        sport,
+        league,
+        startTs: Date.parse('2026-12-16T01:00:00Z') + i * 3600000,
+        startAt: new Date(
+          Date.parse('2026-12-16T01:00:00Z') + i * 3600000
+        ).toISOString(),
+      })
+    ),
+  };
+  // Each events call costs 200 actual points; the allowance is
+  // the 375 ceiling, so each run checks exactly two pairs. Six
+  // pairs, sixteen periods in a day: the advancing rotation must
+  // walk the whole slate — every pair checked at least once.
+  const covered = new Set();
+  const base = Date.parse('2026-12-15T00:00:00.000Z');
+  for (let k = 0; k < 16; k += 1) {
+    const artifact = await runRundownValidation(feed, {
+      env: KEY_ENV,
+      now: new Date(base + k * 90 * 60 * 1000),
+      fetchImpl: async (url) => {
+        if (String(url).endsWith('/affiliates')) return jsonResponse(AFFILIATES);
+        return jsonResponse({ events: [] }, { points: 200 });
+      },
+    });
+    assert.equal(artifact.pairsChecked.length, 2);
+    assert.ok(artifact.usage.pointsThisRun <= 400);
+    for (const p of artifact.pairsChecked) {
+      covered.add(`${p.league}|${p.date}`);
+    }
+  }
+  assert.equal(covered.size, leagues.length);
 });

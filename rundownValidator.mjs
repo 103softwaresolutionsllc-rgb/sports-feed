@@ -82,13 +82,18 @@
  *    the ceiling (375 = 180,000 / (30 days x 16 runs)) means even
  *    a misread governor cannot project over target at full
  *    cadence; the floor keeps a run useful while any pacing
- *    budget remains. The provider's header-reported remaining
- *    still governs the hard stops (the 500-point reserve and 429
+ *    budget remains. The allowance is recomputed after EVERY
+ *    response from the freshest headers — live, the /affiliates
+ *    response carries no monthly window, so the events responses
+ *    are the governor's real data source and the first call of a
+ *    run is the only one ever gated on an assumed window (still
+ *    ceiling-bounded). The provider's header-reported remaining
+ *    also governs the hard stops (the 500-point reserve and 429
  *    handling) — the cycle shapes distribution, the headers guard
- *    the true caps, and because each run recomputes from the
- *    headers, overspend early in a window shrinks later allowances
- *    automatically and spend stops entirely once the remaining
- *    balance reaches the holdback.
+ *    the true caps, and because the governor always works from
+ *    actual remaining, overspend early in a window shrinks later
+ *    allowances automatically and spend stops entirely once the
+ *    remaining balance reaches the holdback.
  *
  * 3. ROTATION. League-date pairs are visited in a deterministic
  *    rotation that advances one pair per collector period
@@ -616,7 +621,8 @@ export function cycleDayFor(now) {
 
 /**
  * The monthly pacing governor. Given the usage snapshot from the
- * run's first response headers, derive this run's point allowance:
+ * latest response headers, derive the run's current point
+ * allowance:
  *
  *   pacingRemaining = max(0, monthlyRemaining - holdback)
  *   allowance = pacingRemaining / runsRemainingInCycle
@@ -827,12 +833,15 @@ export async function runRundownValidation(
     (n, p) => n + p.games.length,
     0
   );
-  // The pacing governor derives this run's allowance from the
-  // ACTUAL monthly/daily remaining the affiliates response just
-  // reported (see computeRunAllowance). Recorded in the artifact
-  // so the operator can see the pacing decision, not just its
-  // effects.
-  const pacing = computeRunAllowance(artifact.usage, now);
+  // The pacing governor derives the run's allowance from the
+  // ACTUAL monthly/daily remaining reported in the response
+  // headers (see computeRunAllowance), and re-derives it after
+  // every events call from the freshest headers — live, the
+  // /affiliates response carries no monthly window, so the events
+  // responses are the governor's real data source. The artifact
+  // records the latest pacing snapshot, so the operator sees the
+  // decision the run actually ended on.
+  let pacing = computeRunAllowance(artifact.usage, now);
   artifact.budget.pacing = pacing;
   // Deterministic rotation: the starting pair advances by one each
   // collector period (~90 minutes), so an allowance that cannot
@@ -897,6 +906,12 @@ export async function runRundownValidation(
         `/sports/${pair.sportId}/events/${pair.date}?${query}`
       );
       points = usage.pointsThisResponse ?? 0;
+      // Refresh the governor from this response's headers before
+      // any further gate decision: the allowance the NEXT pair is
+      // judged against reflects the monthly window as it now
+      // actually stands, not as the run assumed at its start.
+      pacing = computeRunAllowance(artifact.usage, now);
+      artifact.budget.pacing = pacing;
       if (res.status === 429) {
         stopped = 'quota-exhausted';
         artifact.errors.push(

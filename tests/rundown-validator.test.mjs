@@ -710,3 +710,57 @@ test('validator: rotation covers every pair across a simulated day of runs', asy
   }
   assert.equal(covered.size, leagues.length);
 });
+
+test('validator: the governor refreshes from events headers mid-run', async () => {
+  const mkGame = (league, sport, startIso, id) =>
+    boardEntry({
+      id,
+      gameId: id,
+      sport,
+      league,
+      startTs: Date.parse(startIso),
+      startAt: new Date(startIso).toISOString(),
+    });
+  const feed = {
+    generatedAt: '2026-12-15T12:00:00.000Z',
+    board: [
+      mkGame('NFL', 'Football', '2026-12-16T01:00:00Z', 'g1'),
+      mkGame('NBA', 'Basketball', '2026-12-16T02:00:00Z', 'g2'),
+      mkGame('NHL', 'Hockey', '2026-12-16T03:00:00Z', 'g3'),
+    ],
+  };
+  // Live shape: the affiliates response carries NO usage headers,
+  // so the run opens on the assumed-fresh allowance (the 375
+  // ceiling). Each events response then reports the real monthly
+  // window — only 20,100 remaining, 100 points of pacing budget
+  // above the holdback — and each call costs 60 actual points.
+  // After the first call the refreshed allowance is 100: the
+  // second call still starts (60 < 100), the third does not
+  // (120 >= 100). Without the refresh, the assumed 375 would have
+  // let all three pairs through.
+  const eventsHeaders = headersOf({
+    'x-datapoints': 60,
+    'x-datapoints-remaining': 18800,
+    'x-datapoints-monthly-remaining': 20100,
+  });
+  const artifact = await runRundownValidation(feed, {
+    env: KEY_ENV,
+    now: NOW,
+    fetchImpl: async (url) => {
+      if (String(url).endsWith('/affiliates')) {
+        return jsonResponse(AFFILIATES, { headers: headersOf({}) });
+      }
+      return jsonResponse({ events: [] }, { headers: eventsHeaders });
+    },
+  });
+  assert.equal(artifact.pairsChecked.length, 2);
+  assert.equal(artifact.pairsSkipped.length, 1);
+  assert.equal(artifact.pairsSkipped[0].reason, 'run-budget');
+  assert.equal(artifact.usage.pointsThisRun, 120);
+  // The artifact's pacing snapshot is the refreshed one — the
+  // real window, not the assumed-fresh opening values.
+  assert.equal(artifact.budget.pacing.monthlyRemaining, 20100);
+  assert.equal(artifact.budget.pacing.pacingRemaining, 100);
+  assert.equal(artifact.budget.pacing.allowance, 100);
+  assert.equal(artifact.status, 'ok');
+});

@@ -118,6 +118,17 @@ const HOUR_MS = 60 * 60 * 1000;
  *               h2h/spreads/totals set (h2h-only is preserved as
  *               the completeness rule — a league sweeps all three
  *               or carries over); UFC is h2h only, as before.
+ *   partialMarkets — college leagues only (2026-12-15): when NO
+ *               book carries a complete set for a game, a book
+ *               with a complete moneyline plus at least one of
+ *               spread/total complete may still publish, with
+ *               the missing market null (see partialMarkets).
+ *               Most college games never carry all three markets
+ *               at one book, so the completeness rule alone
+ *               filtered the college board to near-nothing even
+ *               when a sweep landed. Never set for the pro
+ *               leagues: their books post complete sets, and the
+ *               strict rule stays.
  *   intervalMs — the league's sweep gate inside its season,
  *               weighted by the league's game rhythm AND by how
  *               far ahead its books post complete line sets (the
@@ -148,8 +159,8 @@ const HOUR_MS = 60 * 60 * 1000;
  */
 export const ODDS_API_LEAGUES = {
   NBA: { sportKey: 'basketball_nba', sport: 'Basketball', markets: ALL_MARKETS, intervalMs: 24 * HOUR_MS, season: ['10-15', '06-25'] },
-  NCAAM: { sportKey: 'basketball_ncaab', sport: 'Basketball', markets: ALL_MARKETS, intervalMs: 30 * HOUR_MS, season: ['11-01', '04-10'] },
-  NCAAW: { sportKey: 'basketball_wncaab', sport: 'Basketball', markets: ALL_MARKETS, intervalMs: 36 * HOUR_MS, season: ['11-01', '04-10'] },
+  NCAAM: { sportKey: 'basketball_ncaab', sport: 'Basketball', markets: ALL_MARKETS, partialMarkets: true, intervalMs: 30 * HOUR_MS, season: ['11-01', '04-10'] },
+  NCAAW: { sportKey: 'basketball_wncaab', sport: 'Basketball', markets: ALL_MARKETS, partialMarkets: true, intervalMs: 36 * HOUR_MS, season: ['11-01', '04-10'] },
   WNBA: { sportKey: 'basketball_wnba', sport: 'Basketball', markets: ALL_MARKETS, intervalMs: 36 * HOUR_MS, season: ['05-01', '10-15'] },
   NFL: { sportKey: 'americanfootball_nfl', sport: 'Football', markets: ALL_MARKETS, intervalMs: 48 * HOUR_MS, season: ['09-01', '02-15'] },
   NCAAF: { sportKey: 'americanfootball_ncaaf', sport: 'Football', markets: ALL_MARKETS, intervalMs: 48 * HOUR_MS, season: ['08-20', '01-20'] },
@@ -315,8 +326,11 @@ function totalOf(bookmaker) {
  * One bookmaker's markets from a raw Odds API game, in the board
  * line-set market shapes — or null unless every market in `markets`
  * is complete. The board's Odds API sets are always complete FOR THE
- * MARKETS THE SPORT CARRIES: a partial book never publishes here (the
- * fallback merge, not a partial set, is how a thin game gets covered).
+ * MARKETS THE SPORT CARRIES: a partial book never publishes through
+ * THIS rule (the fallback merge, not a partial set, is how a thin
+ * game gets covered) — the single exception is the college leagues'
+ * partialMarkets relaxation (partialMarkets below), which is scoped
+ * to them and still prefers a complete book over a partial one.
  *
  * The default is the team-sport set (h2h + spreads + totals): all
  * three must be complete, and the set publishes all three. MMA passes
@@ -354,13 +368,40 @@ export function completeMarkets(bookmaker, homeTeam, awayTeam, markets = ALL_MAR
 }
 
 /**
+ * The college-league relaxation (2026-12-15): one bookmaker's
+ * PARTIAL set — a complete moneyline plus at least one of spread /
+ * total complete, the missing market null — or null when even that
+ * bar is not met. The published shape is the same { moneyline,
+ * spread, total } triple completeMarkets returns (the shape always
+ * carries all three keys; a null market renders as no-line in the
+ * app, and BYOL lets the user supply it). Only markets the book
+ * actually offers appear — nothing is borrowed from another book
+ * or filled in. A moneyline-only book does NOT qualify: a set with
+ * no line at all is a fixture, not a priced game, and fixtures are
+ * the ESPN layer's job, not this one's.
+ */
+export function partialMarkets(bookmaker, homeTeam, awayTeam) {
+  if (!bookmaker || typeof bookmaker !== 'object') return null;
+  const moneyline = moneylineOf(bookmaker, homeTeam, awayTeam);
+  if (moneyline == null) return null;
+  const spread = spreadOf(bookmaker, homeTeam, awayTeam);
+  const total = totalOf(bookmaker);
+  if (spread == null && total == null) return null;
+  return { moneyline, spread, total };
+}
+
+/**
  * Choose the ONE bookmaker whose line set publishes for a game:
  * BOOKMAKER_PREFERENCE order first, then payload order — in both cases
  * only a bookmaker complete for the sport's markets (`markets`,
- * defaulting to the full team-sport set) qualifies. Returns
- * { bookmaker, markets } or null when no book qualifies.
+ * defaulting to the full team-sport set) qualifies. With
+ * `partialOk` (the college leagues only), a second pass over the
+ * same ordered books accepts a partialMarkets set when NO book is
+ * complete — a complete set from any book still beats a partial
+ * set from a preferred one. Returns { bookmaker, markets } or
+ * null when no book qualifies.
  */
-export function chooseBookmaker(game, markets = ALL_MARKETS) {
+export function chooseBookmaker(game, markets = ALL_MARKETS, { partialOk = false } = {}) {
   const books = Array.isArray(game?.bookmakers) ? game.bookmakers : [];
   const usable = books.filter(
     (b) => b && typeof b === 'object' && typeof b.title === 'string' && b.title.trim()
@@ -373,13 +414,20 @@ export function chooseBookmaker(game, markets = ALL_MARKETS) {
     const chosen = completeMarkets(bookmaker, game.home_team, game.away_team, markets);
     if (chosen) return { bookmaker, markets: chosen };
   }
+  if (partialOk) {
+    for (const bookmaker of ordered) {
+      const chosen = partialMarkets(bookmaker, game.home_team, game.away_team);
+      if (chosen) return { bookmaker, markets: chosen };
+    }
+  }
   return null;
 }
 
 /**
  * One raw Odds API game → { entry, slateItem } in the published board /
  * slate shapes, or null when the game cannot be identified honestly or
- * no bookmaker carries a complete line set. `fetchedAt` is the SWEEP's
+ * no bookmaker carries a complete line set (for a partialMarkets
+ * league: no bookmaker carrying even the partial bar). `fetchedAt` is the SWEEP's
  * fetch time — the board's as-of time for every price in the set.
  *
  * Ids keep the collector's apisp-board- / apisp-slate- scheme with The
@@ -411,12 +459,13 @@ export function oddsApiGameToBoardForLeague(game, leagueCode, fetchedAt) {
     sport: cfg.sport,
     league: leagueCode,
     markets: cfg.markets,
+    partialOk: cfg.partialMarkets === true,
     idKey,
     fetchedAt,
   });
 }
 
-function buildBoardEntry(game, { sport, league, markets, idKey, fetchedAt }) {
+function buildBoardEntry(game, { sport, league, markets, partialOk = false, idKey, fetchedAt }) {
   if (!league || !markets || !game || typeof game !== 'object') return null;
   if (typeof game.id !== 'string' || !game.id) return null;
   const home = typeof game.home_team === 'string' ? game.home_team.trim() : '';
@@ -428,7 +477,7 @@ function buildBoardEntry(game, { sport, league, markets, idKey, fetchedAt }) {
   if (!Number.isFinite(fetchedMs)) return null;
   const fetchedIso = new Date(fetchedMs).toISOString();
 
-  const chosen = chooseBookmaker(game, markets);
+  const chosen = chooseBookmaker(game, markets, { partialOk });
   if (!chosen) return null;
   const lineSet = {
     bookmaker: chosen.bookmaker.title.trim(),

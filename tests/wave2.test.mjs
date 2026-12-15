@@ -322,6 +322,80 @@ test('oddsApiGameToBoardForLeague: a college game publishes under its league, sh
   assert.equal(mapped.entry.lineSets[0].spread.line, -3.5);
 });
 
+// A game whose single book carries only the named markets (the
+// college reality: most books post a moneyline and one line market,
+// rarely all three).
+function oddsGamePartial({ id, home, away, marketKeys, bookKey = 'draftkings', bookTitle = 'DraftKings' }) {
+  const all = {
+    h2h: (h, a) => ({ key: 'h2h', outcomes: [{ name: h, price: -140 }, { name: a, price: 120 }] }),
+    spreads: (h, a) => ({ key: 'spreads', outcomes: [{ name: h, point: -3.5, price: -110 }, { name: a, point: 3.5, price: -110 }] }),
+    totals: () => ({ key: 'totals', outcomes: [{ name: 'Over', point: 145.5, price: -110 }, { name: 'Under', point: 145.5, price: -110 }] }),
+  };
+  return {
+    id, sport_key: 'basketball_ncaab', commence_time: '2026-12-07T00:00:00Z',
+    home_team: home, away_team: away,
+    bookmakers: [{
+      key: bookKey, title: bookTitle, last_update: '2026-12-06T11:58:00Z',
+      markets: marketKeys.map((k) => all[k](home, away)),
+    }],
+  };
+}
+
+test('partialMarkets (fix b): a college game with moneyline + spread but no total publishes, total null', () => {
+  const mapped = oddsApiGameToBoardForLeague(
+    oddsGamePartial({ id: 'p1', home: 'Houston Cougars', away: 'Kansas Jayhawks', marketKeys: ['h2h', 'spreads'] }),
+    'NCAAM', '2026-12-06T12:00:00Z'
+  );
+  assert.ok(mapped);
+  const set = mapped.entry.lineSets[0];
+  assert.equal(set.bookmaker, 'DraftKings');
+  assert.ok(set.moneyline && set.spread);
+  assert.equal(set.spread.line, -3.5);
+  assert.equal(set.total, null);
+});
+
+test('partialMarkets (fix b): moneyline + total publishes with spread null; moneyline alone still drops', () => {
+  const withTotal = oddsApiGameToBoardForLeague(
+    oddsGamePartial({ id: 'p2', home: 'Duke Blue Devils', away: 'UNC Tar Heels', marketKeys: ['h2h', 'totals'] }),
+    'NCAAM', '2026-12-06T12:00:00Z'
+  );
+  assert.ok(withTotal);
+  assert.equal(withTotal.entry.lineSets[0].spread, null);
+  assert.equal(withTotal.entry.lineSets[0].total.line, 145.5);
+  const mlOnly = oddsApiGameToBoardForLeague(
+    oddsGamePartial({ id: 'p3', home: 'Duke Blue Devils', away: 'UNC Tar Heels', marketKeys: ['h2h'] }),
+    'NCAAM', '2026-12-06T12:00:00Z'
+  );
+  assert.equal(mlOnly, null);
+});
+
+test('partialMarkets (fix b): a complete book still beats a partial preferred book', () => {
+  const game = oddsGamePartial({
+    id: 'p4', home: 'Houston Cougars', away: 'Kansas Jayhawks', marketKeys: ['h2h', 'spreads'],
+  });
+  // Add a complete non-preference book AFTER the partial DraftKings.
+  game.bookmakers.push({
+    key: 'bovada', title: 'Bovada', last_update: '2026-12-06T11:58:00Z',
+    markets: [
+      { key: 'h2h', outcomes: [{ name: 'Houston Cougars', price: -135 }, { name: 'Kansas Jayhawks', price: 115 }] },
+      { key: 'spreads', outcomes: [{ name: 'Houston Cougars', point: -3, price: -110 }, { name: 'Kansas Jayhawks', point: 3, price: -110 }] },
+      { key: 'totals', outcomes: [{ name: 'Over', point: 144.5, price: -110 }, { name: 'Under', point: 144.5, price: -110 }] },
+    ],
+  });
+  const mapped = oddsApiGameToBoardForLeague(game, 'NCAAM', '2026-12-06T12:00:00Z');
+  assert.ok(mapped);
+  assert.equal(mapped.entry.lineSets[0].bookmaker, 'Bovada');
+  assert.equal(mapped.entry.lineSets[0].total.line, 144.5);
+});
+
+test('partialMarkets (fix b): the pro leagues keep the strict rule — an NBA partial-only game drops', () => {
+  const mapped = oddsApiGameToBoardForLeague(
+    oddsGamePartial({ id: 'p5', home: 'Los Angeles Lakers', away: 'Boston Celtics', marketKeys: ['h2h', 'spreads'] }),
+    'NBA', '2026-12-06T12:00:00Z'
+  );
+  assert.equal(mapped, null);
+});
+
 test('oddsApiGameToBoardForLeague: legacy league ids keep the sport-keyed scheme', () => {
   const game = oddsGame({ id: 'g2', home: 'Los Angeles Lakers', away: 'Boston Celtics' });
   const viaLeague = oddsApiGameToBoardForLeague(game, 'NBA', '2026-12-06T12:00:00Z');

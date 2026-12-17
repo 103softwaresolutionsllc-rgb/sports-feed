@@ -933,6 +933,11 @@
         {
           "from": "2026-11-21",
           "team": "Brooklyn Nets",
+          "to": "2026-12-17"
+        },
+        {
+          "from": "2026-12-17",
+          "team": "New Orleans Pelicans",
           "to": null
         }
       ]
@@ -4053,6 +4058,11 @@
         {
           "from": "2026-11-21",
           "team": "Houston Rockets",
+          "to": "2026-12-17"
+        },
+        {
+          "from": "2026-12-17",
+          "team": "Orlando Magic",
           "to": null
         }
       ]
@@ -6717,6 +6727,11 @@
         {
           "from": "2026-11-21",
           "team": "New Orleans Pelicans",
+          "to": "2026-12-17"
+        },
+        {
+          "from": "2026-12-17",
+          "team": "Brooklyn Nets",
           "to": null
         }
       ]
@@ -6794,6 +6809,11 @@
         {
           "from": "2026-11-21",
           "team": "New Orleans Pelicans",
+          "to": "2026-12-17"
+        },
+        {
+          "from": "2026-12-17",
+          "team": "Brooklyn Nets",
           "to": null
         }
       ]
@@ -11318,6 +11338,7 @@
       "full_name": "Jalen Wilson",
       "league": "NBA",
       "player_id": "plyr-0472",
+      "position": "F",
       "provider_ids": {
         "espn": 4431714
       },
@@ -11341,6 +11362,7 @@
       "full_name": "Amari Williams",
       "league": "NBA",
       "player_id": "plyr-0473",
+      "position": "F",
       "provider_ids": {
         "espn": 4702745
       },
@@ -11642,6 +11664,7 @@
       "full_name": "Cormac Ryan",
       "league": "NBA",
       "player_id": "plyr-0486",
+      "position": "G",
       "provider_ids": {
         "espn": 4397114
       },
@@ -11805,6 +11828,7 @@
       "full_name": "Drew Timme",
       "league": "NBA",
       "player_id": "plyr-0493",
+      "position": "F",
       "provider_ids": {
         "espn": 4431695
       },
@@ -11921,6 +11945,7 @@
       "full_name": "Tobias Harris",
       "league": "NBA",
       "player_id": "plyr-0498",
+      "position": "F",
       "provider_ids": {
         "espn": 6440
       },
@@ -91947,6 +91972,54 @@
         {
           "from": "2026-12-12",
           "team": "Colorado Avalanche",
+          "to": null
+        }
+      ]
+    },
+    {
+      "full_name": "Drew Peterson",
+      "league": "NBA",
+      "player_id": "plyr-3786",
+      "position": "F",
+      "provider_ids": {
+        "espn": 4397689
+      },
+      "status_history": [
+        {
+          "from": "2026-12-17",
+          "note": "Registered from harvested game data.",
+          "status": "active",
+          "to": null
+        }
+      ],
+      "team_history": [
+        {
+          "from": "2026-12-17",
+          "team": "Chicago Bulls",
+          "to": null
+        }
+      ]
+    },
+    {
+      "full_name": "John Ukomadu",
+      "league": "NBA",
+      "player_id": "plyr-3787",
+      "position": "F",
+      "provider_ids": {
+        "espn": 5106708
+      },
+      "status_history": [
+        {
+          "from": "2026-12-17",
+          "note": "Registered from harvested game data.",
+          "status": "active",
+          "to": null
+        }
+      ],
+      "team_history": [
+        {
+          "from": "2026-12-17",
+          "team": "Washington Wizards",
           "to": null
         }
       ]

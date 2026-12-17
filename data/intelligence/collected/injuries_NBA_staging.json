@@ -1,9 +1,34 @@
 {
  "kind": "collected-injuries-staging",
  "league": "NBA",
- "generated_at": "2026-12-17T17:04:00.425838+00:00",
- "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_12_00PM.pdf",
+ "generated_at": "2026-12-17T20:04:00.524161+00:00",
+ "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_03_00PM.pdf",
  "staged": [
+  {
+   "player_name": "Tarik Biberovic",
+   "team": "Dallas Mavericks",
+   "game_date": "12/17/2026",
+   "game_time": "07:00 (ET)",
+   "matchup": "DAL@PHI",
+   "status": "Out",
+   "reason": "Injury/Illness - Right Heel Bursitis",
+   "reason_category": "Injury/Illness",
+   "collected": true,
+   "expires_at": "2026-12-18T02:00:00+00:00",
+   "provenance": {
+    "origin": "collected",
+    "source_name": "NBA official injury report",
+    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_03_00PM.pdf",
+    "fetched_at": "2026-12-17T20:04:00.524161+00:00",
+    "collector": "gapfill_injuries_nba",
+    "classification": "Historical",
+    "expires_at": "2026-12-18T02:00:00+00:00",
+    "supersedes": null,
+    "report_timestamp": "2026-12-17T20:00:00+00:00"
+   },
+   "player_id": null,
+   "staging_reason": "no_registry_match"
+  },
   {
    "player_name": "Hansen Yang",
    "team": "Portland Trail Blazers",
@@ -18,13 +43,13 @@
    "provenance": {
     "origin": "collected",
     "source_name": "NBA official injury report",
-    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_12_00PM.pdf",
-    "fetched_at": "2026-12-17T17:04:00.425838+00:00",
+    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_03_00PM.pdf",
+    "fetched_at": "2026-12-17T20:04:00.524161+00:00",
     "collector": "gapfill_injuries_nba",
     "classification": "Historical",
     "expires_at": "2026-12-18T02:00:00+00:00",
     "supersedes": null,
-    "report_timestamp": "2026-12-17T17:00:00+00:00"
+    "report_timestamp": "2026-12-17T20:00:00+00:00"
    },
    "player_id": null,
    "staging_reason": "no_registry_match"
@@ -43,13 +68,13 @@
    "provenance": {
     "origin": "collected",
     "source_name": "NBA official injury report",
-    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_12_00PM.pdf",
-    "fetched_at": "2026-12-17T17:04:00.425838+00:00",
+    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_03_00PM.pdf",
+    "fetched_at": "2026-12-17T20:04:00.524161+00:00",
     "collector": "gapfill_injuries_nba",
     "classification": "Historical",
     "expires_at": "2026-12-18T04:00:00+00:00",
     "supersedes": null,
-    "report_timestamp": "2026-12-17T17:00:00+00:00"
+    "report_timestamp": "2026-12-17T20:00:00+00:00"
    },
    "player_id": null,
    "staging_reason": "no_registry_match"
@@ -68,13 +93,13 @@
    "provenance": {
     "origin": "collected",
     "source_name": "NBA official injury report",
-    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_12_00PM.pdf",
-    "fetched_at": "2026-12-17T17:04:00.425838+00:00",
+    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_03_00PM.pdf",
+    "fetched_at": "2026-12-17T20:04:00.524161+00:00",
     "collector": "gapfill_injuries_nba",
     "classification": "Historical",
     "expires_at": "2026-12-18T04:00:00+00:00",
     "supersedes": null,
-    "report_timestamp": "2026-12-17T17:00:00+00:00"
+    "report_timestamp": "2026-12-17T20:00:00+00:00"
    },
    "player_id": null,
    "staging_reason": "no_registry_match"

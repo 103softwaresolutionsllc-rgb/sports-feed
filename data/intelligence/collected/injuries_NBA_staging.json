@@ -1,8 +1,8 @@
 {
  "kind": "collected-injuries-staging",
  "league": "NBA",
- "generated_at": "2026-12-17T20:04:00.524161+00:00",
- "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_03_00PM.pdf",
+ "generated_at": "2026-12-17T23:04:01.044933+00:00",
+ "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_05_45PM.pdf",
  "staged": [
   {
    "player_name": "Tarik Biberovic",
@@ -18,13 +18,13 @@
    "provenance": {
     "origin": "collected",
     "source_name": "NBA official injury report",
-    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_03_00PM.pdf",
-    "fetched_at": "2026-12-17T20:04:00.524161+00:00",
+    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_05_45PM.pdf",
+    "fetched_at": "2026-12-17T23:04:01.044933+00:00",
     "collector": "gapfill_injuries_nba",
     "classification": "Historical",
     "expires_at": "2026-12-18T02:00:00+00:00",
     "supersedes": null,
-    "report_timestamp": "2026-12-17T20:00:00+00:00"
+    "report_timestamp": "2026-12-17T22:45:00+00:00"
    },
    "player_id": null,
    "staging_reason": "no_registry_match"
@@ -43,13 +43,13 @@
    "provenance": {
     "origin": "collected",
     "source_name": "NBA official injury report",
-    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_03_00PM.pdf",
-    "fetched_at": "2026-12-17T20:04:00.524161+00:00",
+    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_05_45PM.pdf",
+    "fetched_at": "2026-12-17T23:04:01.044933+00:00",
     "collector": "gapfill_injuries_nba",
     "classification": "Historical",
     "expires_at": "2026-12-18T02:00:00+00:00",
     "supersedes": null,
-    "report_timestamp": "2026-12-17T20:00:00+00:00"
+    "report_timestamp": "2026-12-17T22:45:00+00:00"
    },
    "player_id": null,
    "staging_reason": "no_registry_match"
@@ -68,13 +68,13 @@
    "provenance": {
     "origin": "collected",
     "source_name": "NBA official injury report",
-    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_03_00PM.pdf",
-    "fetched_at": "2026-12-17T20:04:00.524161+00:00",
+    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_05_45PM.pdf",
+    "fetched_at": "2026-12-17T23:04:01.044933+00:00",
     "collector": "gapfill_injuries_nba",
     "classification": "Historical",
     "expires_at": "2026-12-18T04:00:00+00:00",
     "supersedes": null,
-    "report_timestamp": "2026-12-17T20:00:00+00:00"
+    "report_timestamp": "2026-12-17T22:45:00+00:00"
    },
    "player_id": null,
    "staging_reason": "no_registry_match"
@@ -93,13 +93,213 @@
    "provenance": {
     "origin": "collected",
     "source_name": "NBA official injury report",
-    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_03_00PM.pdf",
-    "fetched_at": "2026-12-17T20:04:00.524161+00:00",
+    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_05_45PM.pdf",
+    "fetched_at": "2026-12-17T23:04:01.044933+00:00",
     "collector": "gapfill_injuries_nba",
     "classification": "Historical",
     "expires_at": "2026-12-18T04:00:00+00:00",
     "supersedes": null,
-    "report_timestamp": "2026-12-17T20:00:00+00:00"
+    "report_timestamp": "2026-12-17T22:45:00+00:00"
+   },
+   "player_id": null,
+   "staging_reason": "no_registry_match"
+  },
+  {
+   "player_name": "Thomas Sorber",
+   "team": "Oklahoma City Thunder",
+   "game_date": "12/18/2026",
+   "game_time": "07:00 (ET)",
+   "matchup": "OKC@CHA",
+   "status": "Out",
+   "reason": "Injury/Illness - Right Knee Surgery",
+   "reason_category": "Injury/Illness",
+   "collected": true,
+   "expires_at": "2026-12-19T02:00:00+00:00",
+   "provenance": {
+    "origin": "collected",
+    "source_name": "NBA official injury report",
+    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_05_45PM.pdf",
+    "fetched_at": "2026-12-17T23:04:01.044933+00:00",
+    "collector": "gapfill_injuries_nba",
+    "classification": "Historical",
+    "expires_at": "2026-12-19T02:00:00+00:00",
+    "supersedes": null,
+    "report_timestamp": "2026-12-17T22:45:00+00:00"
+   },
+   "player_id": null,
+   "staging_reason": "no_registry_match"
+  },
+  {
+   "player_name": "Michael Ajayi",
+   "team": "Charlotte Hornets",
+   "game_date": "12/18/2026",
+   "game_time": "07:00 (ET)",
+   "matchup": "OKC@CHA",
+   "status": "Out",
+   "reason": "G League - Two-Way",
+   "reason_category": "G League",
+   "collected": true,
+   "expires_at": "2026-12-19T02:00:00+00:00",
+   "provenance": {
+    "origin": "collected",
+    "source_name": "NBA official injury report",
+    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_05_45PM.pdf",
+    "fetched_at": "2026-12-17T23:04:01.044933+00:00",
+    "collector": "gapfill_injuries_nba",
+    "classification": "Historical",
+    "expires_at": "2026-12-19T02:00:00+00:00",
+    "supersedes": null,
+    "report_timestamp": "2026-12-17T22:45:00+00:00"
+   },
+   "player_id": null,
+   "staging_reason": "no_registry_match"
+  },
+  {
+   "player_name": "Kylan Boswell",
+   "team": "Charlotte Hornets",
+   "game_date": "12/18/2026",
+   "game_time": "07:00 (ET)",
+   "matchup": "OKC@CHA",
+   "status": "Out",
+   "reason": "G League - Two-Way",
+   "reason_category": "G League",
+   "collected": true,
+   "expires_at": "2026-12-19T02:00:00+00:00",
+   "provenance": {
+    "origin": "collected",
+    "source_name": "NBA official injury report",
+    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_05_45PM.pdf",
+    "fetched_at": "2026-12-17T23:04:01.044933+00:00",
+    "collector": "gapfill_injuries_nba",
+    "classification": "Historical",
+    "expires_at": "2026-12-19T02:00:00+00:00",
+    "supersedes": null,
+    "report_timestamp": "2026-12-17T22:45:00+00:00"
+   },
+   "player_id": null,
+   "staging_reason": "no_registry_match"
+  },
+  {
+   "player_name": "Ugonna Onyenso",
+   "team": "Detroit Pistons",
+   "game_date": "12/18/2026",
+   "game_time": "07:30 (ET)",
+   "matchup": "CLE@DET",
+   "status": "Out",
+   "reason": "G League - Two-Way",
+   "reason_category": "G League",
+   "collected": true,
+   "expires_at": "2026-12-19T02:30:00+00:00",
+   "provenance": {
+    "origin": "collected",
+    "source_name": "NBA official injury report",
+    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_05_45PM.pdf",
+    "fetched_at": "2026-12-17T23:04:01.044933+00:00",
+    "collector": "gapfill_injuries_nba",
+    "classification": "Historical",
+    "expires_at": "2026-12-19T02:30:00+00:00",
+    "supersedes": null,
+    "report_timestamp": "2026-12-17T22:45:00+00:00"
+   },
+   "player_id": null,
+   "staging_reason": "no_registry_match"
+  },
+  {
+   "player_name": "Izaiyah Nelson",
+   "team": "Orlando Magic",
+   "game_date": "12/18/2026",
+   "game_time": "07:30 (ET)",
+   "matchup": "ORL@BKN",
+   "status": "Out",
+   "reason": "recovery Injury/Illness - Right Partially torn",
+   "reason_category": "recovery Injury/Illness",
+   "collected": true,
+   "expires_at": "2026-12-19T02:30:00+00:00",
+   "provenance": {
+    "origin": "collected",
+    "source_name": "NBA official injury report",
+    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_05_45PM.pdf",
+    "fetched_at": "2026-12-17T23:04:01.044933+00:00",
+    "collector": "gapfill_injuries_nba",
+    "classification": "Historical",
+    "expires_at": "2026-12-19T02:30:00+00:00",
+    "supersedes": null,
+    "report_timestamp": "2026-12-17T22:45:00+00:00"
+   },
+   "player_id": null,
+   "staging_reason": "no_registry_match"
+  },
+  {
+   "player_name": "Christopher Cenac Jr.",
+   "team": "Boston Celtics",
+   "game_date": "12/18/2026",
+   "game_time": "07:30 (ET)",
+   "matchup": "UTA@BOS",
+   "status": "Out",
+   "reason": "G League - On Assignment",
+   "reason_category": "G League",
+   "collected": true,
+   "expires_at": "2026-12-19T02:30:00+00:00",
+   "provenance": {
+    "origin": "collected",
+    "source_name": "NBA official injury report",
+    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_05_45PM.pdf",
+    "fetched_at": "2026-12-17T23:04:01.044933+00:00",
+    "collector": "gapfill_injuries_nba",
+    "classification": "Historical",
+    "expires_at": "2026-12-19T02:30:00+00:00",
+    "supersedes": null,
+    "report_timestamp": "2026-12-17T22:45:00+00:00"
+   },
+   "player_id": null,
+   "staging_reason": "no_registry_match"
+  },
+  {
+   "player_name": "Quadir Copeland",
+   "team": "Houston Rockets",
+   "game_date": "12/18/2026",
+   "game_time": "08:00 (ET)",
+   "matchup": "HOU@MEM",
+   "status": "Out",
+   "reason": "G League - Two-Way",
+   "reason_category": "G League",
+   "collected": true,
+   "expires_at": "2026-12-19T03:00:00+00:00",
+   "provenance": {
+    "origin": "collected",
+    "source_name": "NBA official injury report",
+    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_05_45PM.pdf",
+    "fetched_at": "2026-12-17T23:04:01.044933+00:00",
+    "collector": "gapfill_injuries_nba",
+    "classification": "Historical",
+    "expires_at": "2026-12-19T03:00:00+00:00",
+    "supersedes": null,
+    "report_timestamp": "2026-12-17T22:45:00+00:00"
+   },
+   "player_id": null,
+   "staging_reason": "no_registry_match"
+  },
+  {
+   "player_name": "Ben Simmons",
+   "team": "Sacramento Kings",
+   "game_date": "12/18/2026",
+   "game_time": "08:00 (ET)",
+   "matchup": "SAC@NOP",
+   "status": "Out",
+   "reason": "Injury/Illness - Right Achilles Tendon Repair / Surgery",
+   "reason_category": "Injury/Illness",
+   "collected": true,
+   "expires_at": "2026-12-19T03:00:00+00:00",
+   "provenance": {
+    "origin": "collected",
+    "source_name": "NBA official injury report",
+    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_05_45PM.pdf",
+    "fetched_at": "2026-12-17T23:04:01.044933+00:00",
+    "collector": "gapfill_injuries_nba",
+    "classification": "Historical",
+    "expires_at": "2026-12-19T03:00:00+00:00",
+    "supersedes": null,
+    "report_timestamp": "2026-12-17T22:45:00+00:00"
    },
    "player_id": null,
    "staging_reason": "no_registry_match"

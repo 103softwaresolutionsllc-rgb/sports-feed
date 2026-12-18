@@ -81059,6 +81059,11 @@
         {
           "from": "2026-11-21",
           "team": "Pittsburgh Penguins",
+          "to": "2026-12-18"
+        },
+        {
+          "from": "2026-12-18",
+          "team": "Edmonton Oilers",
           "to": null
         }
       ]
@@ -92237,6 +92242,30 @@
         {
           "from": "2026-12-17",
           "team": "Vegas Golden Knights",
+          "to": null
+        }
+      ]
+    },
+    {
+      "full_name": "Mads Sogaard",
+      "league": "NHL",
+      "player_id": "plyr-3796",
+      "position": "G",
+      "provider_ids": {
+        "nhl": 8481544
+      },
+      "status_history": [
+        {
+          "from": "2026-12-18",
+          "note": "Registered from harvested game data.",
+          "status": "active",
+          "to": null
+        }
+      ],
+      "team_history": [
+        {
+          "from": "2026-12-18",
+          "team": "Tampa Bay Lightning",
           "to": null
         }
       ]

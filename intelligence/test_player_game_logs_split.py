@@ -102,7 +102,8 @@ class SplitPersistenceTests(unittest.TestCase):
             written = store.save_split(props)
             self.assertEqual(
                 sorted(p.name for p in written),
-                ["game_logs_NBA_2025-2026.json",
+                ["game_logs_NBA.json",
+                 "game_logs_NBA_2025-2026.json",
                  "game_logs_NBA_2026-2027.json"])
             # Nothing changed: a second save writes nothing.
             self.assertEqual(store.save_split(props), [])
@@ -110,12 +111,14 @@ class SplitPersistenceTests(unittest.TestCase):
             self.assertEqual(loaded.document["players"],
                              store.document["players"])
             self.assertEqual(loaded.games_count("plyr-0001"), 3)
-            # One new game in one season rewrites only that file.
+            # One new game in one season rewrites that season's file
+            # plus the plain-name alias (the merged document changed).
             store.append_game("plyr-0002",
                               _entry(5, "2026-11-05", "2026-2027"))
             written = store.save_split(props)
-            self.assertEqual([p.name for p in written],
-                             ["game_logs_NBA_2026-2027.json"])
+            self.assertEqual(sorted(p.name for p in written),
+                             ["game_logs_NBA.json",
+                              "game_logs_NBA_2026-2027.json"])
 
     def test_discovery_excludes_staging(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -167,8 +167,11 @@ class StorePersistenceTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             store = GameLogStore(copy.deepcopy(doc))
             written = store.save_split(tmp)
-            self.assertEqual(len(written), 1)
-            on_disk = json.loads(written[0].read_text())
+            # The season file plus the plain-name alias (Dec 18, 2026).
+            self.assertEqual(len(written), 2)
+            season_file = next(p for p in written
+                               if p.name == "game_logs_MLB_2026.json")
+            on_disk = json.loads(season_file.read_text())
             self.assertIn(GAME_PROVENANCE_KEY, on_disk)
             for rec in on_disk["players"].values():
                 for game in rec["games"]:

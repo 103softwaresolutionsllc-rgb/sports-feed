@@ -467,7 +467,10 @@ class GameLogStore:
         Only season files whose serialized content differs from what
         is already on disk are written; returns the paths written.
         Season files are never deleted here: a season whose games
-        all moved elsewhere is a migration decision, not a save."""
+        all moved elsewhere is a migration decision, not a save.
+        Also refreshes the plain-name alias game_logs_<LEAGUE>.json
+        (the merged document the BetTracker app fetches) under the
+        same changed-only discipline."""
         directory = Path(directory)
         league = league or self.document.get("league")
         written = []
@@ -482,6 +485,24 @@ class GameLogStore:
             directory.mkdir(parents=True, exist_ok=True)
             path.write_text(text, encoding="utf-8")
             written.append(path)
+        # Plain-name alias (restored Dec 18, 2026): the BetTracker app's
+        # published contract is game_logs_<LEAGUE>.json — the merged
+        # store document, exactly what save() writes and what was
+        # published before the Dec 5, 2026 season split. The split
+        # dropped the plain name, the app's props load 404'd on it, and
+        # player props went down app-wide. Every save_split refreshes
+        # the alias under the same changed-only discipline, so no
+        # publisher can drop it again. The alias is never a season:
+        # discover_game_log_seasons does not match it.
+        alias_path = Path(directory) / f"game_logs_{league}.json"
+        alias_text = json.dumps(hoist_game_provenance(self.document),
+                                ensure_ascii=False, indent=2,
+                                sort_keys=True) + "\n"
+        if not (alias_path.exists() and alias_path.read_text(
+                encoding="utf-8") == alias_text):
+            directory.mkdir(parents=True, exist_ok=True)
+            alias_path.write_text(alias_text, encoding="utf-8")
+            written.append(alias_path)
         return written
 
     # -- mutation ---------------------------------------------------------

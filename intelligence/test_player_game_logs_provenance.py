@@ -167,8 +167,10 @@ class StorePersistenceTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             store = GameLogStore(copy.deepcopy(doc))
             written = store.save_split(tmp)
-            # The season file plus the plain-name alias (Dec 18, 2026).
-            self.assertEqual(len(written), 2)
+            # Season file only: the plain-name alias is NBA-only
+            # (restored Dec 18, 2026; scoped by Isaac's ruling,
+            # Dec 19, 2026 — the app fetches only game_logs_NBA.json).
+            self.assertEqual(len(written), 1)
             season_file = next(p for p in written
                                if p.name == "game_logs_MLB_2026.json")
             on_disk = json.loads(season_file.read_text())

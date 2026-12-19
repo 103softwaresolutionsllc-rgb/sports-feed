@@ -468,9 +468,11 @@ class GameLogStore:
         is already on disk are written; returns the paths written.
         Season files are never deleted here: a season whose games
         all moved elsewhere is a migration decision, not a save.
-        Also refreshes the plain-name alias game_logs_<LEAGUE>.json
-        (the merged document the BetTracker app fetches) under the
-        same changed-only discipline."""
+        For NBA only, also refreshes the plain-name alias
+        game_logs_NBA.json (the merged document the BetTracker app
+        fetches) under the same changed-only discipline. Other
+        leagues publish season files only (Isaac's ruling,
+        Dec 19, 2026 — see the alias block below)."""
         directory = Path(directory)
         league = league or self.document.get("league")
         written = []
@@ -485,24 +487,31 @@ class GameLogStore:
             directory.mkdir(parents=True, exist_ok=True)
             path.write_text(text, encoding="utf-8")
             written.append(path)
-        # Plain-name alias (restored Dec 18, 2026): the BetTracker app's
-        # published contract is game_logs_<LEAGUE>.json — the merged
-        # store document, exactly what save() writes and what was
-        # published before the Dec 5, 2026 season split. The split
-        # dropped the plain name, the app's props load 404'd on it, and
-        # player props went down app-wide. Every save_split refreshes
-        # the alias under the same changed-only discipline, so no
-        # publisher can drop it again. The alias is never a season:
-        # discover_game_log_seasons does not match it.
-        alias_path = Path(directory) / f"game_logs_{league}.json"
-        alias_text = json.dumps(hoist_game_provenance(self.document),
-                                ensure_ascii=False, indent=2,
-                                sort_keys=True) + "\n"
-        if not (alias_path.exists() and alias_path.read_text(
-                encoding="utf-8") == alias_text):
-            directory.mkdir(parents=True, exist_ok=True)
-            alias_path.write_text(alias_text, encoding="utf-8")
-            written.append(alias_path)
+        # Plain-name alias (restored Dec 18, 2026; scoped to NBA only
+        # by Isaac's ruling, Dec 19, 2026): the BetTracker app's
+        # published contract is game_logs_NBA.json — the merged store
+        # document, exactly what save() writes and what was published
+        # before the Dec 5, 2026 season split. The split dropped the
+        # plain name, the app's props load 404'd on it, and player
+        # props went down app-wide. Every NBA save_split refreshes the
+        # alias under the same changed-only discipline, so no NBA
+        # publisher can drop it again. The app fetches ONLY the NBA
+        # plain-name file (playerPropsService hardcodes it), so other
+        # leagues do not publish an alias: the unscoped restore made
+        # every nightly harvest regenerate a full merged monolith per
+        # league (NHL 40 MB, MLB 61 MB) that no consumer reads. The
+        # alias is never a season: discover_game_log_seasons does not
+        # match it.
+        if league == "NBA":
+            alias_path = Path(directory) / f"game_logs_{league}.json"
+            alias_text = json.dumps(hoist_game_provenance(self.document),
+                                    ensure_ascii=False, indent=2,
+                                    sort_keys=True) + "\n"
+            if not (alias_path.exists() and alias_path.read_text(
+                    encoding="utf-8") == alias_text):
+                directory.mkdir(parents=True, exist_ok=True)
+                alias_path.write_text(alias_text, encoding="utf-8")
+                written.append(alias_path)
         return written
 
     # -- mutation ---------------------------------------------------------

@@ -84591,6 +84591,11 @@
         {
           "from": "2026-11-21",
           "team": "Toronto Maple Leafs",
+          "to": "2026-12-20"
+        },
+        {
+          "from": "2026-12-20",
+          "team": "Pittsburgh Penguins",
           "to": null
         }
       ]
@@ -92382,6 +92387,30 @@
         {
           "from": "2026-12-20",
           "team": "Philadelphia Eagles",
+          "to": null
+        }
+      ]
+    },
+    {
+      "full_name": "Bill Zonnon",
+      "league": "NHL",
+      "player_id": "plyr-3801",
+      "position": "R",
+      "provider_ids": {
+        "nhl": 8485351
+      },
+      "status_history": [
+        {
+          "from": "2026-12-20",
+          "note": "Registered from harvested game data.",
+          "status": "active",
+          "to": null
+        }
+      ],
+      "team_history": [
+        {
+          "from": "2026-12-20",
+          "team": "Pittsburgh Penguins",
           "to": null
         }
       ]

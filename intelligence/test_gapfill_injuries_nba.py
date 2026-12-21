@@ -171,6 +171,38 @@ class KeyingTests(unittest.TestCase):
         self.assertIsNone(rec)
         self.assertEqual(reason, "no_registry_match")
 
+    def test_alias_full_first_name_keys(self):
+        # The report prints "Christopher Cenac Jr."; the registry holds
+        # the diminutive "Chris Cenac Jr." (plyr-0016). The explicit
+        # alias in normalize_name keys the report row to him.
+        index = dict(self.index)
+        index["chris cenac"] = [{"player_id": "plyr-0016",
+                                 "full_name": "Chris Cenac Jr.",
+                                 "current_team": "Boston Celtics"}]
+        rec, reason = gf.key_row(
+            {"player_name": "Cenac Jr., Christopher",
+             "team": "Boston Celtics"}, index)
+        self.assertEqual(rec["player_id"], "plyr-0016")
+        self.assertIsNone(reason)
+
+    def test_alias_registry_form_still_keys(self):
+        index = dict(self.index)
+        index["chris cenac"] = [{"player_id": "plyr-0016",
+                                 "full_name": "Chris Cenac Jr.",
+                                 "current_team": "Boston Celtics"}]
+        rec, _ = gf.key_row(
+            {"player_name": "Cenac Jr., Chris", "team": "Boston Celtics"},
+            index)
+        self.assertEqual(rec["player_id"], "plyr-0016")
+
+    def test_alias_is_exact_not_fuzzy(self):
+        # Another Christopher must not be swept into the Cenac alias.
+        rec, reason = gf.key_row(
+            {"player_name": "Paul, Christopher", "team": "Boston Celtics"},
+            self.index)
+        self.assertIsNone(rec)
+        self.assertEqual(reason, "no_registry_match")
+
 
 class RecordTests(unittest.TestCase):
     def test_expiry_is_game_start_plus_two_hours(self):

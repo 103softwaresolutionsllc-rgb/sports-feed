@@ -299,6 +299,15 @@ def parse_report(words: list[dict]) -> tuple[list[dict], dict]:
 
 _SUFFIXES = {"jr", "sr", "ii", "iii", "iv"}
 
+# Explicit report-name -> registry-name aliases (normalized forms).
+# The NBA report sometimes prints a player's full first name where the
+# registry (harvested from game data) holds the diminutive. Exact
+# entries only -- no fuzzy matching. Add a line when a staged record
+# turns out to be a known player under a name variant.
+_NAME_ALIASES = {
+    "christopher cenac": "chris cenac",  # plyr-0016, Boston Celtics
+}
+
 
 def normalize_name(name: str) -> str:
     """'Dieng, Ousmane' / 'Ousmane Dieng' -> comparable key."""
@@ -307,7 +316,8 @@ def normalize_name(name: str) -> str:
         name = f"{first.strip()} {last.strip()}"
     tokens = [t.strip(".,").lower() for t in name.split()]
     tokens = [t for t in tokens if t and t not in _SUFFIXES]
-    return " ".join(tokens)
+    key = " ".join(tokens)
+    return _NAME_ALIASES.get(key, key)
 
 
 def report_name_to_display(name: str) -> str:

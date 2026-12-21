@@ -3,13 +3,13 @@
  "league": "NBA",
  "classification": "Historical",
  "collected": true,
- "generated_at": "2026-12-21T05:04:01.659115+00:00",
+ "generated_at": "2026-12-21T17:04:03.205150+00:00",
  "report": {
   "source_name": "NBA official injury report",
-  "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00AM.pdf",
-  "report_timestamp": "2026-12-21T05:00:00+00:00",
-  "fetched_at": "2026-12-21T05:04:01.659115+00:00",
-  "raw_landing": "/home/hatch/workspace/sports-feed-data-wt/data/intelligence/raw/collected/nba_injury_report/2026-12-21/Injury-Report_2026-12-21_12_00AM.pdf"
+  "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00PM.pdf",
+  "report_timestamp": "2026-12-21T17:00:00+00:00",
+  "fetched_at": "2026-12-21T17:04:03.205150+00:00",
+  "raw_landing": "/home/hatch/workspace/sports-feed-data-wt/data/intelligence/raw/collected/nba_injury_report/2026-12-21/Injury-Report_2026-12-21_12_00PM.pdf"
  },
  "records": [
   {
@@ -26,13 +26,13 @@
    "provenance": {
     "origin": "collected",
     "source_name": "NBA official injury report",
-    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00AM.pdf",
-    "fetched_at": "2026-12-21T05:04:01.659115+00:00",
+    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00PM.pdf",
+    "fetched_at": "2026-12-21T17:04:03.205150+00:00",
     "collector": "gapfill_injuries_nba",
     "classification": "Historical",
     "expires_at": "2026-12-22T02:00:00+00:00",
     "supersedes": null,
-    "report_timestamp": "2026-12-21T05:00:00+00:00"
+    "report_timestamp": "2026-12-21T17:00:00+00:00"
    },
    "player_id": "plyr-0292",
    "registry_team": "New York Knicks",
@@ -52,13 +52,13 @@
    "provenance": {
     "origin": "collected",
     "source_name": "NBA official injury report",
-    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00AM.pdf",
-    "fetched_at": "2026-12-21T05:04:01.659115+00:00",
+    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00PM.pdf",
+    "fetched_at": "2026-12-21T17:04:03.205150+00:00",
     "collector": "gapfill_injuries_nba",
     "classification": "Historical",
     "expires_at": "2026-12-22T02:00:00+00:00",
     "supersedes": null,
-    "report_timestamp": "2026-12-21T05:00:00+00:00"
+    "report_timestamp": "2026-12-21T17:00:00+00:00"
    },
    "player_id": "plyr-0293",
    "registry_team": "New York Knicks",
@@ -78,13 +78,13 @@
    "provenance": {
     "origin": "collected",
     "source_name": "NBA official injury report",
-    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00AM.pdf",
-    "fetched_at": "2026-12-21T05:04:01.659115+00:00",
+    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00PM.pdf",
+    "fetched_at": "2026-12-21T17:04:03.205150+00:00",
     "collector": "gapfill_injuries_nba",
     "classification": "Historical",
     "expires_at": "2026-12-22T02:00:00+00:00",
     "supersedes": null,
-    "report_timestamp": "2026-12-21T05:00:00+00:00"
+    "report_timestamp": "2026-12-21T17:00:00+00:00"
    },
    "player_id": "plyr-0295",
    "registry_team": "New York Knicks",
@@ -104,13 +104,13 @@
    "provenance": {
     "origin": "collected",
     "source_name": "NBA official injury report",
-    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00AM.pdf",
-    "fetched_at": "2026-12-21T05:04:01.659115+00:00",
+    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00PM.pdf",
+    "fetched_at": "2026-12-21T17:04:03.205150+00:00",
     "collector": "gapfill_injuries_nba",
     "classification": "Historical",
     "expires_at": "2026-12-22T02:00:00+00:00",
     "supersedes": null,
-    "report_timestamp": "2026-12-21T05:00:00+00:00"
+    "report_timestamp": "2026-12-21T17:00:00+00:00"
    },
    "player_id": "plyr-0300",
    "registry_team": "New York Knicks",
@@ -130,13 +130,13 @@
    "provenance": {
     "origin": "collected",
     "source_name": "NBA official injury report",
-    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00AM.pdf",
-    "fetched_at": "2026-12-21T05:04:01.659115+00:00",
+    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00PM.pdf",
+    "fetched_at": "2026-12-21T17:04:03.205150+00:00",
     "collector": "gapfill_injuries_nba",
     "classification": "Historical",
     "expires_at": "2026-12-22T02:00:00+00:00",
     "supersedes": null,
-    "report_timestamp": "2026-12-21T05:00:00+00:00"
+    "report_timestamp": "2026-12-21T17:00:00+00:00"
    },
    "player_id": "plyr-0301",
    "registry_team": "New York Knicks",
@@ -156,13 +156,13 @@
    "provenance": {
     "origin": "collected",
     "source_name": "NBA official injury report",
-    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00AM.pdf",
-    "fetched_at": "2026-12-21T05:04:01.659115+00:00",
+    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00PM.pdf",
+    "fetched_at": "2026-12-21T17:04:03.205150+00:00",
     "collector": "gapfill_injuries_nba",
     "classification": "Historical",
     "expires_at": "2026-12-22T02:00:00+00:00",
     "supersedes": null,
-    "report_timestamp": "2026-12-21T05:00:00+00:00"
+    "report_timestamp": "2026-12-21T17:00:00+00:00"
    },
    "player_id": "plyr-0491",
    "registry_team": "Philadelphia 76ers",
@@ -182,13 +182,13 @@
    "provenance": {
     "origin": "collected",
     "source_name": "NBA official injury report",
-    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00AM.pdf",
-    "fetched_at": "2026-12-21T05:04:01.659115+00:00",
+    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00PM.pdf",
+    "fetched_at": "2026-12-21T17:04:03.205150+00:00",
     "collector": "gapfill_injuries_nba",
     "classification": "Historical",
     "expires_at": "2026-12-22T02:00:00+00:00",
     "supersedes": null,
-    "report_timestamp": "2026-12-21T05:00:00+00:00"
+    "report_timestamp": "2026-12-21T17:00:00+00:00"
    },
    "player_id": "plyr-0340",
    "registry_team": "Philadelphia 76ers",
@@ -208,13 +208,13 @@
    "provenance": {
     "origin": "collected",
     "source_name": "NBA official injury report",
-    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00AM.pdf",
-    "fetched_at": "2026-12-21T05:04:01.659115+00:00",
+    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00PM.pdf",
+    "fetched_at": "2026-12-21T17:04:03.205150+00:00",
     "collector": "gapfill_injuries_nba",
     "classification": "Historical",
     "expires_at": "2026-12-22T02:00:00+00:00",
     "supersedes": null,
-    "report_timestamp": "2026-12-21T05:00:00+00:00"
+    "report_timestamp": "2026-12-21T17:00:00+00:00"
    },
    "player_id": "plyr-0492",
    "registry_team": "Philadelphia 76ers",
@@ -234,13 +234,13 @@
    "provenance": {
     "origin": "collected",
     "source_name": "NBA official injury report",
-    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00AM.pdf",
-    "fetched_at": "2026-12-21T05:04:01.659115+00:00",
+    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00PM.pdf",
+    "fetched_at": "2026-12-21T17:04:03.205150+00:00",
     "collector": "gapfill_injuries_nba",
     "classification": "Historical",
     "expires_at": "2026-12-22T02:00:00+00:00",
     "supersedes": null,
-    "report_timestamp": "2026-12-21T05:00:00+00:00"
+    "report_timestamp": "2026-12-21T17:00:00+00:00"
    },
    "player_id": "plyr-0343",
    "registry_team": "Philadelphia 76ers",
@@ -260,13 +260,13 @@
    "provenance": {
     "origin": "collected",
     "source_name": "NBA official injury report",
-    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00AM.pdf",
-    "fetched_at": "2026-12-21T05:04:01.659115+00:00",
+    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00PM.pdf",
+    "fetched_at": "2026-12-21T17:04:03.205150+00:00",
     "collector": "gapfill_injuries_nba",
     "classification": "Historical",
     "expires_at": "2026-12-22T02:00:00+00:00",
     "supersedes": null,
-    "report_timestamp": "2026-12-21T05:00:00+00:00"
+    "report_timestamp": "2026-12-21T17:00:00+00:00"
    },
    "player_id": "plyr-0346",
    "registry_team": "Philadelphia 76ers",
@@ -286,13 +286,13 @@
    "provenance": {
     "origin": "collected",
     "source_name": "NBA official injury report",
-    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00AM.pdf",
-    "fetched_at": "2026-12-21T05:04:01.659115+00:00",
+    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00PM.pdf",
+    "fetched_at": "2026-12-21T17:04:03.205150+00:00",
     "collector": "gapfill_injuries_nba",
     "classification": "Historical",
     "expires_at": "2026-12-22T02:00:00+00:00",
     "supersedes": null,
-    "report_timestamp": "2026-12-21T05:00:00+00:00"
+    "report_timestamp": "2026-12-21T17:00:00+00:00"
    },
    "player_id": "plyr-0050",
    "registry_team": "Charlotte Hornets",
@@ -312,13 +312,13 @@
    "provenance": {
     "origin": "collected",
     "source_name": "NBA official injury report",
-    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00AM.pdf",
-    "fetched_at": "2026-12-21T05:04:01.659115+00:00",
+    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00PM.pdf",
+    "fetched_at": "2026-12-21T17:04:03.205150+00:00",
     "collector": "gapfill_injuries_nba",
     "classification": "Historical",
     "expires_at": "2026-12-22T02:00:00+00:00",
     "supersedes": null,
-    "report_timestamp": "2026-12-21T05:00:00+00:00"
+    "report_timestamp": "2026-12-21T17:00:00+00:00"
    },
    "player_id": "plyr-0053",
    "registry_team": "Charlotte Hornets",
@@ -338,13 +338,13 @@
    "provenance": {
     "origin": "collected",
     "source_name": "NBA official injury report",
-    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00AM.pdf",
-    "fetched_at": "2026-12-21T05:04:01.659115+00:00",
+    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00PM.pdf",
+    "fetched_at": "2026-12-21T17:04:03.205150+00:00",
     "collector": "gapfill_injuries_nba",
     "classification": "Historical",
     "expires_at": "2026-12-22T02:00:00+00:00",
     "supersedes": null,
-    "report_timestamp": "2026-12-21T05:00:00+00:00"
+    "report_timestamp": "2026-12-21T17:00:00+00:00"
    },
    "player_id": "plyr-0054",
    "registry_team": "Charlotte Hornets",
@@ -364,13 +364,13 @@
    "provenance": {
     "origin": "collected",
     "source_name": "NBA official injury report",
-    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00AM.pdf",
-    "fetched_at": "2026-12-21T05:04:01.659115+00:00",
+    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00PM.pdf",
+    "fetched_at": "2026-12-21T17:04:03.205150+00:00",
     "collector": "gapfill_injuries_nba",
     "classification": "Historical",
     "expires_at": "2026-12-22T02:00:00+00:00",
     "supersedes": null,
-    "report_timestamp": "2026-12-21T05:00:00+00:00"
+    "report_timestamp": "2026-12-21T17:00:00+00:00"
    },
    "player_id": "plyr-0060",
    "registry_team": "Charlotte Hornets",
@@ -390,13 +390,13 @@
    "provenance": {
     "origin": "collected",
     "source_name": "NBA official injury report",
-    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00AM.pdf",
-    "fetched_at": "2026-12-21T05:04:01.659115+00:00",
+    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00PM.pdf",
+    "fetched_at": "2026-12-21T17:04:03.205150+00:00",
     "collector": "gapfill_injuries_nba",
     "classification": "Historical",
     "expires_at": "2026-12-22T02:00:00+00:00",
     "supersedes": null,
-    "report_timestamp": "2026-12-21T05:00:00+00:00"
+    "report_timestamp": "2026-12-21T17:00:00+00:00"
    },
    "player_id": "plyr-0321",
    "registry_team": "Orlando Magic",
@@ -416,13 +416,13 @@
    "provenance": {
     "origin": "collected",
     "source_name": "NBA official injury report",
-    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00AM.pdf",
-    "fetched_at": "2026-12-21T05:04:01.659115+00:00",
+    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00PM.pdf",
+    "fetched_at": "2026-12-21T17:04:03.205150+00:00",
     "collector": "gapfill_injuries_nba",
     "classification": "Historical",
     "expires_at": "2026-12-22T02:00:00+00:00",
     "supersedes": null,
-    "report_timestamp": "2026-12-21T05:00:00+00:00"
+    "report_timestamp": "2026-12-21T17:00:00+00:00"
    },
    "player_id": "plyr-0323",
    "registry_team": "Orlando Magic",
@@ -442,13 +442,13 @@
    "provenance": {
     "origin": "collected",
     "source_name": "NBA official injury report",
-    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00AM.pdf",
-    "fetched_at": "2026-12-21T05:04:01.659115+00:00",
+    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00PM.pdf",
+    "fetched_at": "2026-12-21T17:04:03.205150+00:00",
     "collector": "gapfill_injuries_nba",
     "classification": "Historical",
     "expires_at": "2026-12-22T02:00:00+00:00",
     "supersedes": null,
-    "report_timestamp": "2026-12-21T05:00:00+00:00"
+    "report_timestamp": "2026-12-21T17:00:00+00:00"
    },
    "player_id": "plyr-0489",
    "registry_team": "Orlando Magic",
@@ -468,13 +468,13 @@
    "provenance": {
     "origin": "collected",
     "source_name": "NBA official injury report",
-    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00AM.pdf",
-    "fetched_at": "2026-12-21T05:04:01.659115+00:00",
+    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00PM.pdf",
+    "fetched_at": "2026-12-21T17:04:03.205150+00:00",
     "collector": "gapfill_injuries_nba",
     "classification": "Historical",
     "expires_at": "2026-12-22T02:00:00+00:00",
     "supersedes": null,
-    "report_timestamp": "2026-12-21T05:00:00+00:00"
+    "report_timestamp": "2026-12-21T17:00:00+00:00"
    },
    "player_id": "plyr-0490",
    "registry_team": "Orlando Magic",
@@ -494,13 +494,13 @@
    "provenance": {
     "origin": "collected",
     "source_name": "NBA official injury report",
-    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00AM.pdf",
-    "fetched_at": "2026-12-21T05:04:01.659115+00:00",
+    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00PM.pdf",
+    "fetched_at": "2026-12-21T17:04:03.205150+00:00",
     "collector": "gapfill_injuries_nba",
     "classification": "Historical",
     "expires_at": "2026-12-22T02:00:00+00:00",
     "supersedes": null,
-    "report_timestamp": "2026-12-21T05:00:00+00:00"
+    "report_timestamp": "2026-12-21T17:00:00+00:00"
    },
    "player_id": "plyr-0334",
    "registry_team": "Orlando Magic",
@@ -520,13 +520,13 @@
    "provenance": {
     "origin": "collected",
     "source_name": "NBA official injury report",
-    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00AM.pdf",
-    "fetched_at": "2026-12-21T05:04:01.659115+00:00",
+    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00PM.pdf",
+    "fetched_at": "2026-12-21T17:04:03.205150+00:00",
     "collector": "gapfill_injuries_nba",
     "classification": "Historical",
     "expires_at": "2026-12-22T02:30:00+00:00",
     "supersedes": null,
-    "report_timestamp": "2026-12-21T05:00:00+00:00"
+    "report_timestamp": "2026-12-21T17:00:00+00:00"
    },
    "player_id": "plyr-0063",
    "registry_team": "Chicago Bulls",
@@ -546,13 +546,13 @@
    "provenance": {
     "origin": "collected",
     "source_name": "NBA official injury report",
-    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00AM.pdf",
-    "fetched_at": "2026-12-21T05:04:01.659115+00:00",
+    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00PM.pdf",
+    "fetched_at": "2026-12-21T17:04:03.205150+00:00",
     "collector": "gapfill_injuries_nba",
     "classification": "Historical",
     "expires_at": "2026-12-22T02:30:00+00:00",
     "supersedes": null,
-    "report_timestamp": "2026-12-21T05:00:00+00:00"
+    "report_timestamp": "2026-12-21T17:00:00+00:00"
    },
    "player_id": "plyr-0065",
    "registry_team": "Chicago Bulls",
@@ -572,13 +572,13 @@
    "provenance": {
     "origin": "collected",
     "source_name": "NBA official injury report",
-    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00AM.pdf",
-    "fetched_at": "2026-12-21T05:04:01.659115+00:00",
+    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00PM.pdf",
+    "fetched_at": "2026-12-21T17:04:03.205150+00:00",
     "collector": "gapfill_injuries_nba",
     "classification": "Historical",
     "expires_at": "2026-12-22T02:30:00+00:00",
     "supersedes": null,
-    "report_timestamp": "2026-12-21T05:00:00+00:00"
+    "report_timestamp": "2026-12-21T17:00:00+00:00"
    },
    "player_id": "plyr-0067",
    "registry_team": "Chicago Bulls",
@@ -598,13 +598,13 @@
    "provenance": {
     "origin": "collected",
     "source_name": "NBA official injury report",
-    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00AM.pdf",
-    "fetched_at": "2026-12-21T05:04:01.659115+00:00",
+    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00PM.pdf",
+    "fetched_at": "2026-12-21T17:04:03.205150+00:00",
     "collector": "gapfill_injuries_nba",
     "classification": "Historical",
     "expires_at": "2026-12-22T02:30:00+00:00",
     "supersedes": null,
-    "report_timestamp": "2026-12-21T05:00:00+00:00"
+    "report_timestamp": "2026-12-21T17:00:00+00:00"
    },
    "player_id": "plyr-3786",
    "registry_team": "Chicago Bulls",
@@ -624,13 +624,13 @@
    "provenance": {
     "origin": "collected",
     "source_name": "NBA official injury report",
-    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00AM.pdf",
-    "fetched_at": "2026-12-21T05:04:01.659115+00:00",
+    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00PM.pdf",
+    "fetched_at": "2026-12-21T17:04:03.205150+00:00",
     "collector": "gapfill_injuries_nba",
     "classification": "Historical",
     "expires_at": "2026-12-22T02:30:00+00:00",
     "supersedes": null,
-    "report_timestamp": "2026-12-21T05:00:00+00:00"
+    "report_timestamp": "2026-12-21T17:00:00+00:00"
    },
    "player_id": "plyr-0075",
    "registry_team": "Chicago Bulls",
@@ -650,13 +650,13 @@
    "provenance": {
     "origin": "collected",
     "source_name": "NBA official injury report",
-    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00AM.pdf",
-    "fetched_at": "2026-12-21T05:04:01.659115+00:00",
+    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00PM.pdf",
+    "fetched_at": "2026-12-21T17:04:03.205150+00:00",
     "collector": "gapfill_injuries_nba",
     "classification": "Historical",
     "expires_at": "2026-12-22T02:30:00+00:00",
     "supersedes": null,
-    "report_timestamp": "2026-12-21T05:00:00+00:00"
+    "report_timestamp": "2026-12-21T17:00:00+00:00"
    },
    "player_id": "plyr-0076",
    "registry_team": "Chicago Bulls",
@@ -676,13 +676,13 @@
    "provenance": {
     "origin": "collected",
     "source_name": "NBA official injury report",
-    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00AM.pdf",
-    "fetched_at": "2026-12-21T05:04:01.659115+00:00",
+    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00PM.pdf",
+    "fetched_at": "2026-12-21T17:04:03.205150+00:00",
     "collector": "gapfill_injuries_nba",
     "classification": "Historical",
     "expires_at": "2026-12-22T02:30:00+00:00",
     "supersedes": null,
-    "report_timestamp": "2026-12-21T05:00:00+00:00"
+    "report_timestamp": "2026-12-21T17:00:00+00:00"
    },
    "player_id": "plyr-0079",
    "registry_team": "Chicago Bulls",
@@ -702,13 +702,13 @@
    "provenance": {
     "origin": "collected",
     "source_name": "NBA official injury report",
-    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00AM.pdf",
-    "fetched_at": "2026-12-21T05:04:01.659115+00:00",
+    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00PM.pdf",
+    "fetched_at": "2026-12-21T17:04:03.205150+00:00",
     "collector": "gapfill_injuries_nba",
     "classification": "Historical",
     "expires_at": "2026-12-22T02:30:00+00:00",
     "supersedes": null,
-    "report_timestamp": "2026-12-21T05:00:00+00:00"
+    "report_timestamp": "2026-12-21T17:00:00+00:00"
    },
    "player_id": "plyr-0372",
    "registry_team": "Portland Trail Blazers",
@@ -728,13 +728,13 @@
    "provenance": {
     "origin": "collected",
     "source_name": "NBA official injury report",
-    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00AM.pdf",
-    "fetched_at": "2026-12-21T05:04:01.659115+00:00",
+    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00PM.pdf",
+    "fetched_at": "2026-12-21T17:04:03.205150+00:00",
     "collector": "gapfill_injuries_nba",
     "classification": "Historical",
     "expires_at": "2026-12-22T02:30:00+00:00",
     "supersedes": null,
-    "report_timestamp": "2026-12-21T05:00:00+00:00"
+    "report_timestamp": "2026-12-21T17:00:00+00:00"
    },
    "player_id": "plyr-0374",
    "registry_team": "Portland Trail Blazers",
@@ -754,13 +754,13 @@
    "provenance": {
     "origin": "collected",
     "source_name": "NBA official injury report",
-    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00AM.pdf",
-    "fetched_at": "2026-12-21T05:04:01.659115+00:00",
+    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00PM.pdf",
+    "fetched_at": "2026-12-21T17:04:03.205150+00:00",
     "collector": "gapfill_injuries_nba",
     "classification": "Historical",
     "expires_at": "2026-12-22T02:30:00+00:00",
     "supersedes": null,
-    "report_timestamp": "2026-12-21T05:00:00+00:00"
+    "report_timestamp": "2026-12-21T17:00:00+00:00"
    },
    "player_id": "plyr-0375",
    "registry_team": "Portland Trail Blazers",
@@ -780,13 +780,13 @@
    "provenance": {
     "origin": "collected",
     "source_name": "NBA official injury report",
-    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00AM.pdf",
-    "fetched_at": "2026-12-21T05:04:01.659115+00:00",
+    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00PM.pdf",
+    "fetched_at": "2026-12-21T17:04:03.205150+00:00",
     "collector": "gapfill_injuries_nba",
     "classification": "Historical",
     "expires_at": "2026-12-22T02:30:00+00:00",
     "supersedes": null,
-    "report_timestamp": "2026-12-21T05:00:00+00:00"
+    "report_timestamp": "2026-12-21T17:00:00+00:00"
    },
    "player_id": "plyr-0495",
    "registry_team": "Portland Trail Blazers",
@@ -806,13 +806,13 @@
    "provenance": {
     "origin": "collected",
     "source_name": "NBA official injury report",
-    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00AM.pdf",
-    "fetched_at": "2026-12-21T05:04:01.659115+00:00",
+    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00PM.pdf",
+    "fetched_at": "2026-12-21T17:04:03.205150+00:00",
     "collector": "gapfill_injuries_nba",
     "classification": "Historical",
     "expires_at": "2026-12-22T02:30:00+00:00",
     "supersedes": null,
-    "report_timestamp": "2026-12-21T05:00:00+00:00"
+    "report_timestamp": "2026-12-21T17:00:00+00:00"
    },
    "player_id": "plyr-0378",
    "registry_team": "Portland Trail Blazers",
@@ -832,13 +832,13 @@
    "provenance": {
     "origin": "collected",
     "source_name": "NBA official injury report",
-    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00AM.pdf",
-    "fetched_at": "2026-12-21T05:04:01.659115+00:00",
+    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00PM.pdf",
+    "fetched_at": "2026-12-21T17:04:03.205150+00:00",
     "collector": "gapfill_injuries_nba",
     "classification": "Historical",
     "expires_at": "2026-12-22T02:30:00+00:00",
     "supersedes": null,
-    "report_timestamp": "2026-12-21T05:00:00+00:00"
+    "report_timestamp": "2026-12-21T17:00:00+00:00"
    },
    "player_id": "plyr-0380",
    "registry_team": "Portland Trail Blazers",
@@ -858,13 +858,13 @@
    "provenance": {
     "origin": "collected",
     "source_name": "NBA official injury report",
-    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00AM.pdf",
-    "fetched_at": "2026-12-21T05:04:01.659115+00:00",
+    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00PM.pdf",
+    "fetched_at": "2026-12-21T17:04:03.205150+00:00",
     "collector": "gapfill_injuries_nba",
     "classification": "Historical",
     "expires_at": "2026-12-22T03:00:00+00:00",
     "supersedes": null,
-    "report_timestamp": "2026-12-21T05:00:00+00:00"
+    "report_timestamp": "2026-12-21T17:00:00+00:00"
    },
    "player_id": "plyr-0256",
    "registry_team": "Minnesota Timberwolves",
@@ -884,13 +884,13 @@
    "provenance": {
     "origin": "collected",
     "source_name": "NBA official injury report",
-    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00AM.pdf",
-    "fetched_at": "2026-12-21T05:04:01.659115+00:00",
+    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00PM.pdf",
+    "fetched_at": "2026-12-21T17:04:03.205150+00:00",
     "collector": "gapfill_injuries_nba",
     "classification": "Historical",
     "expires_at": "2026-12-22T03:00:00+00:00",
     "supersedes": null,
-    "report_timestamp": "2026-12-21T05:00:00+00:00"
+    "report_timestamp": "2026-12-21T17:00:00+00:00"
    },
    "player_id": "plyr-0488",
    "registry_team": "Minnesota Timberwolves",
@@ -910,13 +910,13 @@
    "provenance": {
     "origin": "collected",
     "source_name": "NBA official injury report",
-    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00AM.pdf",
-    "fetched_at": "2026-12-21T05:04:01.659115+00:00",
+    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00PM.pdf",
+    "fetched_at": "2026-12-21T17:04:03.205150+00:00",
     "collector": "gapfill_injuries_nba",
     "classification": "Historical",
     "expires_at": "2026-12-22T03:00:00+00:00",
     "supersedes": null,
-    "report_timestamp": "2026-12-21T05:00:00+00:00"
+    "report_timestamp": "2026-12-21T17:00:00+00:00"
    },
    "player_id": "plyr-0259",
    "registry_team": "Minnesota Timberwolves",
@@ -936,13 +936,13 @@
    "provenance": {
     "origin": "collected",
     "source_name": "NBA official injury report",
-    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00AM.pdf",
-    "fetched_at": "2026-12-21T05:04:01.659115+00:00",
+    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00PM.pdf",
+    "fetched_at": "2026-12-21T17:04:03.205150+00:00",
     "collector": "gapfill_injuries_nba",
     "classification": "Historical",
     "expires_at": "2026-12-22T03:00:00+00:00",
     "supersedes": null,
-    "report_timestamp": "2026-12-21T05:00:00+00:00"
+    "report_timestamp": "2026-12-21T17:00:00+00:00"
    },
    "player_id": "plyr-0260",
    "registry_team": "Minnesota Timberwolves",
@@ -962,13 +962,13 @@
    "provenance": {
     "origin": "collected",
     "source_name": "NBA official injury report",
-    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00AM.pdf",
-    "fetched_at": "2026-12-21T05:04:01.659115+00:00",
+    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00PM.pdf",
+    "fetched_at": "2026-12-21T17:04:03.205150+00:00",
     "collector": "gapfill_injuries_nba",
     "classification": "Historical",
     "expires_at": "2026-12-22T03:00:00+00:00",
     "supersedes": null,
-    "report_timestamp": "2026-12-21T05:00:00+00:00"
+    "report_timestamp": "2026-12-21T17:00:00+00:00"
    },
    "player_id": "plyr-0262",
    "registry_team": "Minnesota Timberwolves",
@@ -988,13 +988,13 @@
    "provenance": {
     "origin": "collected",
     "source_name": "NBA official injury report",
-    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00AM.pdf",
-    "fetched_at": "2026-12-21T05:04:01.659115+00:00",
+    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00PM.pdf",
+    "fetched_at": "2026-12-21T17:04:03.205150+00:00",
     "collector": "gapfill_injuries_nba",
     "classification": "Historical",
     "expires_at": "2026-12-22T03:00:00+00:00",
     "supersedes": null,
-    "report_timestamp": "2026-12-21T05:00:00+00:00"
+    "report_timestamp": "2026-12-21T17:00:00+00:00"
    },
    "player_id": "plyr-0267",
    "registry_team": "Minnesota Timberwolves",
@@ -1014,13 +1014,13 @@
    "provenance": {
     "origin": "collected",
     "source_name": "NBA official injury report",
-    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00AM.pdf",
-    "fetched_at": "2026-12-21T05:04:01.659115+00:00",
+    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00PM.pdf",
+    "fetched_at": "2026-12-21T17:04:03.205150+00:00",
     "collector": "gapfill_injuries_nba",
     "classification": "Historical",
     "expires_at": "2026-12-22T05:00:00+00:00",
     "supersedes": null,
-    "report_timestamp": "2026-12-21T05:00:00+00:00"
+    "report_timestamp": "2026-12-21T17:00:00+00:00"
    },
    "player_id": "plyr-0192",
    "registry_team": "Los Angeles Lakers",
@@ -1040,13 +1040,13 @@
    "provenance": {
     "origin": "collected",
     "source_name": "NBA official injury report",
-    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00AM.pdf",
-    "fetched_at": "2026-12-21T05:04:01.659115+00:00",
+    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00PM.pdf",
+    "fetched_at": "2026-12-21T17:04:03.205150+00:00",
     "collector": "gapfill_injuries_nba",
     "classification": "Historical",
     "expires_at": "2026-12-22T05:00:00+00:00",
     "supersedes": null,
-    "report_timestamp": "2026-12-21T05:00:00+00:00"
+    "report_timestamp": "2026-12-21T17:00:00+00:00"
    },
    "player_id": "plyr-0202",
    "registry_team": "Los Angeles Lakers",
@@ -1066,13 +1066,13 @@
    "provenance": {
     "origin": "collected",
     "source_name": "NBA official injury report",
-    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00AM.pdf",
-    "fetched_at": "2026-12-21T05:04:01.659115+00:00",
+    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00PM.pdf",
+    "fetched_at": "2026-12-21T17:04:03.205150+00:00",
     "collector": "gapfill_injuries_nba",
     "classification": "Historical",
     "expires_at": "2026-12-22T05:00:00+00:00",
     "supersedes": null,
-    "report_timestamp": "2026-12-21T05:00:00+00:00"
+    "report_timestamp": "2026-12-21T17:00:00+00:00"
    },
    "player_id": "plyr-0203",
    "registry_team": "Los Angeles Lakers",
@@ -1092,13 +1092,13 @@
    "provenance": {
     "origin": "collected",
     "source_name": "NBA official injury report",
-    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00AM.pdf",
-    "fetched_at": "2026-12-21T05:04:01.659115+00:00",
+    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00PM.pdf",
+    "fetched_at": "2026-12-21T17:04:03.205150+00:00",
     "collector": "gapfill_injuries_nba",
     "classification": "Historical",
     "expires_at": "2026-12-22T05:30:00+00:00",
     "supersedes": null,
-    "report_timestamp": "2026-12-21T05:00:00+00:00"
+    "report_timestamp": "2026-12-21T17:00:00+00:00"
    },
    "player_id": "plyr-0112",
    "registry_team": "Denver Nuggets",
@@ -1118,13 +1118,13 @@
    "provenance": {
     "origin": "collected",
     "source_name": "NBA official injury report",
-    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00AM.pdf",
-    "fetched_at": "2026-12-21T05:04:01.659115+00:00",
+    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00PM.pdf",
+    "fetched_at": "2026-12-21T17:04:03.205150+00:00",
     "collector": "gapfill_injuries_nba",
     "classification": "Historical",
     "expires_at": "2026-12-22T05:30:00+00:00",
     "supersedes": null,
-    "report_timestamp": "2026-12-21T05:00:00+00:00"
+    "report_timestamp": "2026-12-21T17:00:00+00:00"
    },
    "player_id": "plyr-0116",
    "registry_team": "Denver Nuggets",
@@ -1144,13 +1144,13 @@
    "provenance": {
     "origin": "collected",
     "source_name": "NBA official injury report",
-    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00AM.pdf",
-    "fetched_at": "2026-12-21T05:04:01.659115+00:00",
+    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00PM.pdf",
+    "fetched_at": "2026-12-21T17:04:03.205150+00:00",
     "collector": "gapfill_injuries_nba",
     "classification": "Historical",
     "expires_at": "2026-12-22T05:30:00+00:00",
     "supersedes": null,
-    "report_timestamp": "2026-12-21T05:00:00+00:00"
+    "report_timestamp": "2026-12-21T17:00:00+00:00"
    },
    "player_id": "plyr-0117",
    "registry_team": "Denver Nuggets",
@@ -1170,13 +1170,13 @@
    "provenance": {
     "origin": "collected",
     "source_name": "NBA official injury report",
-    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00AM.pdf",
-    "fetched_at": "2026-12-21T05:04:01.659115+00:00",
+    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_12_00PM.pdf",
+    "fetched_at": "2026-12-21T17:04:03.205150+00:00",
     "collector": "gapfill_injuries_nba",
     "classification": "Historical",
     "expires_at": "2026-12-22T05:30:00+00:00",
     "supersedes": null,
-    "report_timestamp": "2026-12-21T05:00:00+00:00"
+    "report_timestamp": "2026-12-21T17:00:00+00:00"
    },
    "player_id": "plyr-0125",
    "registry_team": "Denver Nuggets",

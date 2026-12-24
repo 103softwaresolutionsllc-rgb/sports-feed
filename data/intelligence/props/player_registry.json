@@ -11607,6 +11607,7 @@
       "full_name": "Julian Phillips",
       "league": "NBA",
       "player_id": "plyr-0482",
+      "position": "F",
       "provider_ids": {
         "espn": 5105553
       },
@@ -92692,6 +92693,54 @@
         {
           "from": "2026-12-23",
           "team": "Pittsburgh Penguins",
+          "to": null
+        }
+      ]
+    },
+    {
+      "full_name": "Quadir Copeland",
+      "league": "NBA",
+      "player_id": "plyr-3813",
+      "position": "G",
+      "provider_ids": {
+        "espn": 4683860
+      },
+      "status_history": [
+        {
+          "from": "2026-12-24",
+          "note": "Registered from harvested game data.",
+          "status": "active",
+          "to": null
+        }
+      ],
+      "team_history": [
+        {
+          "from": "2026-12-24",
+          "team": "Houston Rockets",
+          "to": null
+        }
+      ]
+    },
+    {
+      "full_name": "Tyreke Key",
+      "league": "NBA",
+      "player_id": "plyr-3814",
+      "position": "G",
+      "provider_ids": {
+        "espn": 4279143
+      },
+      "status_history": [
+        {
+          "from": "2026-12-24",
+          "note": "Registered from harvested game data.",
+          "status": "active",
+          "to": null
+        }
+      ],
+      "team_history": [
+        {
+          "from": "2026-12-24",
+          "team": "Toronto Raptors",
           "to": null
         }
       ]

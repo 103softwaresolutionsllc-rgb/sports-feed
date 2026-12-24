@@ -261,3 +261,52 @@ class RecordTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class NotYetSubmittedTests(unittest.TestCase):
+    # Regression (2026-12-24 12:15 AM report): the Christmas Day
+    # slate listed all 10 teams as NOT YET SUBMITTED with no player
+    # rows. The collector reported a parse failure and left the
+    # previous (expired) layer in place. A not-yet-submitted team
+    # is a legitimate, explicit state -- never a failure, and
+    # never "no injuries".
+    def _not_yet(self, y, team_words):
+        words = [_w(0, y, 264.2 + 30 * i, t)
+                 for i, t in enumerate(team_words)]
+        words += [_w(0, y, 667.1, "NOT"), _w(0, y, 687.3, "YET"),
+                  _w(0, y, 704.2, "SUBMITTED")]
+        return words
+
+    def test_all_teams_not_yet_submitted(self):
+        words = list(_HEADER_425) + [
+            _w(0, 100.0, 23.1, "12/25/2026"),
+            _w(0, 100.0, 119.6, "12:00"), _w(0, 100.0, 150.0, "(ET)"),
+            _w(0, 100.0, 200.0, "SAS@NYK"),
+        ] + self._not_yet(100.0, ["San", "Antonio", "Spurs"]) \
+          + self._not_yet(123.0, ["New", "York", "Knicks"])
+        rows, stats = gf.parse_report(words)
+        self.assertEqual(rows, [])
+        self.assertEqual(
+            [t["team"] for t in stats["not_yet_submitted"]],
+            ["San Antonio Spurs", "New York Knicks"])
+        self.assertEqual(stats["not_yet_submitted"][0]["matchup"],
+                         "SAS@NYK")
+        self.assertEqual(stats["dropped_no_status"], 0)
+
+    def test_mixed_submitted_and_not_yet(self):
+        words = list(_HEADER_425) + [
+            _w(0, 100.0, 23.1, "12/25/2026"),
+            _w(0, 100.0, 119.6, "12:00"), _w(0, 100.0, 150.0, "(ET)"),
+            _w(0, 100.0, 200.0, "SAS@NYK"),
+            _w(0, 100.0, 264.2, "San"), _w(0, 100.0, 290.0, "Antonio"),
+            _w(0, 100.0, 340.0, "Spurs"),
+            _w(0, 100.0, 425.0, "Wembanyama,"),
+            _w(0, 100.0, 500.0, "Victor"),
+            _w(0, 100.0, 585.7, "Out"),
+            _w(0, 100.0, 666.1, "Injury/Illness"),
+        ] + self._not_yet(123.0, ["New", "York", "Knicks"])
+        rows, stats = gf.parse_report(words)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(
+            [t["team"] for t in stats["not_yet_submitted"]],
+            ["New York Knicks"])

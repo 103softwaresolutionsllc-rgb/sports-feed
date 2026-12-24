@@ -228,7 +228,7 @@ def parse_report(words: list[dict]) -> tuple[list[dict], dict]:
     cols = _calibrate_columns(lines)
     rows: list[dict] = []
     stats = {"lines_seen": 0, "anchors": 0, "dropped_no_status": 0,
-             "orphan_reason_lines": 0}
+             "orphan_reason_lines": 0, "not_yet_submitted": []}
     ctx = {"date": None, "time": None, "matchup": None, "team": None}
     # pending orphan reason fragments waiting for their anchor
     pending_top: list[str] = []
@@ -258,6 +258,19 @@ def parse_report(words: list[dict]) -> tuple[list[dict], dict]:
             ctx["matchup"] = cells["matchup"]
         if cells["team"]:
             ctx["team"] = canonical_team(cells["team"])
+        if cells["reason"] == "NOT YET SUBMITTED" \
+                and not cells["player"] and not cells["status"]:
+            # A team that has not filed yet (the whole Christmas
+            # Day slate read this way on the 2026-12-24 12:15 AM
+            # report). This is a legitimate report state, not a
+            # parse failure and not "no injuries": record the team
+            # explicitly so a missing submission can never be read
+            # as a clean bill of health.
+            stats["not_yet_submitted"].append({
+                "game_date": ctx["date"], "game_time": ctx["time"],
+                "matchup": ctx["matchup"], "team": ctx["team"]})
+            pending_top = []
+            continue
         if is_reason_only(cells):
             pending_top.append(cells["reason"])
             stats["orphan_reason_lines"] += 1
@@ -500,7 +513,7 @@ def run(data_root: Path, url_override: str | None = None,
     except Exception as exc:  # noqa: BLE001
         return {"status": "failed", "reason_class": "parse",
                 "detail": f"{type(exc).__name__}: {exc}"}
-    if not rows:
+    if not rows and not stats["not_yet_submitted"]:
         return {"status": "failed", "reason_class": "parse",
                 "detail": "zero rows parsed", "parse_stats": stats}
 
@@ -533,12 +546,15 @@ def run(data_root: Path, url_override: str | None = None,
                 timezone.utc).isoformat() if report_ts else None,
             "fetched_at": fetched_at.isoformat(),
             "raw_landing": str(landing_path),
+            "not_yet_submitted": stats["not_yet_submitted"],
         },
         "records": live,
         "counts": {"rows_parsed": len(rows), "published": len(live),
                    "staged_unkeyed": len(staged),
                    "expired_at_publish": expired,
-                   "dropped_no_status": stats["dropped_no_status"]},
+                   "dropped_no_status": stats["dropped_no_status"],
+                   "not_yet_submitted_teams":
+                       len(stats["not_yet_submitted"])},
     }
     (collected_dir / "injuries_NBA.json").write_text(
         json.dumps(doc, indent=1))
@@ -553,6 +569,7 @@ def run(data_root: Path, url_override: str | None = None,
             "report_timestamp": doc["report"]["report_timestamp"],
             "rows_parsed": len(rows), "published": len(live),
             "staged_unkeyed": len(staged), "expired_at_publish": expired,
+            "not_yet_submitted": stats["not_yet_submitted"],
             "parse_stats": stats,
             "out": str(collected_dir / "injuries_NBA.json")}
 

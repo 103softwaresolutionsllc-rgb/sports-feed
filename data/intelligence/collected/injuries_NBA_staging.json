@@ -1,8 +1,8 @@
 {
  "kind": "collected-injuries-staging",
  "league": "NBA",
- "generated_at": "2026-12-25T17:04:02.879474+00:00",
- "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-25_12_00PM.pdf",
+ "generated_at": "2026-12-25T20:04:01.171605+00:00",
+ "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-25_02_45PM.pdf",
  "staged": [
   {
    "player_name": "Thomas Sorber",
@@ -18,13 +18,13 @@
    "provenance": {
     "origin": "collected",
     "source_name": "NBA official injury report",
-    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-25_12_00PM.pdf",
-    "fetched_at": "2026-12-25T17:04:02.879474+00:00",
+    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-25_02_45PM.pdf",
+    "fetched_at": "2026-12-25T20:04:01.171605+00:00",
     "collector": "gapfill_injuries_nba",
     "classification": "Historical",
     "expires_at": "2026-12-26T03:00:00+00:00",
     "supersedes": null,
-    "report_timestamp": "2026-12-25T17:00:00+00:00"
+    "report_timestamp": "2026-12-25T19:45:00+00:00"
    },
    "player_id": null,
    "staging_reason": "no_registry_match"
@@ -43,13 +43,13 @@
    "provenance": {
     "origin": "collected",
     "source_name": "NBA official injury report",
-    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-25_12_00PM.pdf",
-    "fetched_at": "2026-12-25T17:04:02.879474+00:00",
+    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-25_02_45PM.pdf",
+    "fetched_at": "2026-12-25T20:04:01.171605+00:00",
     "collector": "gapfill_injuries_nba",
     "classification": "Historical",
     "expires_at": "2026-12-25T19:00:00+00:00",
     "supersedes": null,
-    "report_timestamp": "2026-12-25T17:00:00+00:00"
+    "report_timestamp": "2026-12-25T19:45:00+00:00"
    },
    "player_id": null,
    "staging_reason": "no_registry_match"

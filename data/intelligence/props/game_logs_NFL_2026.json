@@ -2,16 +2,53 @@
   "classification": "Historical",
   "coverage": {
     "as_of": "2026-12-25",
+    "checked_at": "2026-12-25T10:36:16.396894+00:00",
+    "coverage_basis": "fetched_this_run",
+    "games_added": 25,
+    "games_corrected": 0,
+    "newest_game_date": "2026-12-25",
     "season": "2026",
     "seasons": [
       "2026"
     ],
     "source": "espn-fallback",
     "sport": "american-football",
+    "teams_attempted": 32,
     "teams_covered": [
-      "Kansas City Chiefs"
+      "Arizona Cardinals",
+      "Atlanta Falcons",
+      "Baltimore Ravens",
+      "Buffalo Bills",
+      "Carolina Panthers",
+      "Chicago Bears",
+      "Cincinnati Bengals",
+      "Cleveland Browns",
+      "Dallas Cowboys",
+      "Denver Broncos",
+      "Detroit Lions",
+      "Green Bay Packers",
+      "Houston Texans",
+      "Indianapolis Colts",
+      "Jacksonville Jaguars",
+      "Kansas City Chiefs",
+      "Las Vegas Raiders",
+      "Los Angeles Chargers",
+      "Los Angeles Rams",
+      "Miami Dolphins",
+      "Minnesota Vikings",
+      "New England Patriots",
+      "New Orleans Saints",
+      "New York Giants",
+      "New York Jets",
+      "Philadelphia Eagles",
+      "Pittsburgh Steelers",
+      "San Francisco 49ers",
+      "Seattle Seahawks",
+      "Tampa Bay Buccaneers",
+      "Tennessee Titans",
+      "Washington Commanders"
     ],
-    "teams_total": 1
+    "teams_total": 32
   },
   "league": "NFL",
   "players": {
@@ -15455,6 +15492,27 @@
             "rushing_touchdowns": 0.0,
             "rushing_yards": 0.0,
             "targets": 2.0
+          },
+          "team": "Philadelphia Eagles"
+        },
+        {
+          "date": "2026-12-25",
+          "game_id": 401873140,
+          "home": true,
+          "opponent": "Houston Texans",
+          "season": "2026",
+          "stats": {
+            "anytime_touchdown": 0.0,
+            "longest_reception": 12.0,
+            "longest_rush": 9.0,
+            "receiving_touchdowns": 0.0,
+            "receiving_yards": 14.0,
+            "receptions": 2.0,
+            "rushing_attempts": 14.0,
+            "rushing_receiving_yards": 58.0,
+            "rushing_touchdowns": 0.0,
+            "rushing_yards": 44.0,
+            "targets": 4.0
           },
           "team": "Philadelphia Eagles"
         }
@@ -97132,6 +97190,27 @@
             "targets": 1.0
           },
           "team": "Philadelphia Eagles"
+        },
+        {
+          "date": "2026-12-25",
+          "game_id": 401873140,
+          "home": true,
+          "opponent": "Houston Texans",
+          "season": "2026",
+          "stats": {
+            "anytime_touchdown": 1.0,
+            "longest_reception": -6.0,
+            "longest_rush": 19.0,
+            "receiving_touchdowns": 0.0,
+            "receiving_yards": -12.0,
+            "receptions": 2.0,
+            "rushing_attempts": 12.0,
+            "rushing_receiving_yards": 57.0,
+            "rushing_touchdowns": 1.0,
+            "rushing_yards": 69.0,
+            "targets": 2.0
+          },
+          "team": "Philadelphia Eagles"
         }
       ]
     },
@@ -97862,6 +97941,27 @@
             "targets": 0.0
           },
           "team": "Philadelphia Eagles"
+        },
+        {
+          "date": "2026-12-25",
+          "game_id": 401873140,
+          "home": true,
+          "opponent": "Houston Texans",
+          "season": "2026",
+          "stats": {
+            "anytime_touchdown": 0.0,
+            "longest_reception": 0.0,
+            "longest_rush": 0.0,
+            "receiving_touchdowns": 0.0,
+            "receiving_yards": 0.0,
+            "receptions": 0.0,
+            "rushing_attempts": 0.0,
+            "rushing_receiving_yards": 0.0,
+            "rushing_touchdowns": 0.0,
+            "rushing_yards": 0.0,
+            "targets": 0.0
+          },
+          "team": "Philadelphia Eagles"
         }
       ]
     },
@@ -98032,6 +98132,27 @@
             "rushing_touchdowns": 0.0,
             "rushing_yards": 0.0,
             "targets": 2.0
+          },
+          "team": "Philadelphia Eagles"
+        },
+        {
+          "date": "2026-12-25",
+          "game_id": 401873140,
+          "home": true,
+          "opponent": "Houston Texans",
+          "season": "2026",
+          "stats": {
+            "anytime_touchdown": 0.0,
+            "longest_reception": 0.0,
+            "longest_rush": 0.0,
+            "receiving_touchdowns": 0.0,
+            "receiving_yards": 0.0,
+            "receptions": 0.0,
+            "rushing_attempts": 0.0,
+            "rushing_receiving_yards": 0.0,
+            "rushing_touchdowns": 0.0,
+            "rushing_yards": 0.0,
+            "targets": 0.0
           },
           "team": "Philadelphia Eagles"
         }
@@ -98225,6 +98346,27 @@
             "rushing_touchdowns": 0.0,
             "rushing_yards": 0.0,
             "targets": 2.0
+          },
+          "team": "Philadelphia Eagles"
+        },
+        {
+          "date": "2026-12-25",
+          "game_id": 401873140,
+          "home": true,
+          "opponent": "Houston Texans",
+          "season": "2026",
+          "stats": {
+            "anytime_touchdown": 0.0,
+            "longest_reception": 18.0,
+            "longest_rush": 0.0,
+            "receiving_touchdowns": 0.0,
+            "receiving_yards": 39.0,
+            "receptions": 3.0,
+            "rushing_attempts": 0.0,
+            "rushing_receiving_yards": 39.0,
+            "rushing_touchdowns": 0.0,
+            "rushing_yards": 0.0,
+            "targets": 3.0
           },
           "team": "Philadelphia Eagles"
         }
@@ -98525,6 +98667,27 @@
             "targets": 5.0
           },
           "team": "Philadelphia Eagles"
+        },
+        {
+          "date": "2026-12-25",
+          "game_id": 401873140,
+          "home": true,
+          "opponent": "Houston Texans",
+          "season": "2026",
+          "stats": {
+            "anytime_touchdown": 0.0,
+            "longest_reception": 19.0,
+            "longest_rush": 0.0,
+            "receiving_touchdowns": 0.0,
+            "receiving_yards": 34.0,
+            "receptions": 4.0,
+            "rushing_attempts": 0.0,
+            "rushing_receiving_yards": 34.0,
+            "rushing_touchdowns": 0.0,
+            "rushing_yards": 0.0,
+            "targets": 7.0
+          },
+          "team": "Philadelphia Eagles"
         }
       ]
     },
@@ -98632,6 +98795,27 @@
             "rushing_attempts": 2.0,
             "rushing_touchdowns": 0.0,
             "rushing_yards": 20.0
+          },
+          "team": "Philadelphia Eagles"
+        },
+        {
+          "date": "2026-12-25",
+          "game_id": 401873140,
+          "home": true,
+          "opponent": "Houston Texans",
+          "season": "2026",
+          "stats": {
+            "anytime_touchdown": 0.0,
+            "completions": 14.0,
+            "longest_rush": 5.0,
+            "passing_attempts": 26.0,
+            "passing_interceptions": 0.0,
+            "passing_rushing_yards": 124.0,
+            "passing_touchdowns": 0.0,
+            "passing_yards": 119.0,
+            "rushing_attempts": 1.0,
+            "rushing_touchdowns": 0.0,
+            "rushing_yards": 5.0
           },
           "team": "Philadelphia Eagles"
         }
@@ -99087,6 +99271,27 @@
             "targets": 2.0
           },
           "team": "Philadelphia Eagles"
+        },
+        {
+          "date": "2026-12-25",
+          "game_id": 401873140,
+          "home": true,
+          "opponent": "Houston Texans",
+          "season": "2026",
+          "stats": {
+            "anytime_touchdown": 0.0,
+            "longest_reception": 0.0,
+            "longest_rush": -2.0,
+            "receiving_touchdowns": 0.0,
+            "receiving_yards": 0.0,
+            "receptions": 0.0,
+            "rushing_attempts": 1.0,
+            "rushing_receiving_yards": -2.0,
+            "rushing_touchdowns": 0.0,
+            "rushing_yards": -2.0,
+            "targets": 0.0
+          },
+          "team": "Philadelphia Eagles"
         }
       ]
     },
@@ -99370,6 +99575,27 @@
           "game_id": 401873125,
           "home": true,
           "opponent": "Seattle Seahawks",
+          "season": "2026",
+          "stats": {
+            "anytime_touchdown": 0.0,
+            "longest_reception": 0.0,
+            "longest_rush": 0.0,
+            "receiving_touchdowns": 0.0,
+            "receiving_yards": 0.0,
+            "receptions": 0.0,
+            "rushing_attempts": 0.0,
+            "rushing_receiving_yards": 0.0,
+            "rushing_touchdowns": 0.0,
+            "rushing_yards": 0.0,
+            "targets": 0.0
+          },
+          "team": "Philadelphia Eagles"
+        },
+        {
+          "date": "2026-12-25",
+          "game_id": 401873140,
+          "home": true,
+          "opponent": "Houston Texans",
           "season": "2026",
           "stats": {
             "anytime_touchdown": 0.0,
@@ -99691,6 +99917,27 @@
             "targets": 7.0
           },
           "team": "Philadelphia Eagles"
+        },
+        {
+          "date": "2026-12-25",
+          "game_id": 401873140,
+          "home": true,
+          "opponent": "Houston Texans",
+          "season": "2026",
+          "stats": {
+            "anytime_touchdown": 0.0,
+            "longest_reception": 31.0,
+            "longest_rush": 0.0,
+            "receiving_touchdowns": 0.0,
+            "receiving_yards": 44.0,
+            "receptions": 3.0,
+            "rushing_attempts": 0.0,
+            "rushing_receiving_yards": 44.0,
+            "rushing_touchdowns": 0.0,
+            "rushing_yards": 0.0,
+            "targets": 7.0
+          },
+          "team": "Philadelphia Eagles"
         }
       ]
     },
@@ -99861,6 +100108,27 @@
             "rushing_touchdowns": 0.0,
             "rushing_yards": 0.0,
             "targets": 5.0
+          },
+          "team": "Philadelphia Eagles"
+        },
+        {
+          "date": "2026-12-25",
+          "game_id": 401873140,
+          "home": true,
+          "opponent": "Houston Texans",
+          "season": "2026",
+          "stats": {
+            "anytime_touchdown": 0.0,
+            "longest_reception": 0.0,
+            "longest_rush": 0.0,
+            "receiving_touchdowns": 0.0,
+            "receiving_yards": 0.0,
+            "receptions": 0.0,
+            "rushing_attempts": 0.0,
+            "rushing_receiving_yards": 0.0,
+            "rushing_touchdowns": 0.0,
+            "rushing_yards": 0.0,
+            "targets": 1.0
           },
           "team": "Philadelphia Eagles"
         }
@@ -126402,6 +126670,27 @@
             "targets": 2.0
           },
           "team": "Philadelphia Eagles"
+        },
+        {
+          "date": "2026-12-25",
+          "game_id": 401873140,
+          "home": true,
+          "opponent": "Houston Texans",
+          "season": "2026",
+          "stats": {
+            "anytime_touchdown": 0.0,
+            "longest_reception": 0.0,
+            "longest_rush": 0.0,
+            "receiving_touchdowns": 0.0,
+            "receiving_yards": 0.0,
+            "receptions": 0.0,
+            "rushing_attempts": 0.0,
+            "rushing_receiving_yards": 0.0,
+            "rushing_touchdowns": 0.0,
+            "rushing_yards": 0.0,
+            "targets": 0.0
+          },
+          "team": "Philadelphia Eagles"
         }
       ]
     },
@@ -126483,6 +126772,27 @@
           "game_id": 401873125,
           "home": true,
           "opponent": "Seattle Seahawks",
+          "season": "2026",
+          "stats": {
+            "anytime_touchdown": 0.0,
+            "longest_reception": 0.0,
+            "longest_rush": 0.0,
+            "receiving_touchdowns": 0.0,
+            "receiving_yards": 0.0,
+            "receptions": 0.0,
+            "rushing_attempts": 0.0,
+            "rushing_receiving_yards": 0.0,
+            "rushing_touchdowns": 0.0,
+            "rushing_yards": 0.0,
+            "targets": 0.0
+          },
+          "team": "Philadelphia Eagles"
+        },
+        {
+          "date": "2026-12-25",
+          "game_id": 401873140,
+          "home": true,
+          "opponent": "Houston Texans",
           "season": "2026",
           "stats": {
             "anytime_touchdown": 0.0,

@@ -22392,6 +22392,11 @@
         {
           "from": "2026-11-21",
           "team": "New England Patriots",
+          "to": "2026-12-26"
+        },
+        {
+          "from": "2026-12-26",
+          "team": "Green Bay Packers",
           "to": null
         }
       ]
@@ -92742,6 +92747,30 @@
         {
           "from": "2026-12-24",
           "team": "Toronto Raptors",
+          "to": null
+        }
+      ]
+    },
+    {
+      "full_name": "Joe Mixon",
+      "league": "NFL",
+      "player_id": "plyr-3815",
+      "position": "RB",
+      "provider_ids": {
+        "espn": 3116385
+      },
+      "status_history": [
+        {
+          "from": "2026-12-26",
+          "note": "Registered from harvested game data.",
+          "status": "active",
+          "to": null
+        }
+      ],
+      "team_history": [
+        {
+          "from": "2026-12-26",
+          "team": "Seattle Seahawks",
           "to": null
         }
       ]

@@ -4,13 +4,13 @@
  "season": "2026",
  "classification": "Historical",
  "collected": true,
- "generated_at": "2026-12-31T10:32:05.742908+00:00",
+ "generated_at": "2027-01-01T10:27:16.142607+00:00",
  "partial": false,
  "source": {
   "source_name": "MLB Stats API",
   "discovery_url": "https://statsapi.mlb.com/api/v1/sports/1/players?season=2026",
-  "fetched_at": "2026-12-31T10:32:05.742908+00:00",
-  "raw_landing": "/home/hatch/workspace/sports-feed-data-wt/data/intelligence/raw/collected/mlb_game_logs/2026-12-31"
+  "fetched_at": "2027-01-01T10:27:16.142607+00:00",
+  "raw_landing": "/home/hatch/workspace/sports-feed-data-wt/data/intelligence/raw/collected/mlb_game_logs/2027-01-01"
  },
  "players": {
   "plyr-1190": {
@@ -12805,11 +12805,6 @@
     }
    ]
   },
-  "plyr-1196": {
-   "mlb_id": 691185,
-   "full_name": "Maximo Acosta",
-   "games": []
-  },
   "plyr-1197": {
    "mlb_id": 670183,
    "full_name": "Garrett Acton",
@@ -23963,11 +23958,6 @@
     }
    ]
   },
-  "plyr-1203": {
-   "mlb_id": 702726,
-   "full_name": "Luke Adams",
-   "games": []
-  },
   "plyr-1204": {
    "mlb_id": 690279,
    "full_name": "Mason Adams",
@@ -33702,11 +33692,6 @@
      "home": true
     }
    ]
-  },
-  "plyr-1211": {
-   "mlb_id": 693739,
-   "full_name": "Alexander Alberto",
-   "games": []
   },
   "plyr-1212": {
    "mlb_id": 645277,
@@ -66105,11 +66090,6 @@
     }
    ]
   },
-  "plyr-1229": {
-   "mlb_id": 805373,
-   "full_name": "Nacho Alvarez Jr.",
-   "games": []
-  },
   "plyr-1230": {
    "mlb_id": 674841,
    "full_name": "Andrew Alvarez",
@@ -78550,11 +78530,6 @@
     }
    ]
   },
-  "plyr-1238": {
-   "mlb_id": 801194,
-   "full_name": "Max Anderson",
-   "games": []
-  },
   "plyr-1239": {
    "mlb_id": 641312,
    "full_name": "Shaun Anderson",
@@ -88768,11 +88743,6 @@
     }
    ]
   },
-  "plyr-1245": {
-   "mlb_id": 800286,
-   "full_name": "Wellington Aracena",
-   "games": []
-  },
   "plyr-1246": {
    "mlb_id": 666018,
    "full_name": "Jonathan Aranda",
@@ -93830,11 +93800,6 @@
      "home": true
     }
    ]
-  },
-  "plyr-1248": {
-   "mlb_id": 699130,
-   "full_name": "Jadher Areinamo",
-   "games": []
   },
   "plyr-1249": {
    "mlb_id": 571448,
@@ -123084,11 +123049,6 @@
     }
    ]
   },
-  "plyr-1266": {
-   "mlb_id": 668731,
-   "full_name": "Akil Baddoo",
-   "games": []
-  },
   "plyr-1267": {
    "mlb_id": 664056,
    "full_name": "Harrison Bader",
@@ -125774,11 +125734,6 @@
      "home": true
     }
    ]
-  },
-  "plyr-1270": {
-   "mlb_id": 800305,
-   "full_name": "Jes\u00fas  B\u00e1ez",
-   "games": []
   },
   "plyr-1271": {
    "mlb_id": 695491,
@@ -136132,11 +136087,6 @@
      "home": false
     }
    ]
-  },
-  "plyr-1276": {
-   "mlb_id": 681460,
-   "full_name": "Brooks Baldwin",
-   "games": []
   },
   "plyr-1277": {
    "mlb_id": 694208,
@@ -155278,11 +155228,6 @@
      "home": true
     }
    ]
-  },
-  "plyr-1294": {
-   "mlb_id": 682785,
-   "full_name": "Angel Bastardo",
-   "games": []
   },
   "plyr-1295": {
    "mlb_id": 703520,
@@ -175229,11 +175174,6 @@
      "home": true
     }
    ]
-  },
-  "plyr-1305": {
-   "mlb_id": 689476,
-   "full_name": "Jace Beck",
-   "games": []
   },
   "plyr-1306": {
    "mlb_id": 687597,
@@ -203485,16 +203425,6 @@
     }
    ]
   },
-  "plyr-1320": {
-   "mlb_id": 686701,
-   "full_name": "Ryan Bergert",
-   "games": []
-  },
-  "plyr-1321": {
-   "mlb_id": 703151,
-   "full_name": "William Bergolla Jr.",
-   "games": []
-  },
   "plyr-1322": {
    "mlb_id": 682674,
    "full_name": "Victor Bericoto",
@@ -207840,16 +207770,6 @@
     }
    ]
   },
-  "plyr-1325": {
-   "mlb_id": 621244,
-   "full_name": "Jos\u00e9 Berr\u00edos",
-   "games": []
-  },
-  "plyr-1326": {
-   "mlb_id": 672860,
-   "full_name": "Prelander Berroa",
-   "games": []
-  },
   "plyr-1327": {
    "mlb_id": 672642,
    "full_name": "Steward Berroa",
@@ -208029,11 +207949,6 @@
      "home": false
     }
    ]
-  },
-  "plyr-1328": {
-   "mlb_id": 700164,
-   "full_name": "Bryant Betancourt",
-   "games": []
   },
   "plyr-1329": {
    "mlb_id": 605141,
@@ -220646,11 +220561,6 @@
     }
    ]
   },
-  "plyr-1337": {
-   "mlb_id": 806185,
-   "full_name": "Hayden Birdsong",
-   "games": []
-  },
   "plyr-1338": {
    "mlb_id": 702352,
    "full_name": "Spencer Bivens",
@@ -229007,11 +228917,6 @@
      "home": false
     }
    ]
-  },
-  "plyr-1348": {
-   "mlb_id": 814005,
-   "full_name": "Jake Bloss",
-   "games": []
   },
   "plyr-1349": {
    "mlb_id": 805123,
@@ -245893,11 +245798,6 @@
     }
    ]
   },
-  "plyr-1356": {
-   "mlb_id": 701241,
-   "full_name": "Josh Bostick",
-   "games": []
-  },
   "plyr-1357": {
    "mlb_id": 641386,
    "full_name": "Ben Bowden",
@@ -251173,11 +251073,6 @@
     }
    ]
   },
-  "plyr-1362": {
-   "mlb_id": 690961,
-   "full_name": "Enrique Bradfield Jr.",
-   "games": []
-  },
   "plyr-1363": {
    "mlb_id": 674003,
    "full_name": "Cody Bradford",
@@ -253506,11 +253401,6 @@
     }
    ]
   },
-  "plyr-1366": {
-   "mlb_id": 688867,
-   "full_name": "Braxton Bragg",
-   "games": []
-  },
   "plyr-1367": {
    "mlb_id": 687394,
    "full_name": "Jack Brannigan",
@@ -254576,11 +254466,6 @@
      "home": false
     }
    ]
-  },
-  "plyr-1370": {
-   "mlb_id": 814351,
-   "full_name": "Lucas Braun",
-   "games": []
   },
   "plyr-1371": {
    "mlb_id": 623211,
@@ -261499,11 +261384,6 @@
     }
    ]
   },
-  "plyr-1375": {
-   "mlb_id": 800522,
-   "full_name": "Josue Brice\u00f1o",
-   "games": []
-  },
   "plyr-1376": {
    "mlb_id": 681146,
    "full_name": "Jonah Bride",
@@ -265206,11 +265086,6 @@
      "home": false
     }
    ]
-  },
-  "plyr-1384": {
-   "mlb_id": 685326,
-   "full_name": "McCade Brown",
-   "games": []
   },
   "plyr-1385": {
    "mlb_id": 664141,
@@ -269252,11 +269127,6 @@
      "home": false
     }
    ]
-  },
-  "plyr-1388": {
-   "mlb_id": 592178,
-   "full_name": "Kris Bryant",
-   "games": []
   },
   "plyr-1389": {
    "mlb_id": 694350,
@@ -321315,16 +321185,6 @@
     }
    ]
   },
-  "plyr-1421": {
-   "mlb_id": 683235,
-   "full_name": "Justin Campbell",
-   "games": []
-  },
-  "plyr-1422": {
-   "mlb_id": 692225,
-   "full_name": "Kristian Campbell",
-   "games": []
-  },
   "plyr-1423": {
    "mlb_id": 672569,
    "full_name": "Gustavo Campero",
@@ -337902,11 +337762,6 @@
     }
    ]
   },
-  "plyr-1434": {
-   "mlb_id": 694805,
-   "full_name": "Kyle Carr",
-   "games": []
-  },
   "plyr-1435": {
    "mlb_id": 471911,
    "full_name": "Carlos Carrasco",
@@ -349939,11 +349794,6 @@
      "home": false
     }
    ]
-  },
-  "plyr-1440": {
-   "mlb_id": 671213,
-   "full_name": "Triston Casas",
-   "games": []
   },
   "plyr-1441": {
    "mlb_id": 676508,
@@ -378638,11 +378488,6 @@
      "home": true
     }
    ]
-  },
-  "plyr-1463": {
-   "mlb_id": 702693,
-   "full_name": "Jaison Chourio",
-   "games": []
   },
   "plyr-1464": {
    "mlb_id": 701675,
@@ -411964,11 +411809,6 @@
     }
    ]
   },
-  "plyr-1479": {
-   "mlb_id": 813833,
-   "full_name": "Cole Conn",
-   "games": []
-  },
   "plyr-1480": {
    "mlb_id": 661388,
    "full_name": "William Contreras",
@@ -434248,11 +434088,6 @@
     }
    ]
   },
-  "plyr-1493": {
-   "mlb_id": 702484,
-   "full_name": "Jackson Cox",
-   "games": []
-  },
   "plyr-1494": {
    "mlb_id": 813841,
    "full_name": "Jonah Cox",
@@ -443754,11 +443589,6 @@
     }
    ]
   },
-  "plyr-1497": {
-   "mlb_id": 676710,
-   "full_name": "Kutter Crawford",
-   "games": []
-  },
   "plyr-1498": {
    "mlb_id": 686611,
    "full_name": "Dylan Crews",
@@ -446925,11 +446755,6 @@
      "home": true
     }
    ]
-  },
-  "plyr-1499": {
-   "mlb_id": 702679,
-   "full_name": "Demetrio Crisantes",
-   "games": []
   },
   "plyr-1500": {
    "mlb_id": 681867,
@@ -467107,11 +466932,6 @@
     }
    ]
   },
-  "plyr-1514": {
-   "mlb_id": 695778,
-   "full_name": "Aidan Curry",
-   "games": []
-  },
   "plyr-1515": {
    "mlb_id": 675540,
    "full_name": "Xzavion Curry",
@@ -469060,21 +468880,6 @@
     }
    ]
   },
-  "plyr-1520": {
-   "mlb_id": 702674,
-   "full_name": "Caden Dana",
-   "games": []
-  },
-  "plyr-3733": {
-   "mlb_id": 506433,
-   "full_name": "Yu Darvish",
-   "games": []
-  },
-  "plyr-1521": {
-   "mlb_id": 699314,
-   "full_name": "David Davalillo",
-   "games": []
-  },
   "plyr-1522": {
    "mlb_id": 815589,
    "full_name": "Bo Davidson",
@@ -470052,11 +469857,6 @@
      "home": false
     }
    ]
-  },
-  "plyr-1524": {
-   "mlb_id": 680695,
-   "full_name": "Brennen Davis",
-   "games": []
   },
   "plyr-1525": {
    "mlb_id": 680779,
@@ -474608,11 +474408,6 @@
      "home": true
     }
    ]
-  },
-  "plyr-1529": {
-   "mlb_id": 678142,
-   "full_name": "Cedric De Grandpre",
-   "games": []
   },
   "plyr-1530": {
    "mlb_id": 594798,
@@ -517739,11 +517534,6 @@
      "home": true
     }
    ]
-  },
-  "plyr-1555": {
-   "mlb_id": 803244,
-   "full_name": "Eliazar Dishmey",
-   "games": []
   },
   "plyr-1556": {
    "mlb_id": 690928,
@@ -582370,11 +582160,6 @@
     }
    ]
   },
-  "plyr-1604": {
-   "mlb_id": 800406,
-   "full_name": "Aron Estrada",
-   "games": []
-  },
   "plyr-1605": {
    "mlb_id": 669093,
    "full_name": "Jeremiah Estrada",
@@ -583739,11 +583524,6 @@
      "home": true
     }
    ]
-  },
-  "plyr-1607": {
-   "mlb_id": 688138,
-   "full_name": "Logan Evans",
-   "games": []
   },
   "plyr-1608": {
    "mlb_id": 805999,
@@ -613241,16 +613021,6 @@
     }
    ]
   },
-  "plyr-1628": {
-   "mlb_id": 701328,
-   "full_name": "Jackson Ferris",
-   "games": []
-  },
-  "plyr-1629": {
-   "mlb_id": 701581,
-   "full_name": "David Festa",
-   "games": []
-  },
   "plyr-1630": {
    "mlb_id": 670036,
    "full_name": "Matt Festa",
@@ -620000,16 +619770,6 @@
      "home": true
     }
    ]
-  },
-  "plyr-1633": {
-   "mlb_id": 690916,
-   "full_name": "Richard Fitts",
-   "games": []
-  },
-  "plyr-3734": {
-   "mlb_id": 680837,
-   "full_name": "Ryan Fitzgerald",
-   "games": []
   },
   "plyr-1634": {
    "mlb_id": 702153,
@@ -626907,11 +626667,6 @@
     }
    ]
   },
-  "plyr-1641": {
-   "mlb_id": 702650,
-   "full_name": "Michael Forret",
-   "games": []
-  },
   "plyr-1642": {
    "mlb_id": 663743,
    "full_name": "Nick Fortes",
@@ -633189,11 +632944,6 @@
     }
    ]
   },
-  "plyr-1645": {
-   "mlb_id": 803183,
-   "full_name": "Luke Fox",
-   "games": []
-  },
   "plyr-1646": {
    "mlb_id": 641584,
    "full_name": "Jake Fraley",
@@ -638066,11 +637816,6 @@
      "home": true
     }
    ]
-  },
-  "plyr-1649": {
-   "mlb_id": 670102,
-   "full_name": "Bowden Francis",
-   "games": []
   },
   "plyr-1650": {
    "mlb_id": 683742,
@@ -672330,11 +672075,6 @@
     }
    ]
   },
-  "plyr-1671": {
-   "mlb_id": 700248,
-   "full_name": "Marty Gair",
-   "games": []
-  },
   "plyr-1672": {
    "mlb_id": 668678,
    "full_name": "Zac Gallen",
@@ -689927,11 +689667,6 @@
     }
    ]
   },
-  "plyr-1685": {
-   "mlb_id": 657585,
-   "full_name": "Reed Garrett",
-   "games": []
-  },
   "plyr-1686": {
    "mlb_id": 641598,
    "full_name": "Mitch Garver",
@@ -700941,11 +700676,6 @@
     }
    ]
   },
-  "plyr-1694": {
-   "mlb_id": 815148,
-   "full_name": "Nestor German",
-   "games": []
-  },
   "plyr-1695": {
    "mlb_id": 801434,
    "full_name": "Paul Gervase",
@@ -702943,11 +702673,6 @@
      "home": true
     }
    ]
-  },
-  "plyr-1698": {
-   "mlb_id": 801517,
-   "full_name": "Spencer Giesting",
-   "games": []
   },
   "plyr-1699": {
    "mlb_id": 661563,
@@ -722032,11 +721757,6 @@
     }
    ]
   },
-  "plyr-1711": {
-   "mlb_id": 691414,
-   "full_name": "Yorman G\u00f3mez",
-   "games": []
-  },
   "plyr-1712": {
    "mlb_id": 664062,
    "full_name": "Tony Gonsolin",
@@ -740866,16 +740586,6 @@
      "home": false
     }
    ]
-  },
-  "plyr-1726": {
-   "mlb_id": 807728,
-   "full_name": "Carter Graham",
-   "games": []
-  },
-  "plyr-1727": {
-   "mlb_id": 689931,
-   "full_name": "Peyton Graham",
-   "games": []
   },
   "plyr-1728": {
    "mlb_id": 701552,
@@ -764267,11 +763977,6 @@
     }
    ]
   },
-  "plyr-1742": {
-   "mlb_id": 806413,
-   "full_name": "Daniel Guerra",
-   "games": []
-  },
   "plyr-1743": {
    "mlb_id": 594027,
    "full_name": "Tyron Guerrero",
@@ -772029,11 +771734,6 @@
      "home": false
     }
    ]
-  },
-  "plyr-1747": {
-   "mlb_id": 692294,
-   "full_name": "Luis Gutierrez",
-   "games": []
   },
   "plyr-1748": {
    "mlb_id": 694203,
@@ -797749,11 +797449,6 @@
     }
    ]
   },
-  "plyr-1765": {
-   "mlb_id": 802419,
-   "full_name": "Thomas Harrington",
-   "games": []
-  },
   "plyr-1766": {
    "mlb_id": 695391,
    "full_name": "Brett Harris",
@@ -799679,11 +799374,6 @@
      "home": true
     }
    ]
-  },
-  "plyr-1768": {
-   "mlb_id": 802686,
-   "full_name": "Hayden Harris",
-   "games": []
   },
   "plyr-1769": {
    "mlb_id": 663687,
@@ -817077,11 +816767,6 @@
     }
    ]
   },
-  "plyr-3746": {
-   "mlb_id": 621368,
-   "full_name": "Taylor Hearn",
-   "games": []
-  },
   "plyr-1779": {
    "mlb_id": 669169,
    "full_name": "Jonathan Heasley",
@@ -832937,11 +832622,6 @@
     }
    ]
   },
-  "plyr-1789": {
-   "mlb_id": 678692,
-   "full_name": "Ronny Henriquez",
-   "games": []
-  },
   "plyr-1790": {
    "mlb_id": 669371,
    "full_name": "Cole Henry",
@@ -838231,11 +837911,6 @@
      "home": true
     }
    ]
-  },
-  "plyr-3735": {
-   "mlb_id": 650382,
-   "full_name": "Darwinzon Hern\u00e1ndez",
-   "games": []
   },
   "plyr-1796": {
    "mlb_id": 622694,
@@ -872632,16 +872307,6 @@
     }
    ]
   },
-  "plyr-1818": {
-   "mlb_id": 687863,
-   "full_name": "Porter Hodge",
-   "games": []
-  },
-  "plyr-1819": {
-   "mlb_id": 663773,
-   "full_name": "Bryan Hoeing",
-   "games": []
-  },
   "plyr-1820": {
    "mlb_id": 663538,
    "full_name": "Nico Hoerner",
@@ -880378,11 +880043,6 @@
      "home": false
     }
    ]
-  },
-  "plyr-1824": {
-   "mlb_id": 680684,
-   "full_name": "Gunnar Hoglund",
-   "games": []
   },
   "plyr-1825": {
    "mlb_id": 670059,
@@ -903127,11 +902787,6 @@
     }
    ]
   },
-  "plyr-1841": {
-   "mlb_id": 687627,
-   "full_name": "Kody Huff",
-   "games": []
-  },
   "plyr-1842": {
    "mlb_id": 669087,
    "full_name": "Sam Huff",
@@ -912168,11 +911823,6 @@
     }
    ]
   },
-  "plyr-1855": {
-   "mlb_id": 800060,
-   "full_name": "Xavier Isaac",
-   "games": []
-  },
   "plyr-1856": {
    "mlb_id": 664728,
    "full_name": "Kyle Isbel",
@@ -915078,16 +914728,6 @@
      "home": true
     }
    ]
-  },
-  "plyr-3747": {
-   "mlb_id": 808955,
-   "full_name": "Hiromi Itoh",
-   "games": []
-  },
-  "plyr-1857": {
-   "mlb_id": 802416,
-   "full_name": "Ashton Izzi",
-   "games": []
   },
   "plyr-1858": {
    "mlb_id": 656577,
@@ -925930,11 +925570,6 @@
      "home": false
     }
    ]
-  },
-  "plyr-1867": {
-   "mlb_id": 694991,
-   "full_name": "Mitch Jebb",
-   "games": []
   },
   "plyr-1868": {
    "mlb_id": 680777,
@@ -946034,11 +945669,6 @@
      "home": false
     }
    ]
-  },
-  "plyr-1883": {
-   "mlb_id": 702258,
-   "full_name": "Druw Jones",
-   "games": []
   },
   "plyr-1884": {
    "mlb_id": 675659,
@@ -1022004,11 +1021634,6 @@
     }
    ]
   },
-  "plyr-1951": {
-   "mlb_id": 701617,
-   "full_name": "Ian Koenig",
-   "games": []
-  },
   "plyr-1952": {
    "mlb_id": 657649,
    "full_name": "Jared Koenig",
@@ -1029309,16 +1028934,6 @@
      "home": true
     }
    ]
-  },
-  "plyr-1961": {
-   "mlb_id": 695667,
-   "full_name": "Ben Kudrna",
-   "games": []
-  },
-  "plyr-1962": {
-   "mlb_id": 804249,
-   "full_name": "Tate Kuehner",
-   "games": []
   },
   "plyr-1963": {
    "mlb_id": 669270,
@@ -1038687,16 +1038302,6 @@
      "home": false
     }
    ]
-  },
-  "plyr-1967": {
-   "mlb_id": 801739,
-   "full_name": "Carlos Lagrange",
-   "games": []
-  },
-  "plyr-1968": {
-   "mlb_id": 700649,
-   "full_name": "Henry Lalane",
-   "games": []
   },
   "plyr-1969": {
    "mlb_id": 663567,
@@ -1094489,11 +1094094,6 @@
     }
    ]
   },
-  "plyr-2002": {
-   "mlb_id": 699073,
-   "full_name": "Thayron Liranzo",
-   "games": []
-  },
   "plyr-2003": {
    "mlb_id": 641793,
    "full_name": "Zack Littell",
@@ -1107674,11 +1107274,6 @@
     }
    ]
   },
-  "plyr-2015": {
-   "mlb_id": 699214,
-   "full_name": "Leandro Lopez",
-   "games": []
-  },
   "plyr-2016": {
    "mlb_id": 670032,
    "full_name": "Nicky Lopez",
@@ -1115143,11 +1114738,6 @@
      "home": true
     }
    ]
-  },
-  "plyr-2018": {
-   "mlb_id": 641154,
-   "full_name": "Pablo L\u00f3pez",
-   "games": []
   },
   "plyr-2019": {
    "mlb_id": 625643,
@@ -1132123,11 +1131713,6 @@
     }
    ]
   },
-  "plyr-2028": {
-   "mlb_id": 682617,
-   "full_name": "Marco Luciano",
-   "games": []
-  },
   "plyr-2029": {
    "mlb_id": 607625,
    "full_name": "Seth Lugo",
@@ -1144619,11 +1144204,6 @@
     }
    ]
   },
-  "plyr-2036": {
-   "mlb_id": 680862,
-   "full_name": "Willie MacIver",
-   "games": []
-  },
   "plyr-2037": {
    "mlb_id": 691788,
    "full_name": "Joe Mack",
@@ -1150790,11 +1150370,6 @@
      "home": true
     }
    ]
-  },
-  "plyr-2042": {
-   "mlb_id": 694968,
-   "full_name": "Jack Mahoney",
-   "games": []
   },
   "plyr-2043": {
    "mlb_id": 571912,
@@ -1187352,11 +1186927,6 @@
     }
    ]
   },
-  "plyr-2066": {
-   "mlb_id": 682003,
-   "full_name": "Garrett Martin",
-   "games": []
-  },
   "plyr-2067": {
    "mlb_id": 702303,
    "full_name": "Riley Martin",
@@ -1199999,11 +1199569,6 @@
      "home": false
     }
    ]
-  },
-  "plyr-2078": {
-   "mlb_id": 801276,
-   "full_name": "Juan Matheus",
-   "games": []
   },
   "plyr-2079": {
    "mlb_id": 687273,
@@ -1219370,11 +1218935,6 @@
     }
    ]
   },
-  "plyr-2094": {
-   "mlb_id": 800049,
-   "full_name": "Adam Mazur",
-   "games": []
-  },
   "plyr-2095": {
    "mlb_id": 807727,
    "full_name": "Charles McAdoo",
@@ -1220424,11 +1219984,6 @@
      "home": true
     }
    ]
-  },
-  "plyr-2096": {
-   "mlb_id": 663704,
-   "full_name": "James McArthur",
-   "games": []
   },
   "plyr-2097": {
    "mlb_id": 685112,
@@ -1227351,11 +1226906,6 @@
     }
    ]
   },
-  "plyr-2101": {
-   "mlb_id": 669200,
-   "full_name": "Mason McCoy",
-   "games": []
-  },
   "plyr-2102": {
    "mlb_id": 687529,
    "full_name": "Grant McCray",
@@ -1228944,11 +1228494,6 @@
      "home": true
     }
    ]
-  },
-  "plyr-2104": {
-   "mlb_id": 805664,
-   "full_name": "Brody McCullough",
-   "games": []
   },
   "plyr-2105": {
    "mlb_id": 457705,
@@ -1265505,11 +1265050,6 @@
     }
    ]
   },
-  "plyr-2126": {
-   "mlb_id": 656731,
-   "full_name": "Tylor Megill",
-   "games": []
-  },
   "plyr-2127": {
    "mlb_id": 805367,
    "full_name": "Chase Meidroth",
@@ -1273763,11 +1273303,6 @@
     }
    ]
   },
-  "plyr-2130": {
-   "mlb_id": 689200,
-   "full_name": "Jacob Melton",
-   "games": []
-  },
   "plyr-2131": {
    "mlb_id": 675512,
    "full_name": "Troy Melton",
@@ -1274433,21 +1273968,6 @@
      "home": false
     }
    ]
-  },
-  "plyr-2132": {
-   "mlb_id": 691441,
-   "full_name": "Cristian Mena",
-   "games": []
-  },
-  "plyr-2133": {
-   "mlb_id": 694230,
-   "full_name": "Hendry Mendez",
-   "games": []
-  },
-  "plyr-2134": {
-   "mlb_id": 700280,
-   "full_name": "Miguel Mendez",
-   "games": []
   },
   "plyr-2135": {
    "mlb_id": 608841,
@@ -1294803,11 +1294323,6 @@
      "home": false
     }
    ]
-  },
-  "plyr-2150": {
-   "mlb_id": 571946,
-   "full_name": "Shelby Miller",
-   "games": []
   },
   "plyr-2151": {
    "mlb_id": 670090,
@@ -1316043,11 +1315558,6 @@
      "home": false
     }
    ]
-  },
-  "plyr-3748": {
-   "mlb_id": 593423,
-   "full_name": "Frankie Montas",
-   "games": []
   },
   "plyr-2164": {
    "mlb_id": 672456,
@@ -1366389,11 +1365899,6 @@
    "full_name": "Joe Musgrove",
    "games": []
   },
-  "plyr-2202": {
-   "mlb_id": 814491,
-   "full_name": "Tucker Musgrove",
-   "games": []
-  },
   "plyr-2203": {
    "mlb_id": 656786,
    "full_name": "Parker Mushinski",
@@ -1390964,11 +1390469,6 @@
      "home": true
     }
    ]
-  },
-  "plyr-2217": {
-   "mlb_id": 694545,
-   "full_name": "Jackson Nezuh",
-   "games": []
   },
   "plyr-2218": {
    "mlb_id": 693312,
@@ -1419776,11 +1419276,6 @@
     }
    ]
   },
-  "plyr-2232": {
-   "mlb_id": 802506,
-   "full_name": "Dylan O'Rae",
-   "games": []
-  },
   "plyr-2233": {
    "mlb_id": 641927,
    "full_name": "Bailey Ober",
@@ -1420611,16 +1420106,6 @@
      "home": true
     }
    ]
-  },
-  "plyr-2234": {
-   "mlb_id": 813838,
-   "full_name": "Jacob Odle",
-   "games": []
-  },
-  "plyr-2235": {
-   "mlb_id": 701487,
-   "full_name": "Pierson Ohl",
-   "games": []
   },
   "plyr-2236": {
    "mlb_id": 660271,
@@ -1437056,11 +1436541,6 @@
     }
    ]
   },
-  "plyr-2242": {
-   "mlb_id": 681857,
-   "full_name": "Reese Olson",
-   "games": []
-  },
   "plyr-2243": {
    "mlb_id": 680716,
    "full_name": "Jonathan Ornelas",
@@ -1442502,11 +1441982,6 @@
     }
    ]
   },
-  "plyr-2246": {
-   "mlb_id": 673662,
-   "full_name": "Robinson Ortiz",
-   "games": []
-  },
   "plyr-2247": {
    "mlb_id": 679358,
    "full_name": "Eric Orze",
@@ -1446142,11 +1445617,6 @@
      "home": false
     }
    ]
-  },
-  "plyr-2249": {
-   "mlb_id": 671305,
-   "full_name": "Michel Ota\u00f1ez",
-   "games": []
   },
   "plyr-2250": {
    "mlb_id": 681546,
@@ -1490852,11 +1490322,6 @@
     }
    ]
   },
-  "plyr-2281": {
-   "mlb_id": 686752,
-   "full_name": "Ryan Pepiot",
-   "games": []
-  },
   "plyr-2282": {
    "mlb_id": 691384,
    "full_name": "Luis Perales",
@@ -1517871,11 +1517336,6 @@
     }
    ]
   },
-  "plyr-2299": {
-   "mlb_id": 804526,
-   "full_name": "Nolan Perry",
-   "games": []
-  },
   "plyr-2300": {
    "mlb_id": 671976,
    "full_name": "Tristan Peters",
@@ -1532528,11 +1531988,6 @@
     }
    ]
   },
-  "plyr-2311": {
-   "mlb_id": 695950,
-   "full_name": "Nicolo Pinazzi",
-   "games": []
-  },
   "plyr-2312": {
    "mlb_id": 687605,
    "full_name": "Andrew Pinckney",
@@ -1534446,11 +1533901,6 @@
     }
    ]
   },
-  "plyr-2316": {
-   "mlb_id": 800208,
-   "full_name": "Axiel Plaz",
-   "games": []
-  },
   "plyr-2317": {
    "mlb_id": 593871,
    "full_name": "Jorge Polanco",
@@ -1535529,11 +1534979,6 @@
      "home": true
     }
    ]
-  },
-  "plyr-2318": {
-   "mlb_id": 805175,
-   "full_name": "Davis Polo",
-   "games": []
   },
   "plyr-2319": {
    "mlb_id": 519141,
@@ -1542602,11 +1542047,6 @@
     }
    ]
   },
-  "plyr-2329": {
-   "mlb_id": 682990,
-   "full_name": "Quinn Priester",
-   "games": []
-  },
   "plyr-2330": {
    "mlb_id": 693409,
    "full_name": "C\u00e9sar Prieto",
@@ -1543076,16 +1542516,6 @@
      "home": false
     }
    ]
-  },
-  "plyr-3736": {
-   "mlb_id": 595777,
-   "full_name": "Jurickson Profar",
-   "games": []
-  },
-  "plyr-3737": {
-   "mlb_id": 640462,
-   "full_name": "A.J. Puk",
-   "games": []
   },
   "plyr-2331": {
    "mlb_id": 690155,
@@ -1546763,11 +1546193,6 @@
      "home": false
     }
    ]
-  },
-  "plyr-2336": {
-   "mlb_id": 703185,
-   "full_name": "Nelson Rada",
-   "games": []
   },
   "plyr-2337": {
    "mlb_id": 678882,
@@ -1577013,11 +1576438,6 @@
     }
    ]
   },
-  "plyr-2356": {
-   "mlb_id": 691009,
-   "full_name": "Dylan Ray",
-   "games": []
-  },
   "plyr-2357": {
    "mlb_id": 592662,
    "full_name": "Robbie Ray",
@@ -1584395,16 +1583815,6 @@
      "home": true
     }
    ]
-  },
-  "plyr-2362": {
-   "mlb_id": 682126,
-   "full_name": "Evan Reifert",
-   "games": []
-  },
-  "plyr-2363": {
-   "mlb_id": 694345,
-   "full_name": "Patrick Reilly",
-   "games": []
   },
   "plyr-2364": {
    "mlb_id": 650859,
@@ -1604698,11 +1604108,6 @@
     }
    ]
   },
-  "plyr-2372": {
-   "mlb_id": 804858,
-   "full_name": "Bryan Rincon",
-   "games": []
-  },
   "plyr-2373": {
    "mlb_id": 684516,
    "full_name": "Hancel Rincon",
@@ -1608353,11 +1607758,6 @@
      "home": true
     }
    ]
-  },
-  "plyr-2380": {
-   "mlb_id": 700072,
-   "full_name": "Yaqui Rivera",
-   "games": []
   },
   "plyr-2381": {
    "mlb_id": 665861,
@@ -1613966,16 +1613366,6 @@
      "home": false
     }
    ]
-  },
-  "plyr-2387": {
-   "mlb_id": 694358,
-   "full_name": "Tekoah Roby",
-   "games": []
-  },
-  "plyr-2388": {
-   "mlb_id": 811287,
-   "full_name": "Carson Roccaforte",
-   "games": []
   },
   "plyr-2389": {
    "mlb_id": 677587,
@@ -1627279,11 +1626669,6 @@
     }
    ]
   },
-  "plyr-2401": {
-   "mlb_id": 804558,
-   "full_name": "Raudi Rodriguez",
-   "games": []
-  },
   "plyr-2402": {
    "mlb_id": 680570,
    "full_name": "Grayson Rodriguez",
@@ -1634695,11 +1634080,6 @@
      "home": false
     }
    ]
-  },
-  "plyr-2409": {
-   "mlb_id": 678495,
-   "full_name": "Randy Rodr\u00edguez",
-   "games": []
   },
   "plyr-2410": {
    "mlb_id": 684320,
@@ -1642319,16 +1641699,6 @@
      "home": true
     }
    ]
-  },
-  "plyr-2415": {
-   "mlb_id": 800473,
-   "full_name": "Jefferson Rojas",
-   "games": []
-  },
-  "plyr-2416": {
-   "mlb_id": 679032,
-   "full_name": "Johan Rojas",
-   "games": []
   },
   "plyr-2417": {
    "mlb_id": 668942,
@@ -1656345,11 +1655715,6 @@
      "home": false
     }
    ]
-  },
-  "plyr-2427": {
-   "mlb_id": 691730,
-   "full_name": "Alejandro Rosario",
-   "games": []
   },
   "plyr-2428": {
    "mlb_id": 642708,
@@ -1703720,11 +1703085,6 @@
     }
    ]
   },
-  "plyr-2466": {
-   "mlb_id": 623993,
-   "full_name": "Anthony Santander",
-   "games": []
-  },
   "plyr-2467": {
    "mlb_id": 663574,
    "full_name": "Tony Santillan",
@@ -1706190,11 +1705550,6 @@
      "home": false
     }
    ]
-  },
-  "plyr-3738": {
-   "mlb_id": 831664,
-   "full_name": "Teruaki Sato",
-   "games": []
   },
   "plyr-2471": {
    "mlb_id": 642048,
@@ -1719871,11 +1719226,6 @@
     }
    ]
   },
-  "plyr-2480": {
-   "mlb_id": 702302,
-   "full_name": "RJ Schreck",
-   "games": []
-  },
   "plyr-2481": {
    "mlb_id": 670167,
    "full_name": "John Schreiber",
@@ -1729943,11 +1729293,6 @@
      "home": false
     }
    ]
-  },
-  "plyr-2487": {
-   "mlb_id": 680885,
-   "full_name": "Spencer Schwellenbach",
-   "games": []
   },
   "plyr-2488": {
    "mlb_id": 681035,
@@ -1749433,11 +1748778,6 @@
      "home": true
     }
    ]
-  },
-  "plyr-2503": {
-   "mlb_id": 703445,
-   "full_name": "Adam Serwinowski",
-   "games": []
   },
   "plyr-2504": {
    "mlb_id": 622663,
@@ -1838314,11 +1837654,6 @@
     }
    ]
   },
-  "plyr-2569": {
-   "mlb_id": 657006,
-   "full_name": "Justin Steele",
-   "games": []
-  },
   "plyr-2570": {
    "mlb_id": 668715,
    "full_name": "Spencer Steer",
@@ -1853397,11 +1852732,6 @@
      "home": false
     }
    ]
-  },
-  "plyr-2578": {
-   "mlb_id": 694813,
-   "full_name": "Gavin Stone",
-   "games": []
   },
   "plyr-2579": {
    "mlb_id": 596115,
@@ -1885445,11 +1884775,6 @@
     }
    ]
   },
-  "plyr-2599": {
-   "mlb_id": 703186,
-   "full_name": "Jarlin Susana",
-   "games": []
-  },
   "plyr-2600": {
    "mlb_id": 608718,
    "full_name": "Brent Suter",
@@ -1887237,11 +1886562,6 @@
      "home": false
     }
    ]
-  },
-  "plyr-2601": {
-   "mlb_id": 669261,
-   "full_name": "Jack Suwinski",
-   "games": []
   },
   "plyr-2602": {
    "mlb_id": 673548,
@@ -1896415,11 +1895735,6 @@
     }
    ]
   },
-  "plyr-2605": {
-   "mlb_id": 805809,
-   "full_name": "Travis Sykora",
-   "games": []
-  },
   "plyr-2606": {
    "mlb_id": 592791,
    "full_name": "Jameson Taillon",
@@ -1897019,16 +1896334,6 @@
      "home": false
     }
    ]
-  },
-  "plyr-3739": {
-   "mlb_id": 838343,
-   "full_name": "Kaima Taira",
-   "games": []
-  },
-  "plyr-3740": {
-   "mlb_id": 678537,
-   "full_name": "Kona Takahashi",
-   "games": []
   },
   "plyr-2607": {
    "mlb_id": 665487,
@@ -1930501,11 +1929806,6 @@
     }
    ]
   },
-  "plyr-3741": {
-   "mlb_id": 663929,
-   "full_name": "Riley Thompson",
-   "games": []
-  },
   "plyr-2625": {
    "mlb_id": 624522,
    "full_name": "Keegan Thompson",
@@ -1935081,11 +1934381,6 @@
     }
    ]
   },
-  "plyr-2630": {
-   "mlb_id": 689672,
-   "full_name": "Drew Thorpe",
-   "games": []
-  },
   "plyr-2631": {
    "mlb_id": 694918,
    "full_name": "Blade Tidwell",
@@ -1938388,11 +1937683,6 @@
     }
    ]
   },
-  "plyr-2635": {
-   "mlb_id": 675455,
-   "full_name": "Milan Tolentino",
-   "games": []
-  },
   "plyr-2636": {
    "mlb_id": 801139,
    "full_name": "Payton Tolle",
@@ -1940825,11 +1940115,6 @@
      "home": true
     }
    ]
-  },
-  "plyr-2640": {
-   "mlb_id": 800198,
-   "full_name": "Cristofer Torin",
-   "games": []
   },
   "plyr-2641": {
    "mlb_id": 679529,
@@ -1962952,11 +1962237,6 @@
      "home": true
     }
    ]
-  },
-  "plyr-2650": {
-   "mlb_id": 701655,
-   "full_name": "Reed Trimble",
-   "games": []
   },
   "plyr-2651": {
    "mlb_id": 669707,
@@ -1986534,11 +1985814,6 @@
      "home": true
     }
    ]
-  },
-  "plyr-2661": {
-   "mlb_id": 670955,
-   "full_name": "Edwin Uceta",
-   "games": []
   },
   "plyr-2662": {
    "mlb_id": 699044,
@@ -2017209,11 +2016484,6 @@
      "home": true
     }
    ]
-  },
-  "plyr-2682": {
-   "mlb_id": 678024,
-   "full_name": "Mike Vasil",
-   "games": []
   },
   "plyr-2683": {
    "mlb_id": 681190,
@@ -2049327,11 +2048597,6 @@
     }
    ]
   },
-  "plyr-2705": {
-   "mlb_id": 687726,
-   "full_name": "Cameron Wagoner",
-   "games": []
-  },
   "plyr-2706": {
    "mlb_id": 621097,
    "full_name": "Jacob Waguespack",
@@ -2069798,16 +2069063,6 @@
      "home": false
     }
    ]
-  },
-  "plyr-2719": {
-   "mlb_id": 687888,
-   "full_name": "Brandon Walter",
-   "games": []
-  },
-  "plyr-2720": {
-   "mlb_id": 689958,
-   "full_name": "Andrew Walters",
-   "games": []
   },
   "plyr-2721": {
    "mlb_id": 622268,
@@ -2095625,11 +2094880,6 @@
     }
    ]
   },
-  "plyr-2739": {
-   "mlb_id": 694370,
-   "full_name": "Levi Wells",
-   "games": []
-  },
   "plyr-2740": {
    "mlb_id": 669330,
    "full_name": "Tyler Wells",
@@ -2097581,11 +2096831,6 @@
     }
    ]
   },
-  "plyr-2742": {
-   "mlb_id": 666214,
-   "full_name": "Joey Wentz",
-   "games": []
-  },
   "plyr-2743": {
    "mlb_id": 669713,
    "full_name": "Hayden Wesneski",
@@ -2097954,11 +2097199,6 @@
      "home": false
     }
    ]
-  },
-  "plyr-2744": {
-   "mlb_id": 676059,
-   "full_name": "Jordan Westburg",
-   "games": []
   },
   "plyr-2745": {
    "mlb_id": 687721,
@@ -2104662,11 +2103902,6 @@
      "home": true
     }
    ]
-  },
-  "plyr-2750": {
-   "mlb_id": 681449,
-   "full_name": "Brandon White",
-   "games": []
   },
   "plyr-2751": {
    "mlb_id": 642201,
@@ -2111987,11 +2111222,6 @@
     }
    ]
   },
-  "plyr-2757": {
-   "mlb_id": 694393,
-   "full_name": "Jaxon Wiggins",
-   "games": []
-  },
   "plyr-2758": {
    "mlb_id": 677961,
    "full_name": "Cole Wilcox",
@@ -2118574,11 +2117804,6 @@
      "home": false
     }
    ]
-  },
-  "plyr-2764": {
-   "mlb_id": 702518,
-   "full_name": "Jett Williams",
-   "games": []
   },
   "plyr-2765": {
    "mlb_id": 663897,
@@ -2135175,11 +2134400,6 @@
     }
    ]
   },
-  "plyr-2778": {
-   "mlb_id": 689172,
-   "full_name": "Brett Wisely",
-   "games": []
-  },
   "plyr-2779": {
    "mlb_id": 677951,
    "full_name": "Bobby Witt Jr.",
@@ -2148475,11 +2147695,6 @@
     }
    ]
   },
-  "plyr-2784": {
-   "mlb_id": 687783,
-   "full_name": "Matthew Wood",
-   "games": []
-  },
   "plyr-2785": {
    "mlb_id": 663765,
    "full_name": "Jake Woodford",
@@ -2149415,11 +2148630,6 @@
      "home": false
     }
    ]
-  },
-  "plyr-2787": {
-   "mlb_id": 692243,
-   "full_name": "Jaden Woods",
-   "games": []
   },
   "plyr-2788": {
    "mlb_id": 680573,
@@ -2183244,11 +2182454,6 @@
     }
    ]
   },
-  "plyr-2808": {
-   "mlb_id": 800537,
-   "full_name": "Christian Zazueta",
-   "games": []
-  },
   "plyr-2809": {
    "mlb_id": 666171,
    "full_name": "Ryan Zeferjahn",
@@ -2187340,10 +2186545,10 @@
   }
  },
  "counts": {
-  "players_discovered": 1632,
-  "players_published": 1632,
+  "players_discovered": 1473,
+  "players_published": 1473,
   "players_with_games": 1472,
-  "players_without_games": 160,
+  "players_without_games": 1,
   "games_published": 72237,
   "staged_unkeyed": 0,
   "splits_seen": 72247,
@@ -2187357,10 +2186562,10 @@
   "shared": {
    "origin": "collected",
    "source_name": "MLB Stats API",
-   "fetched_at": "2026-12-31T10:32:05.742908+00:00",
+   "fetched_at": "2027-01-01T10:27:16.142607+00:00",
    "collector": "gapfill_stats_mlb",
    "classification": "Historical",
-   "expires_at": "2027-01-01T22:32:05.742908+00:00",
+   "expires_at": "2027-01-02T22:27:16.142607+00:00",
    "supersedes": null
   },
   "by_player": {

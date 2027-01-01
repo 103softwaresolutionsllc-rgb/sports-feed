@@ -1,9 +1,59 @@
 {
  "kind": "collected-injuries-staging",
  "league": "NBA",
- "generated_at": "2027-01-01T17:04:01.388109+00:00",
- "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-01_12_00PM.pdf",
+ "generated_at": "2027-01-01T20:04:01.855887+00:00",
+ "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-01_03_00PM.pdf",
  "staged": [
+  {
+   "player_name": "Jayden Quaintance",
+   "team": "San Antonio Spurs",
+   "game_date": "01/01/2027",
+   "game_time": "05:00 (ET)",
+   "matchup": "SAS@WAS",
+   "status": "Out",
+   "reason": "Injury/Illness - Right Knee Surgery",
+   "reason_category": "Injury/Illness",
+   "collected": true,
+   "expires_at": "2027-01-02T00:00:00+00:00",
+   "provenance": {
+    "origin": "collected",
+    "source_name": "NBA official injury report",
+    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-01_03_00PM.pdf",
+    "fetched_at": "2027-01-01T20:04:01.855887+00:00",
+    "collector": "gapfill_injuries_nba",
+    "classification": "Historical",
+    "expires_at": "2027-01-02T00:00:00+00:00",
+    "supersedes": null,
+    "report_timestamp": "2027-01-01T20:00:00+00:00"
+   },
+   "player_id": null,
+   "staging_reason": "no_registry_match"
+  },
+  {
+   "player_name": "Izaiyah Nelson",
+   "team": "Orlando Magic",
+   "game_date": "01/01/2027",
+   "game_time": "07:30 (ET)",
+   "matchup": "ORL@DET",
+   "status": "Out",
+   "reason": "recovery Injury/Illness - Right partially torn",
+   "reason_category": "recovery Injury/Illness",
+   "collected": true,
+   "expires_at": "2027-01-02T02:30:00+00:00",
+   "provenance": {
+    "origin": "collected",
+    "source_name": "NBA official injury report",
+    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-01_03_00PM.pdf",
+    "fetched_at": "2027-01-01T20:04:01.855887+00:00",
+    "collector": "gapfill_injuries_nba",
+    "classification": "Historical",
+    "expires_at": "2027-01-02T02:30:00+00:00",
+    "supersedes": null,
+    "report_timestamp": "2027-01-01T20:00:00+00:00"
+   },
+   "player_id": null,
+   "staging_reason": "no_registry_match"
+  },
   {
    "player_name": "Ugonna Onyenso",
    "team": "Detroit Pistons",
@@ -18,13 +68,13 @@
    "provenance": {
     "origin": "collected",
     "source_name": "NBA official injury report",
-    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-01_12_00PM.pdf",
-    "fetched_at": "2027-01-01T17:04:01.388109+00:00",
+    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-01_03_00PM.pdf",
+    "fetched_at": "2027-01-01T20:04:01.855887+00:00",
     "collector": "gapfill_injuries_nba",
     "classification": "Historical",
     "expires_at": "2027-01-02T02:30:00+00:00",
     "supersedes": null,
-    "report_timestamp": "2027-01-01T17:00:00+00:00"
+    "report_timestamp": "2027-01-01T20:00:00+00:00"
    },
    "player_id": null,
    "staging_reason": "no_registry_match"
@@ -35,7 +85,7 @@
    "game_date": "01/01/2027",
    "game_time": "09:30 (ET)",
    "matchup": "BOS@UTA",
-   "status": "Questionable",
+   "status": "Available",
    "reason": "G League - Two-Way",
    "reason_category": "G League",
    "collected": true,
@@ -43,13 +93,13 @@
    "provenance": {
     "origin": "collected",
     "source_name": "NBA official injury report",
-    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-01_12_00PM.pdf",
-    "fetched_at": "2027-01-01T17:04:01.388109+00:00",
+    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-01_03_00PM.pdf",
+    "fetched_at": "2027-01-01T20:04:01.855887+00:00",
     "collector": "gapfill_injuries_nba",
     "classification": "Historical",
     "expires_at": "2027-01-02T04:30:00+00:00",
     "supersedes": null,
-    "report_timestamp": "2027-01-01T17:00:00+00:00"
+    "report_timestamp": "2027-01-01T20:00:00+00:00"
    },
    "player_id": null,
    "staging_reason": "no_registry_match"
